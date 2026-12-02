@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your prospecting target · growth academy | mazeo</title>
+<meta name="description" content="Define your prospecting target in three choices: the right company, the right person, the right moment. With mazeo's own target as an example.">
+<link rel="canonical" href="https://www.mazeo.co/en/target">
+<link rel="alternate" hreflang="fr" href="https://www.mazeo.co/votre-cible">
+<link rel="alternate" hreflang="en" href="https://www.mazeo.co/en/target">
+<link rel="alternate" hreflang="x-default" href="https://www.mazeo.co/votre-cible">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mazeo">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://www.mazeo.co/en/target">
+<meta property="og:title" content="Your target: who to contact, and when?">
+<meta property="og:description" content="Practical guide 2 of the growth academy by mazeo: your target in three choices, mazeo's own target as an example, then yours. Five minutes.">
+<meta property="og:image" content="https://www.mazeo.co/og-image-v3.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@500;600;800&display=swap">
+<style>
+/* fiche 2 (anglais) · le gabarit des fiches 1, 3, 4 et 6 : papier, Instrument Serif, un écran à la fois, l'en-tête commun (assets/academy/entete.css) */
+:root { color-scheme:light;
+  --x:clamp(0px,calc((100vh - var(--fil-h,0px) - 715px) / 10),60px); --paper:#F7F7F5; --ink:#121212; --body:#3D3D3D; --meta:#767673; --meta2:#A3A3A0; --hair:#E4E4E1; --hair2:#CDCDC8; --card:#FFFFFF;
+  --blue:#007BFF; --blue-deep:#0066D6; --green:#00C774; --orange:#F59E0B; --red:#EF4444;
+  --font:'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --serif:'Instrument Serif', 'Iowan Old Style', Georgia, serif; --logo:'Bricolage Grotesque', var(--font); --mono:'Inter', var(--font); }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; }
+body { font-family:var(--font); font-size:clamp(18px,1.25vw,20px); line-height:1.55; color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; overflow:hidden; }
+a { color:inherit; }
+button, input, select { font:inherit; }
+.bar { position:absolute; left:0; right:0; bottom:-1px; height:2px; z-index:1; }
+.bar i { display:block; height:2px; width:0; background:var(--ink); transition:width .4s ease; }
+.entete { position:fixed; top:var(--fil-h,0px); left:0; right:0; z-index:5; background:var(--paper); }
+.share { position:relative; } .share-menu[hidden] { display:none; }
+.share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:40; min-width:220px; background:#fff; border:1px solid var(--hair2); border-radius:14px; padding:8px; display:grid; gap:2px; box-shadow:0 16px 40px rgba(10,10,10,.18); }
+.share-menu a, .share-menu button { display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:none; border:0; border-radius:9px; padding:10px 12px; color:var(--ink); font-size:15px; font-weight:600; cursor:pointer; text-decoration:none; }
+.share-menu a:hover, .share-menu button:hover { background:var(--paper); }
+.share-menu i { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:8px; font-style:normal; color:#fff; }
+.share-menu i svg { width:16px; height:16px; fill:currentColor; display:block; }
+.i-in { background:#0A66C2; } .i-wa { background:#25D366; } .i-x { background:#000; } .i-mail { background:#6B7280; } .i-link { background:#2B8FFF; }
+/* les écrans */
+.ecrans { position:relative; height:calc(100vh - var(--fil-h,0px)); }
+.ecran { position:absolute; inset:0; display:flex; align-items:flex-start; overflow-y:auto; opacity:0; transform:translateY(40px); transition:opacity .35s ease, transform .35s ease; visibility:hidden; pointer-events:none; }
+.ecran.actif { opacity:1; transform:none; visibility:visible; pointer-events:auto; }
+.ecran.passe { transform:translateY(-40px); }
+.contenu { width:100%; max-width:1280px; margin:auto; padding:clamp(104px,11vh,150px) 48px clamp(20px,calc(6vh - 20px),70px); }
+p.sur { font-family:var(--mono); font-size:13.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--meta); margin:0 0 clamp(14px,2.2vh,22px); }
+h1, h2.t1 { font-family:var(--serif); font-weight:400; letter-spacing:-0.015em; line-height:1.06; font-size:clamp(32px,2.7vw,44px); margin:0 0 clamp(16px,2.6vh,28px); text-wrap:balance; }
+h1 span, h2.t1 span { font-style:italic; color:var(--blue); }
+.lede2 { font-family:var(--serif); font-size:clamp(20px,min(1.45vw,3vh),24px); line-height:1.45; color:var(--ink); margin:0 0 clamp(14px,2.4vh,26px); max-width:30em; }
+p.th { font-size:clamp(16px,1.1vw,18px); line-height:1.75; color:var(--body); margin:0 0 clamp(14px,2.4vh,24px); max-width:46ch; }
+p.th b { color:var(--ink); font-weight:600; }
+p.source { font-size:13px; line-height:1.55; color:var(--meta); margin:12px 0 0; max-width:56ch; }
+p.source i { font-style:italic; }
+.lab { display:block; font-family:var(--mono); font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--meta); margin-bottom:16px; }
+.lab.bleu { color:var(--blue); }
+.cadre { background:var(--card); border:1px solid var(--hair2); border-radius:4px; padding:clamp(24px,3.6vh,36px) clamp(28px,2.6vw,40px); }
+.cadre.bleu { border-color:var(--blue); }
+.cta { margin-top:clamp(16px,2.8vh,30px); display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.cta button, .cta a.btn { font-weight:600; font-size:clamp(17px,1.2vw,20px); color:var(--paper); background:var(--ink); border:0; border-radius:3px; padding:13px 26px; cursor:pointer; text-decoration:none; display:inline-block; }
+.cta button:hover, .cta a.btn:hover { background:#000; }
+.cta button.second, .cta a.btn.second { background:transparent; color:var(--ink); border:1px solid var(--hair2); }
+.cta button.second:hover, .cta a.btn.second:hover { background:var(--card); }
+/* un écran = à gauche ce qu'on explique ou ce qu'on demande, à droite ce qu'on produit */
+.contenu.deux { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(44px,4.6vw,80px); align-items:center; }
+.contenu.deux > * { min-width:0; }
+/* l'ouverture */
+.heros h1, .heros h2.t1 { font-size:clamp(40px,3.9vw,60px); line-height:1; margin-bottom:clamp(16px,2.8vh,30px); }
+.heros .lede2 { max-width:26em; }
+.cadre.plan4 .lab { margin-bottom:clamp(16px,2.8vh,28px); line-height:1.7; }
+ol.quatre { list-style:none; margin:0; padding:0; counter-reset:q; }
+ol.quatre li { counter-increment:q; display:grid; grid-template-columns:44px 1fr; align-items:baseline; padding:clamp(14px,2.4vh,24px) 0; border-top:1px solid var(--hair); font-family:var(--serif); font-size:clamp(21px,1.7vw,28px); line-height:1.25; }
+ol.quatre li:first-child { border-top:0; padding-top:0; } ol.quatre li:last-child { padding-bottom:0; }
+ol.quatre li::before { content:counter(q); font-family:var(--serif); font-size:clamp(21px,1.7vw,28px); line-height:1; color:var(--blue); }
+.pont .cadre.bleu p { margin:0 0 16px; font-size:clamp(16px,1.1vw,19px); line-height:1.6; color:var(--ink); }
+.pont .cadre.bleu p.m { font-family:var(--serif); font-size:clamp(23px,1.7vw,30px); line-height:1.3; }
+.pont .cadre.bleu .cta { margin-top:18px; } .pont .cadre.bleu .cta a.btn { font-size:16px; padding:12px 20px; white-space:nowrap; }
+@media (min-width: 901px) { .contenu { padding-top:clamp(100px,calc(11vh + 24px),140px); } }
+@media (max-width: 900px) {
+  body { overflow:auto; } .ecrans { height:auto; } .ecran { position:relative; display:none; } .ecran.actif { display:block; }
+  .entete { position:relative; top:0; }
+  .contenu, .contenu.deux { padding:28px 20px 60px; grid-template-columns:1fr; gap:28px; }
+  .heros h1, .heros h2.t1 { font-size:38px; } h1, h2.t1 { font-size:30px; }
+  .tuiles, .temps { grid-template-columns:1fr; }
+  .entonnoir > div { grid-template-columns:72px 1fr; } .entonnoir em { grid-column:2; }
+}
+.heros .note { font-size:15px; color:var(--meta); }
+.objs { display:flex; gap:6px; padding:4px; background:var(--paper); border:1px solid var(--hair); border-radius:999px; margin:0 0 clamp(8px,1.2vh,14px); }
+.objs button { flex:1; border:0; background:none; border-radius:999px; padding:7px 10px; font-size:13.5px; font-weight:600; color:var(--meta); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; }
+.objs button .n { width:20px; height:20px; border-radius:50%; border:1.5px solid currentColor; display:inline-grid; place-items:center; font-size:11px; }
+.objs button.on { background:var(--ink); color:var(--paper); }
+h1 span.noir, h2.t1 span.noir { font-style:normal; color:var(--ink); }
+.cadre.plan4 p.reste { margin:clamp(14px,2.4vh,22px) 0 0; padding-top:clamp(12px,2vh,18px); border-top:1px solid var(--hair); font-size:clamp(15.5px,1.05vw,17.5px); color:var(--body); }
+.cadre.plan4 p.reste b { color:var(--ink); }
+/* fiche 2 · votre cible : les trois choix, la cible de mazeo étiquetée, les choix à cocher, le compteur, la cible finale */
+ol.cinq { list-style:none; margin:0; padding:0; counter-reset:c; }
+ol.cinq li { counter-increment:c; display:grid; grid-template-columns:40px 1fr; align-items:baseline; padding:clamp(14px,2.4vh,22px) 0; border-top:1px solid var(--hair); }
+ol.cinq li:first-child { border-top:0; padding-top:0; } ol.cinq li:last-child { padding-bottom:0; }
+ol.cinq li::before { content:counter(c); font-family:var(--serif); font-size:clamp(21px,1.7vw,28px); line-height:1; color:var(--blue); }
+ol.cinq b { display:block; font-family:var(--serif); font-weight:400; font-size:clamp(22px,1.7vw,28px); line-height:1.2; color:var(--ink); }
+ol.cinq span { display:block; font-size:clamp(15px,1.05vw,17px); color:var(--body); line-height:1.45; margin-top:4px; }
+.parts .part { display:grid; grid-template-columns:150px 1fr; gap:18px; padding:clamp(14px,2.4vh,22px) 0; border-top:1px solid var(--hair); }
+.parts .part:first-of-type { border-top:0; padding-top:0; } .parts .part:last-child { padding-bottom:0; }
+.parts .part > em { font-style:normal; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); line-height:1.5; padding-top:5px; }
+.parts .part p { margin:0; font-size:clamp(16px,1.15vw,19px); line-height:1.5; color:var(--ink); }
+.parts .part p + p { margin-top:6px; font-size:clamp(14px,1vw,15.5px); color:var(--meta); }
+.cadre.choisir { padding:clamp(18px,2.8vh,28px) clamp(22px,2vw,32px); }
+.cadre.choisir .lab { margin-bottom:12px; } .cadre.choisir .lab + .choix + .lab { margin-top:clamp(14px,2.2vh,20px); }
+.choix { display:flex; flex-wrap:wrap; gap:8px; }
+.choix button { font:inherit; font-size:clamp(13.5px,.98vw,15px); font-weight:500; line-height:1.25; color:var(--ink); background:var(--paper); border:1px solid var(--hair2); border-radius:999px; padding:7px 14px; cursor:pointer; text-align:left; }
+.choix button:hover { border-color:var(--ink); }
+.choix button.on { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.choix.serre { gap:7px; } .choix.serre button { padding:6px 12px; font-size:clamp(13px,.94vw,14.5px); }
+.choix.gros { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; }
+.choix.gros button { border-radius:4px; padding:clamp(7px,1.2vh,10px) 14px; font-weight:600; }
+.choix.gros button small { display:block; font-size:12.5px; font-weight:400; color:var(--meta); margin-top:1px; }
+.choix.gros button.on small { color:#C9CDD3; }
+.compte { display:flex; align-items:baseline; gap:14px; margin:clamp(14px,2.2vh,20px) 0 0; padding-top:clamp(12px,2vh,16px); border-top:1px solid var(--hair); }
+.compte b { font-family:var(--serif); font-weight:400; font-size:clamp(34px,2.9vw,46px); line-height:1; color:var(--blue); white-space:nowrap; }
+.compte span { font-size:clamp(14px,1vw,15.5px); line-height:1.45; color:var(--body); }
+.compte span i { display:block; font-style:normal; font-size:12.5px; color:var(--meta); }
+.champs { margin-top:clamp(14px,2.2vh,20px); }
+.champs label { display:block; }
+.champs label span { display:block; font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--meta); }
+.champs input { width:100%; border:0; border-bottom:1.5px solid var(--hair2); background:transparent; padding:5px 0 7px; font-size:clamp(16px,1.15vw,18px); color:var(--ink); outline:0; border-radius:0; }
+.champs input:focus { border-bottom-color:var(--blue); } .champs input::placeholder { color:var(--meta2); }
+.cible .rang { display:grid; grid-template-columns:150px 1fr auto; gap:18px; align-items:baseline; padding:clamp(10px,1.7vh,15px) 0; border-top:1px solid var(--hair); }
+.cible .rang:first-of-type { border-top:0; padding-top:0; }
+.cible .rang > em { font-style:normal; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); line-height:1.5; }
+.cible .rang > span { font-size:clamp(15.5px,1.1vw,18px); line-height:1.45; color:var(--ink); }
+.cible .rang > span.vide { color:var(--meta2); }
+.cible .rang > button { font:inherit; font-size:13px; color:var(--meta); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.cible .rang > button:hover { color:var(--ink); }
+.final .cta button { font-size:16px; padding:12px 20px; }
+.contenu.deux.final { grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); }
+@media (max-width: 900px) { .parts .part, .cible .rang { grid-template-columns:1fr; gap:2px; } .cible .rang > button { justify-self:start; } .choix.gros { grid-template-columns:1fr; } .contenu.deux.final { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="/assets/academy/entete.css">
+</head>
+<body><script src="/assets/fil-ressources.js"></script>
+<header class="entete"><div class="in">
+  <div class="logo">
+    <a class="nm" href="/en/academy" aria-label="growth academy"><svg viewBox="0 0 24 24" fill="none" stroke="#007BFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 21v-6M12 21V9M20 21V3"/></svg>growth academy</a>
+    <span class="par">by <a class="mz" href="/?lang=en" aria-label="mazeo">mazeo<i>.</i></a></span>
+  </div>
+  <div class="droite"><a class="lang" href="/votre-cible" hreflang="fr" aria-label="Version française" title="Version française"><span class="flag" id="flag"></span></a><div class="share"><button class="pill" id="share" type="button" aria-expanded="false">Share</button><div class="share-menu" id="share-menu" hidden></div></div></div>
+  <div class="bar"><i id="bar"></i></div>
+</div></header>
+
+<div class="ecrans" id="ecrans">
+<!-- 1 · Opening -->
+<section class="ecran">
+  <div class="contenu deux heros">
+    <div>
+      <h1>Your target: <span>who to contact, and when?</span></h1>
+      <p class="lede2">The clearer your target, the easier it is to sell. Here, we define yours in three choices: the right company, the right person, the right moment.</p>
+      <div class="cta"><button type="button" data-suivant>Define my target</button><span class="note">5 minutes.</span></div>
+    </div>
+    <div class="cadre plan4">
+      <span class="lab">At the end, you leave with</span>
+      <ol class="quatre">
+        <li>Your priority target, in five lines</li>
+        <li>The roles to contact, and the right moment</li>
+        <li>The number of companies that match it</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Theory -->
+<section class="ecran">
+  <div class="contenu deux">
+    <div>
+      <p class="sur">Theory</p>
+      <h2 class="t1">A target comes down <span>to three choices.</span></h2>
+      <p class="lede2">Start from your best clients. What they have in common describes your target: the companies that look like them.</p>
+      <div class="cta"><button type="button" data-suivant>See an example</button></div>
+      <p class="source">Source: Philip Kotler, professor of marketing at the Kellogg School of Management, <i>Marketing Management</i> (1967): you segment your market, choose your target, then position yourself for it.</p>
+    </div>
+    <div class="cadre">
+      <span class="lab">The three choices</span>
+      <ol class="cinq">
+        <li><div><b>The right company</b><span>Its type, its sector, its size.</span></div></li>
+        <li><div><b>The right person</b><span>The role your offer is useful to.</span></div></li>
+        <li><div><b>The right moment</b><span>The event that gives you a reason to write to them today.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Example: mazeo's target -->
+<section class="ecran">
+  <div class="contenu deux">
+    <div>
+      <p class="sur">Example</p>
+      <h2 class="t1">mazeo's <span>target.</span></h2>
+      <p class="lede2">This is the target we have been prospecting since September&nbsp;2026. All three choices are there.</p>
+      <p class="th"><b>In ten weeks: over 70&nbsp;demos booked.</b></p>
+      <div class="cta"><button type="button" data-suivant>Your turn</button></div>
+    </div>
+    <div class="cadre parts">
+      <span class="lab">mazeo's target</span>
+      <div class="part"><em>The right company</em><div><p>Market research providers: research agencies, fieldwork and panel companies, software vendors.</p><p>393 companies in our database.</p></div></div>
+      <div class="part"><em>The right person</em><div><p>The managing director, or the person in charge of business development.</p></div></div>
+      <div class="part"><em>The right moment</em><div><p>The company exhibits at the Printemps des Études, the French market research trade show. Or one of its leaders signs up on mazeo.co.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Your turn 1: company type -->
+<section class="ecran">
+  <div class="contenu deux">
+    <div>
+      <p class="sur">Your turn · 1 of 5 · the right company</p>
+      <h2 class="t1">What type of company <span>do you target?</span></h2>
+      <p class="lede2">Start with the type of company your best clients are. You can choose several.</p>
+      <div class="cta"><button type="button" data-suivant>Next question</button></div>
+    </div>
+    <div class="cadre choisir">
+      <span class="lab">Your choice</span>
+      <div class="choix gros" data-choix="types"></div>
+      <p class="compte" data-compte="1"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Your turn 2: sectors -->
+<section class="ecran">
+  <div class="contenu deux">
+    <div>
+      <p class="sur">Your turn · 2 of 5 · the right company</p>
+      <h2 class="t1">In which <span>sectors?</span></h2>
+      <p class="lede2">Choose the sectors of your best clients: those who signed quickly, and come back every year.</p>
+      <div class="cta"><button type="button" data-suivant>Next question</button></div>
+    </div>
+    <div class="cadre choisir">
+      <span class="lab">Your choice</span>
+      <div class="choix serre" data-choix="secteurs"></div>
+      <p class="compte" data-compte="2"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Your turn 3: size -->
+<section class="ecran">
+  <div class="contenu deux">
+    <div>
+      <p class="sur">Your turn · 3 of 5 · the right company</p>
+      <h2 class="t1">What company <span>size?</span></h2>
+      <p class="lede2">One or more sizes, by number of employees. Again, look at your best clients.</p>
+      <div class="cta"><button type="button" data-suivant>Next question</button></div>
+    </div>
+    <div class="cadre choisir">
+      <span class="lab">Your choice</span>
+      <div class="choix gros" data-choix="tailles"></div>
+      <p class="compte" data-compte="3"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Your turn 4: the right person -->
+<section class="ecran">
+  <div class="contenu deux">
+    <div>
+      <p class="sur">Your turn · 4 of 5 · the right person</p>
+      <h2 class="t1">Who to contact <span>in these companies?</span></h2>
+      <p class="lede2">Choose the roles of the people you work with at your best clients. Two or three roles are enough.</p>
+      <div class="cta"><button type="button" data-suivant>Next question</button></div>
+    </div>
+    <div class="cadre choisir">
+      <span class="lab">Your choice</span>
+      <div class="choix" data-choix="fonctions"></div>
+      <div class="champs"><label><span>Another role</span><input name="autre" placeholder="head of sustainability"></label></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Your turn 5: the right moment -->
+<section class="ecran">
+  <div class="contenu deux">
+    <div>
+      <p class="sur">Your turn · 5 of 5 · the right moment</p>
+      <h2 class="t1">When <span>should you write to them?</span></h2>
+      <p class="lede2">An event gives you a reason to write today. Choose the ones that signal a need for your offer.</p>
+      <div class="cta"><button type="button" data-suivant>See my target</button></div>
+    </div>
+    <div class="cadre choisir">
+      <span class="lab">At the company</span>
+      <div class="choix" data-choix="moments" data-groupe="e"></div>
+      <span class="lab">At your contact</span>
+      <div class="choix" data-choix="moments" data-groupe="c"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Your target -->
+<section class="ecran">
+  <div class="contenu deux final">
+    <div>
+      <p class="sur">Your target</p>
+      <h2 class="t1">Here is <span>your target.</span></h2>
+      <p class="lede2">This is your priority target. You can still change each line.</p>
+      <div class="cta"><button type="button" id="copier">Copy my target</button><button type="button" class="second" data-suivant>What next?</button></div>
+    </div>
+    <div class="cadre cible">
+      <span class="lab">Your priority target</span>
+      <div class="rang"><em>Companies</em><span data-ligne="types"></span><button type="button" data-vers="3">Change</button></div>
+      <div class="rang"><em>Sectors</em><span data-ligne="secteurs"></span><button type="button" data-vers="4">Change</button></div>
+      <div class="rang"><em>Size</em><span data-ligne="tailles"></span><button type="button" data-vers="5">Change</button></div>
+      <div class="rang"><em>Who to contact</em><span data-ligne="fonctions"></span><button type="button" data-vers="6">Change</button></div>
+      <div class="rang"><em>When</em><span data-ligne="moments"></span><button type="button" data-vers="7">Change</button></div>
+      <p class="compte" data-compte="3"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · What next -->
+<section class="ecran pont">
+  <div class="contenu deux">
+    <div>
+      <p class="sur">What next</p>
+      <h2 class="t1">A priority target, <span>not a single target.</span></h2>
+      <p class="lede2">Start with this target. You can then add others, each with its own message.</p>
+    </div>
+    <div class="cadre bleu">
+      <span class="lab bleu">In mazeo</span>
+      <p class="m">In mazeo, your target becomes a list of companies.</p>
+      <p>mazeo ranks the companies that match it, tells you who to contact in each one, and flags the right moment.</p>
+      <div class="cta"><a class="btn" href="/en/demo">See mazeo in a demo</a><a class="btn second" href="/en/first-message">Next guide: your first message</a></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script src="/assets/academy/marche.js"></script>
+<script>
+(function () {
+  /* les écrans, comme les fiches 1, 3, 4 et 6 : ?e=N ouvre un écran, Retour du navigateur ramène au précédent */
+  var ecrans = Array.prototype.slice.call(document.querySelectorAll(".ecran")), n = -1;
+  function adresse(k) { var q = new URLSearchParams(location.search); q.set("e", k + 1); return location.pathname + "?" + q.toString(); }
+  function aller(k, mode) {
+    if (k < 0 || k >= ecrans.length) return;
+    if (mode !== "aucun" && k !== n) { try { history[mode === "remplacer" ? "replaceState" : "pushState"]({ e: k + 1 }, "", adresse(k)); } catch (x) {} }
+    n = k;
+    ecrans.forEach(function (e, i) { e.classList.toggle("actif", i === n); e.classList.toggle("passe", i < n); });
+    ecrans[n].scrollTop = 0;
+    document.getElementById("bar").style.width = ((n + 1) / ecrans.length * 100) + "%";
+  }
+  document.querySelectorAll("[data-suivant]").forEach(function (b) { b.addEventListener("click", function () { aller(n + 1); }); });
+  document.querySelectorAll("[data-vers]").forEach(function (b) { b.addEventListener("click", function () { aller(parseInt(b.getAttribute("data-vers"), 10)); }); });
+  document.addEventListener("keydown", function (ev) {
+    var t = ev.target;
+    if (t && t.tagName === "INPUT" && ev.key === "Enter") { aller(n + 1); return; }
+    if (t && (t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    if (ev.key === "ArrowRight" || ev.key === "PageDown") aller(n + 1);
+    if (ev.key === "ArrowLeft" || ev.key === "PageUp") aller(n - 1);
+  });
+
+  var TYPES = [["a", "Brands and advertisers", "they buy research"], ["e", "Research agencies", "they produce research"], ["g", "Consulting firms", "with a research practice"], ["h", "Fieldwork and panels", "fieldwork, panels, samples"], ["i", "Software vendors", "software, platforms"], ["b", "Media and ad sales", "publishers, ad sales houses"], ["f", "Media agencies", "media and communication"], ["c", "Research organisations", "public and semi-public"], ["d", "Universities and schools", "with a research activity"], ["j", "Associations and events", "industry bodies, trade shows"]], TAILLES = [["T", "Micro", "fewer than 10 employees"], ["P", "SME", "10 to 249 employees"], ["E", "Mid-size", "250 to 4,999 employees"], ["G", "Large company", "5,000 employees and more"]], SECTEURS = ["Automotive", "Cosmetics & Beauty", "Luxury", "Fashion & Apparel", "Banking & Insurance", "Real Estate & Construction", "Energy & Environment", "Transport & Tourism", "FMCG / CPG", "Agriculture & Agrifood", "Wine & Spirits", "Telecom", "Healthcare & Pharma", "Tech & Digital", "Media & Advertising", "Gaming & Entertainment", "Sport, Leisure & Culture", "Defense & Security", "Industry & B2B", "Chemicals & Materials", "Veterinary & Animal Health", "Retail & Distribution", "Education & Training", "Public Sector", "Hospitality & Restaurants", "Financial Services", "Professional Services"], FONCTIONS = ["Head of insights and research", "Marketing director", "Product or brand manager", "Head of innovation", "Head of customer experience", "Communications director", "Sales director", "Managing director", "Procurement"], MOMENTS = [["e", "It is hiring in its research team"], ["e", "Its team changes"], ["e", "A new executive arrives"], ["e", "It publishes a call for tenders"], ["e", "It changes its positioning"], ["e", "Its revenue changes"], ["e", "It is in the news"], ["c", "Your contact changes company"], ["c", "Your contact changes role"]];
+
+  /* les réponses : gardées dans ce navigateur seulement, rien ne part ailleurs */
+  var CLE = "academy:fiche2:en", d = {};
+  try { d = JSON.parse(localStorage.getItem(CLE) || "{}"); } catch (x) {}
+  ["types", "secteurs", "tailles", "fonctions", "moments"].forEach(function (k) { if (!Array.isArray(d[k])) d[k] = []; });
+  if (typeof d.autre !== "string") d.autre = "";
+  function garder() { try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (x) {} }
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var propre = function (s) { return String(s || "").trim().replace(/\s+/g, " "); };
+
+  /* les choix à cocher */
+  function bouton(valeur, libelle, sous) { return '<button type="button" data-v="' + esc(valeur) + '" aria-pressed="false">' + esc(libelle) + (sous ? "<small>" + esc(sous) + "</small>" : "") + "</button>"; }
+  document.querySelectorAll("[data-choix]").forEach(function (el) {
+    var k = el.getAttribute("data-choix"), g = el.getAttribute("data-groupe"), h = "";
+    if (k === "types") TYPES.forEach(function (t) { h += bouton(t[0], t[1], t[2]); });
+    if (k === "tailles") TAILLES.forEach(function (t) { h += bouton(t[0], t[1], t[2]); });
+    if (k === "secteurs") SECTEURS.forEach(function (s, i) { h += bouton(i, s); });
+    if (k === "fonctions") FONCTIONS.forEach(function (f) { h += bouton(f, f); });
+    if (k === "moments") MOMENTS.forEach(function (m) { if (m[0] === g) h += bouton(m[1], m[1]); });
+    el.innerHTML = h;
+    el.querySelectorAll("button").forEach(function (b) {
+      var v = k === "secteurs" ? parseInt(b.getAttribute("data-v"), 10) : b.getAttribute("data-v");
+      var mettre = function () { var on = d[k].indexOf(v) > -1; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); };
+      mettre();
+      b.addEventListener("click", function () { var i = d[k].indexOf(v); if (i > -1) d[k].splice(i, 1); else d[k].push(v); mettre(); garder(); afficher(); });
+    });
+  });
+  var autre = document.querySelector('input[name="autre"]');
+  autre.value = d.autre;
+  autre.addEventListener("input", function () { d.autre = autre.value; garder(); afficher(); });
+
+  /* le compteur : le relevé anonyme du marché de mazeo (une entreprise = sa taille, sa catégorie, ses secteurs ; aucun nom) */
+  var M = window.ACADEMY_MARCHE, ents = M ? M.d.split(" ").map(function (x) { var m = /^(.)(.)([A-Z\[]*)(\d*)$/.exec(x); return { t: m[1], c: m[2], s: m[3].split("").map(function (ch) { return ch.charCodeAt(0) - 65; }), n: parseInt(m[4] || "1", 10) }; }) : [];
+  var total = ents.reduce(function (a, e) { return a + e.n; }, 0);
+  var nb = function (x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+  /* k = jusqu'à quelle question on compte : 1 le type, 2 le type et les secteurs, 3 le type, les secteurs et la taille.
+     Un écran ne compte jamais sur un choix fait plus loin : sans choix à l'écran 1, il affiche toute la base. */
+  function compter(k) {
+    return ents.filter(function (e) {
+      return (!d.types.length || d.types.indexOf(e.c) > -1) && (k < 3 || !d.tailles.length || d.tailles.indexOf(e.t) > -1)
+        && (k < 2 || !d.secteurs.length || e.s.some(function (x) { return d.secteurs.indexOf(x) > -1; }));
+    }).reduce(function (a, e) { return a + e.n; }, 0);
+  }
+
+  /* la cible finale, ligne par ligne */
+  var ordre = function (liste, choisis, f) { return liste.filter(function (x, i) { return choisis.indexOf(f(x, i)) > -1; }); };
+  function lignes() {
+    var fonctions = ordre(FONCTIONS, d.fonctions, function (x) { return x; }).concat(propre(d.autre) ? [propre(d.autre)] : []);
+    return {
+      types: [ordre(TYPES, d.types, function (x) { return x[0]; }).map(function (x) { return x[1]; }).join(", "), "All company types"],
+      secteurs: [ordre(SECTEURS, d.secteurs, function (x, i) { return i; }).join(", "), "All sectors"],
+      tailles: [ordre(TAILLES, d.tailles, function (x) { return x[0]; }).map(function (x) { return x[1]; }).join(", "), "All sizes"],
+      fonctions: [fonctions.join(", "), "To be chosen"],
+      moments: [ordre(MOMENTS, d.moments, function (x) { return x[1]; }).map(function (x) { return x[1]; }).join(" · "), "To be chosen"]
+    };
+  }
+  function afficher() {
+    var l = lignes();
+    document.querySelectorAll("[data-ligne]").forEach(function (el) { var x = l[el.getAttribute("data-ligne")]; el.textContent = x[0] || x[1]; el.classList.toggle("vide", !x[0]); });
+    if (!M) { document.querySelectorAll("[data-compte]").forEach(function (el) { el.hidden = true; }); return; }
+    var types = ordre(TYPES, d.types, function (x) { return x[0]; }).map(function (x) { return x[1]; });
+    document.querySelectorAll("[data-compte]").forEach(function (el) {
+      var k = parseInt(el.getAttribute("data-compte"), 10), c = compter(k), choix = [];
+      if (d.types.length) choix.push(types.length > 2 ? types.length + " company types" : types.join(" and "));
+      if (k >= 2 && d.secteurs.length) choix.push(d.secteurs.length + (d.secteurs.length > 1 ? " sectors" : " sector"));
+      if (k >= 3 && d.tailles.length) choix.push(d.tailles.length + (d.tailles.length > 1 ? " sizes" : " size"));
+      var texte = !choix.length ? "market research companies in the mazeo database."
+        : c === 0 ? "companies for these choices. Widen a criterion."
+        : (c > 1 ? "companies match" : "company matches") + " your choices, out of the " + nb(total) + " in the mazeo database.";
+      el.innerHTML = "<b>" + nb(c) + "</b><span>" + texte + "<i>" + (choix.length ? "Your choices: " + esc(choix.join(" · ")) + ". " : "") + "Data as of " + esc(M.date_en || M.date) + ".</i></span>";
+    });
+  }
+  afficher();
+
+  var copier = document.getElementById("copier");
+  copier.addEventListener("click", function () {
+    var l = lignes(), v = function (k) { return l[k][0] || l[k][1]; };
+    var txt = "Our priority target\n\nCompanies: " + v("types") + "\nSectors: " + v("secteurs") + "\nSize: " + v("tailles") + "\nWho to contact: " + v("fonctions") + "\nWhen: " + v("moments");
+    var fait = function () { copier.textContent = "Copied ✓"; setTimeout(function () { copier.textContent = "Copy my target"; }, 1800); };
+    try { navigator.clipboard.writeText(txt).then(fait, function () {}); } catch (x) {}
+  });
+
+  aller(Math.max(0, (parseInt(new URLSearchParams(location.search).get("e"), 10) || 1) - 1), "remplacer");
+  window.addEventListener("popstate", function (ev) { aller(((ev.state && ev.state.e) || 1) - 1, "aucun"); });
+})();
+</script>
+
+
+<script>
+const ICONS = {
+  "in": '<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+  wa: '<svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.9 9.88M20.47 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.94L0 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>',
+  link: '<svg viewBox="0 0 24 24"><path d="M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 1 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z"/></svg>'
+};
+const FLAGS = {
+  fr: '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>',
+  en: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"></rect><path d="M0,0 30,20 M30,0 0,20" stroke="#fff" stroke-width="4"></path><path d="M0,0 30,20 M30,0 0,20" stroke="#C8102E" stroke-width="1.6"></path><path d="M15,0 V20 M0,10 H30" stroke="#fff" stroke-width="6.6"></path><path d="M15,0 V20 M0,10 H30" stroke="#C8102E" stroke-width="4"></path></svg>'
+};
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  $("flag").innerHTML = FLAGS.fr;
+  /* Share: the same menu as the other guides */
+  var URL_PAGE = "https://www.mazeo.co/en/target", TXT = "Your target: who to contact, and when? Define it in three choices. A practical guide from the growth academy, by mazeo.";
+  var u = encodeURIComponent(URL_PAGE), tx = encodeURIComponent(TXT + " " + URL_PAGE);
+  var links = [["in", "LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + u], ["wa", "WhatsApp", "https://wa.me/?text=" + tx],
+    ["x", "X", "https://twitter.com/intent/tweet?text=" + encodeURIComponent(TXT) + "&url=" + u], ["mail", "Email", "mailto:?subject=" + encodeURIComponent("Your prospecting target, by mazeo") + "&body=" + tx]];
+  $("share-menu").innerHTML = links.map(function (l) { return '<a href="' + l[2] + '" target="_blank" rel="noopener"><i class="i-' + l[0] + '">' + ICONS[l[0]] + '</i>' + l[1] + '</a>'; }).join("") + '<button type="button" id="copy"><i class="i-link">' + ICONS.link + '</i><span>Copy link</span></button>';
+  $("copy").onclick = function (e) { var lab = e.currentTarget.lastChild; try { navigator.clipboard.writeText(URL_PAGE).then(function () { lab.textContent = "Link copied"; }, function () { lab.textContent = URL_PAGE; }); } catch (x) { lab.textContent = URL_PAGE; } };
+  var btn = $("share"), menu = $("share-menu");
+  btn.onclick = function (e) { e.stopPropagation(); var open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+  document.addEventListener("click", function (e) { if (!e.target.closest(".share")) { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+})();
+</script>
+</body>
+</html>
