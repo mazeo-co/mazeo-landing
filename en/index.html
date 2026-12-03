@@ -141,13 +141,6 @@ button, input { font: inherit; }
 /* ---- Barre ---- */
 .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
 .nav.scrolled { border-bottom-color: var(--line); }
-.annonce { background: var(--ink); color: #fff; text-align: center; font-size: 14.5px; line-height: 1.3; }
-.annonce a { display: inline-flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 10px; padding: 11px 16px; color: #fff; text-decoration: none; }
-.annonce b { font-weight: 600; }
-.annonce a > span { color: rgba(255,255,255,.78); font-weight: 600; }
-.annonce a:hover > span { color: #fff; }
-.annonce-court { display: none; }
-@media (max-width: 640px) { .annonce { font-size: 13.5px; } .annonce a { padding: 10px 12px; gap: 8px; flex-wrap: nowrap; white-space: nowrap; } .annonce-long { display: none; } .annonce-court { display: inline; } .annonce-court::after { content: " ·"; font-weight: 400; color: rgba(255,255,255,.6); } }
 .nav-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .logo { font-family: var(--logo-font); font-weight: 800; font-size: 26px; letter-spacing: -0.5px; color: var(--ink); text-decoration: none; }
 .logo:hover { text-decoration: none; }
@@ -834,10 +827,6 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 <!-- Accès sur démo (16/10) : la classe avant-ouverture garde « Réserver une démo » à la place de « Souscrire ». Ne pas la retirer : depuis le 15/10, un paiement en ligne ouvre un compte tout seul, et les accès s’ouvrent seulement après une démo. -->
 <body class="avant-ouverture">
 
-<!-- Bandeau (16/10) : 15 premiers utilisateurs, accès suivants sur démo. Disparaît avec la classe avant-ouverture du <body>. Il défile avec la page ; le menu reste collé en haut. -->
-<div class="annonce si-avant">
-  <a href="/en/demo" data-href-en="/en/demo"><b class="annonce-long" data-t="an.txt">Our first 15 users are on board, and we’re giving them the white-glove treatment. Want to join them?</b><b class="annonce-court" data-t="an.txt2">Our first 15 users are on board</b><span data-t="an.go">Book a demo&nbsp;→</span></a>
-</div>
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a class="logo" href="#top" aria-label="mazeo">mazeo<span>.</span></a>
@@ -918,6 +907,12 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
           <li data-name="Episto" tabindex="0"><img src="/assets/dp-episto.jpg" alt="Episto" width="66" height="66"></li>
           <li data-name="CollaBoX" tabindex="0"><img src="/assets/clients/collabox.jpg" alt="CollaBoX" width="66" height="66"></li>
           <li data-name="Blumana" tabindex="0"><img src="/assets/clients/blumana.jpg" alt="Blumana" width="66" height="66"></li>
+          <li data-name="Topo Research" tabindex="0"><img src="/assets/clients/topo-research.jpg" alt="Topo Research" width="66" height="66"></li>
+          <li data-name="Techni’Sens" tabindex="0"><img src="/assets/clients/technisens.jpg" alt="Techni’Sens" width="66" height="66"></li>
+          <li data-name="Avenir Focus" tabindex="0"><img src="/assets/clients/avenir-focus.jpg" alt="Avenir Focus" width="66" height="66"></li>
+          <li data-name="BrandTrends" tabindex="0"><img src="/assets/clients/brandtrends.jpg" alt="BrandTrends" width="66" height="66"></li>
+          <li data-name="QualiQuanti" tabindex="0"><img src="/assets/clients/qualiquanti.jpg" alt="QualiQuanti" width="66" height="66"></li>
+          <li data-name="Adding-Light" tabindex="0"><img src="/assets/clients/adding-light.jpg" alt="Adding-Light" width="66" height="66"></li>
         </ul>
       </div>
     </div>
@@ -1321,7 +1316,7 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
         </details>
         <details>
           <summary data-t="fq4">How do I get access?</summary>
-          <div class="a si-avant" data-t="fa4.avant">mazeo has welcomed its first 15 users, and we’re giving them the white-glove treatment. To be among the next ones, <a href="/en/demo">book a 30-minute demo</a>: we will show you mazeo and answer your questions.</div>
+          <div class="a si-avant" data-t="fa4.avant">Access starts with a 30-minute demo: we show you mazeo and answer your questions. <a href="/en/demo">Book your demo</a>.</div>
           <div class="a si-ouvert" data-t="fa4">Choose your plan under <a href="#prix">Pricing</a> and subscribe online: your access opens within one business day. Prefer to see mazeo first? <a href="/en/demo">Book a 30-minute demo</a>.</div>
         </details>
       </div>
@@ -1379,7 +1374,7 @@ document.documentElement.classList.add("js");
     "rs.pT": "Le Pitch des études: how research providers position themselves", "rs.pD": "Only 6% clearly say what problem they solve. Test yours.", "rs.gBy": "presented by", "rs.gT": "The growth academy: prospecting basics", "rs.gD": "Short, free practical guides to prospect better.", "rs.vT": "Le Village des études: the industry in figures", "rs.vD": "13,000 professionals, 1,300 companies: who does research in France.", "rs.qBy": "presented by", "rs.qShow": "The Great Market<br><span>Research</span> Quiz", "rs.qT": "The Great Market Research Quiz", "rs.qD": "Ten questions, three minutes. Your score against the industry.",
     "rs.sL1a": "market research ", "rs.sL1b": "events", "rs.sL2": "Worldwide", "rs.aT": "Dernier appel: public research tenders", "rs.bL1": "The insight<br>job board", "rs.bL2": "France", "rs.bT": "The insight job board", "rs.bD": "Who is hiring in market research. Checked daily.", "rs.aD": "Open research tenders in France, checked daily.", "rs.sT": "Market research events", "rs.sD": "62 trade shows and conferences worldwide: dates, prices, audience.",
     "nav.price": "Pricing", "px.eyebrow": "Pricing", "px.h2": "The whole industry. One tool. <em>All included.</em>", "px.t.year": "12-month commitment", "px.t.gain": "−17%", "px.t.month": "Monthly, no commitment", "px.ent.lbl": "Companies", "px.ent.who": "From a single user. Add your colleagues whenever you want.", "px.ent.unit": "excl. VAT per person per month", "px.ent.ys": "12-month commitment, paid monthly or in one go.", "px.fre.lbl": "Freelancers", "px.fre.who": "One seat, for freelancers.", "px.fre.unit": "excl. VAT per month", "px.fre.ys": "12-month commitment, paid monthly or in one go.", "px.ms": "No commitment. Stop whenever you want, or pause for up to 6 months a year at no cost.", "px.m.lbl": "No commitment", "px.y.lbl": "12-month commitment", "px.m.sub": "Stop whenever you want. Pause for up to 6 months a year, at no cost.", "px.y.sub": "Paid monthly or in one go. No pause.", "px.open": "Access starts with a 30-minute demo.", "px.demo": "Book a demo", "px.btn": "Subscribe", "px.btn2": "Subscribe", "px.inc": "Included in both plans", "px.q.mail": "Work emails", "px.q.mob": "Mobile numbers", "px.q.e120": "120 per month", "px.q.m40": "40 per month", "px.q.e60": "60 per month", "px.q.m20": "20 per month", "px.q.rep": "What you have left at the end of the month is added to the next month.", "px.f1": "1,300+ market research companies", "px.f2": "13,000+ contacts, email and mobile in one click", "px.f3": "Companies recommended for your offer", "px.f4": "11 types of business signals", "px.f5": "Signal alerts on the companies and contacts you follow", "px.f6": "Email and LinkedIn sequences, from first message to first meeting", "px.f7": "Personalised message writer", "px.f8": "LinkedIn and email connectors: you send from mazeo", "px.join.avant": "Your company already uses mazeo? Ask your team admin for access.", "px.join": "Is your company already a mazeo customer? Subscribe to your seat here: you will join your team in the app.", "px.rch": "Need more contact details?", "px.rch.s": "Buy extra emails and mobile numbers. They stay available until you use them.", "px.rch1": "100 extra work emails revealed", "px.rch2": "20 extra mobile numbers revealed", "px.ht": "excl. VAT", "px.ht2": "excl. VAT", "px.c.h": "mazeo replaces four tools. <em>And costs less.</em>", "px.c.lbl1": "Without mazeo: 4 subscriptions per person", "px.c.r1": "Finding the right contacts", "px.c.r2": "Work emails and mobile numbers", "px.c.r3": "Email and LinkedIn sequences", "px.c.r4": "Monitoring and signals", "px.c.rodz": "Rodz, Starter pack", "px.c.tot": "Total without mazeo", "px.c.tots": "and 4 tools to learn and connect", "px.c.with": "With mazeo: one tool, dedicated to market research", "px.c.wy": "With a 12-month commitment. €299 without commitment.", "px.c.wm": "No commitment. €249 with a 12-month commitment.", "px.cta1": "Choose my plan", "px.cta2": "Book a demo", "px.c.src": "Public prices excl. VAT, per person per month, on monthly billing, taken from the vendors’ websites on 27 and 30 September 2026. Rodz: credit pack without subscription, entry price.", "px.a121": "€121", "px.a139": "€139", "px.a149": "€149", "px.a179": "€179", "px.a249": "€249", "px.a299": "€299", "px.a369": "€369", "px.a50": "€50", "px.a59": "€59", "px.a15": "€15", "px.a249c": "€249", "px.a299c": "€299", "px.a15b": "€15", "px.a299s": "€299", "px.a179s": "€179", "px.c.sy": "€120 less per person, every month", "px.c.sm": "€70 less per person, every month",
-    "nav.signals": "Signals", "nav.pipeline": "Pipeline", "nav.login": "Log in", "nav.cta": "Book a demo", "an.txt": "Our first 15 users are on board, and we’re giving them the white-glove treatment. Want to join them?", "an.txt2": "Our first 15 users are on board", "an.go": "Book a demo&nbsp;→",
+    "nav.signals": "Signals", "nav.pipeline": "Pipeline", "nav.login": "Log in", "nav.cta": "Book a demo",
     "hero.h1": "The only prospecting tool <em>built for market research.</em>",
     "hero.lead": "The entire industry, scored &amp; updated in real time.", "hero.promise": "Your next clients are already on mazeo.", "hero.promise2": "The right company, the right person, at the right time.", "hero.playClose": "Close the video", "hero.play": "Discover mazeo on video", "nav.market": "The Market", "mk.name": "The Market",
     "form.email": "Work email", "form.submit": "Book a demo",
@@ -1437,7 +1432,7 @@ document.documentElement.classList.add("js");
     "fq1": "Where does the data come from?", "fa1": "From public sources: LinkedIn, websites, the company register, job posts, public tenders, social networks. Updated in real time. Work email and mobile number for most contacts. GDPR-compliant: anyone listed in mazeo can access, correct or remove their data by writing to us.",
     "fq2": "How is it different from LinkedIn Sales Navigator?", "fa2": "Sales Navigator and other generalist tools do not understand the specifics of market research. They make it hard to find the right companies and the right people. mazeo is built for this field: every company scored on its needs and its offer, its signals, and the right person with their contact details.",
     "fq3": "Who sends the messages?", "fa3": "You do. The writer drafts, you review, and you send from mazeo with your LinkedIn account or your mailbox.",
-    "fq4": "How do I get access?", "fa4.avant": "mazeo has welcomed its first 15 users, and we’re giving them the white-glove treatment. To be among the next ones, <a href=\"/en/demo\">book a 30-minute demo</a>: we will show you mazeo and answer your questions.", "fa4": "Choose your plan under <a href=\"#prix\">Pricing</a> and subscribe online: your access opens within one business day. Prefer to see mazeo first? <a href=\"/en/demo\">Book a 30-minute demo</a>.",
+    "fq4": "How do I get access?", "fa4.avant": "Access starts with a 30-minute demo: we show you mazeo and answer your questions. <a href=\"/en/demo\">Book your demo</a>.", "fa4": "Choose your plan under <a href=\"#prix\">Pricing</a> and subscribe online: your access opens within one business day. Prefer to see mazeo first? <a href=\"/en/demo\">Book a 30-minute demo</a>.",
     "final.h2": "Your next clients are already <em>on mazeo.</em>",
     "final.p.avant": "Leave your email, then pick your slot for a 30-minute demo.",
     "final.p": "Leave your email, then pick your slot for a 30-minute demo. Or <a href=\"#prix\">subscribe right away</a>.",
@@ -2233,7 +2228,7 @@ document.documentElement.classList.add("js");
   /* Liens vers une section de la page, et logo (02/10) : un défilement doux, le même pour tous, piloté ici plutôt que par le navigateur.
      Le navigateur faisait parfois sauter la page sur le long trajet jusqu'au prix. Ici, chaque image du défilement recalcule
      où se trouve la section : si la page bouge pendant le trajet (images, carte du marché), l'arrivée suit sans à-coup.
-     Le logo remonte tout en haut, bandeau compris. Une molette, un doigt ou une touche arrêtent le défilement en cours. */
+     Le logo remonte tout en haut. Une molette, un doigt ou une touche arrêtent le défilement en cours. */
   var SECTIONS = ["market", "signaux", "pipeline", "prix", "comparatif", "ressources", "faq"];
   var trajet = 0;
   function arreter() { trajet++; }
