@@ -93,6 +93,7 @@ section.bloc{padding-block:72px 8px}
 .groupe .sur span{color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:none;font-size:14px}
 
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.trio{grid-template-columns:repeat(3,1fr);gap:24px}
 .carte{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .carte:hover{transform:translateY(-3px);box-shadow:0 28px 56px -32px rgba(21,18,16,.45)}
 .carte .img{position:relative;aspect-ratio:16/9;background:var(--nuit)}
@@ -107,7 +108,7 @@ section.bloc{padding-block:72px 8px}
 
 /* le prochain chapitre */
 .prochain-bloc{display:grid;grid-template-columns:1.05fr .95fr;border-radius:18px;overflow:hidden;background:var(--nuit);color:#EDE6DA}
-.prochain-bloc .img{min-height:360px;background:url(/assets/100-ans/ch2.jpg) center/cover}
+.prochain-bloc .img{min-height:360px;background:url(/assets/100-ans/ch3.jpg) center/cover}
 .prochain-bloc .txt{padding:44px 48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .prochain-bloc h3{color:#fff;font-size:28px;line-height:1.18;margin-bottom:12px}
 .prochain-bloc p{margin:0 0 22px;font-size:16px;color:#CFC6B8}
@@ -198,11 +199,11 @@ section.bloc{padding-block:72px 8px}
 
   <section class="bloc" id="chapitres">
     <h2>Les épisodes</h2>
-    <p class="intro">Le film sort épisode par épisode : une introduction, neuf chapitres, une conclusion. Deux sont en ligne. Les suivants arrivent un par un.</p>
+    <p class="intro">Le film sort épisode par épisode : une introduction, neuf chapitres, une conclusion. Trois sont en ligne. Les suivants arrivent un par un.</p>
 
     <div class="groupe">
-      <p class="sur">En ligne <span>2 épisodes, moins de trois minutes chacun</span></p>
-      <div class="duo">
+      <p class="sur">En ligne <span>3 épisodes, moins de quatre minutes chacun</span></p>
+      <div class="duo trio">
         <a class="carte" href="#haut" data-film="introduction">
           <div class="img"><img src="/assets/100-ans/intro.jpg" width="1280" height="720" alt="" loading="lazy"><span class="duree">1 min 25</span></div>
           <div class="corps">
@@ -221,17 +222,26 @@ section.bloc{padding-block:72px 8px}
             <span class="lien">Regarder</span>
           </div>
         </a>
+        <a class="carte" href="#haut" data-film="chapitre-2">
+          <div class="img"><img src="/assets/100-ans/ch2.jpg" width="1280" height="720" alt="" loading="lazy"><span class="duree">3 min 22</span></div>
+          <div class="corps">
+            <span class="tag">Chapitre 2 · 1936 · L'échantillon</span>
+            <h3>La naissance du sondage politique</h3>
+            <p>Un grand magazine écrit à dix millions d'Américains. Un jeune sondeur n'en interroge que cinquante mille. Chacun annonce un vainqueur différent, et c'est le sondeur qui a raison.</p>
+            <span class="lien">Regarder</span>
+          </div>
+        </a>
       </div>
     </div>
 
     <div class="groupe" id="prochain">
       <p class="sur">Prochain épisode</p>
       <div class="prochain-bloc">
-        <div class="img" role="img" aria-label="Le plateau du chapitre 2 : un immeuble de presse, des maisons, des pions de couleur."></div>
+        <div class="img" role="img" aria-label="Le plateau du chapitre 3 : deux savons, un sondeur et un psychologue face à face."></div>
         <div class="txt">
-          <span class="tag">Chapitre 2 · 1936 · L'échantillon</span>
-          <h3>Pour savoir ce que pense tout un pays, combien de gens faut-il interroger ?</h3>
-          <p>Un grand magazine écrit à dix millions d'Américains. Un jeune chercheur en interroge beaucoup moins. Un seul des deux aura raison.</p>
+          <span class="tag">Chapitre 3 · 1941 · Le pourquoi</span>
+          <h3>Comment savoir pourquoi les gens aiment ce qu'ils aiment ?</h3>
+          <p>Pourquoi achète-t-on un savon plutôt qu'un autre ? Les sondeurs le demandent aux acheteurs. Un jeune psychologue, tout juste arrivé de Vienne, affirme que cela ne sert à rien.</p>
           <form class="form" id="alerte" novalidate>
             <div class="ligne"><input type="email" id="alerte-email" placeholder="Email professionnel" aria-label="Email professionnel" autocomplete="email" required><button class="cta" type="submit">Me prévenir de sa sortie</button></div>
             <p class="msg" id="alerte-msg" role="status" aria-live="polite"></p>
@@ -243,7 +253,6 @@ section.bloc{padding-block:72px 8px}
     <div class="groupe">
       <p class="sur">À venir <span>chaque chapitre répond à une question</span></p>
       <div class="avenir">
-        <div class="av"><span class="n">3</span><span class="quand">1941 · Le pourquoi</span><h3>Comment savoir pourquoi les gens aiment ce qu'ils aiment ?</h3></div>
         <div class="av"><span class="n">4</span><span class="quand">1985 · La question</span><h3>Une étude peut-elle être juste, et mener quand même à une erreur ?</h3></div>
         <div class="av"><span class="n">5</span><span class="quand">1995 · Observer</span><h3>Comment savoir ce que les gens font, sans rien leur demander ?</h3></div>
         <div class="av"><span class="n">6</span><span class="quand">2000 · Les panels en ligne</span><h3>Comment interroger des milliers de personnes en quelques jours ?</h3></div>
@@ -274,8 +283,18 @@ section.bloc{padding-block:72px 8px}
           <tr><td>Plus de mille milliards de dollars de publicité par an.</td><td>WARC, octobre 2026 ; WPP Media, juin 2026.</td></tr>
         </table>
       </details>
+      <details open>
+        <summary>Chapitre 2 · 1936 · L'échantillon <span>5 sources</span></summary>
+        <table>
+          <tr><td>Dix millions de cartes envoyées, plus de deux millions de réponses. Le magazine annonce Roosevelt battu ; il est réélu avec 61 % des voix.</td><td>Dominic Lusinchi, « "President" Landon and the 1936 <i>Literary Digest</i> Poll », <i>Social Science History</i>, 2012.</td></tr>
+          <tr><td>La cause de l'erreur : les adversaires de Roosevelt ont renvoyé leur carte bien plus souvent que ses partisans. Si tout le monde avait répondu, le magazine aurait annoncé le bon vainqueur.</td><td>Même article ; Peverill Squire, <i>Public Opinion Quarterly</i>, 1988.</td></tr>
+          <tr><td>Le magazine avait annoncé le bon vainqueur aux élections précédentes. Gallup promet de rembourser les journaux si le magazine tombe plus juste que lui.</td><td>PBS, <i>The First Measured Century</i>.</td></tr>
+          <tr><td>Dès l'été 1936, Gallup écrit que la méthode du magazine donnera le mauvais vainqueur.</td><td>Chronique « America Speaks » du 12 juillet 1936, citée par Sharon Lohr et J. Michael Brick, <i>Statistics, Politics and Policy</i>, 2017.</td></tr>
+          <tr><td>Aujourd'hui, la plupart des sondages reposent sur un échantillon représentatif d'un millier de personnes.</td><td>Ipsos, « Les questions que vous vous posez sur les sondages ».</td></tr>
+        </table>
+      </details>
       <details>
-        <summary>Chapitres 2 à 9 <span>publiées avec chaque chapitre</span></summary>
+        <summary>Chapitres 3 à 9 <span>publiées avec chaque chapitre</span></summary>
         <p class="vide">Les sources de chaque chapitre paraissent le jour de sa sortie.</p>
       </details>
     </div>
@@ -299,7 +318,8 @@ section.bloc{padding-block:72px 8px}
    mettre le chapitre suivant dans « Prochain épisode », et ouvrir ses sources. */
 const FILMS = {
   "introduction": { titre: "L'introduction", duree: "1 min 25", affiche: "/assets/100-ans/intro.jpg", youtube: "k-MqhRSUmSs", fichier: "/assets/100-ans/films/introduction.mp4" },
-  "chapitre-1": { titre: "Chapitre 1 · 1923 · Demander", duree: "2 min 35", affiche: "/assets/100-ans/ch1.jpg", youtube: "7z2y_jWrFrw", fichier: "/assets/100-ans/films/chapitre-1.mp4" }
+  "chapitre-1": { titre: "Chapitre 1 · 1923 · Demander", duree: "2 min 35", affiche: "/assets/100-ans/ch1.jpg", youtube: "7z2y_jWrFrw", fichier: "/assets/100-ans/films/chapitre-1.mp4" },
+  "chapitre-2": { titre: "Chapitre 2 · 1936 · L'échantillon", duree: "3 min 22", affiche: "/assets/100-ans/ch2.jpg", youtube: "fIUANiyxUR0" }
 };
 const $ = id => document.getElementById(id);
 (function () {
