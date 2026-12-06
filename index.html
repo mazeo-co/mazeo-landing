@@ -152,6 +152,16 @@ button, input { font: inherit; }
 @media (max-width: 1080px) { .nav-links { gap: 15px; margin-left: 22px; } .nav-right .btn { padding: 11px 16px; } }
 .nav-links a:hover { color: var(--ink); text-decoration: none; }
 .nav-right { display: flex; align-items: center; gap: 10px; }
+/* Bouton de langue du menu : drapeau de la langue d'arrivée + son code (américain vers l'anglais, français au retour) */
+.nav-lang { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: var(--r-btn); color: var(--slate); font-size: 14px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
+.nav-lang:hover { background: var(--soft); color: var(--ink); text-decoration: none; }
+.nav-lang .fl { position: relative; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; flex: none; }
+.nav-lang .fl::after { content: ""; position: absolute; inset: 0; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.nav-lang .fl svg { display: block; width: 100%; height: 100%; }
+.nav-lang .fl-fr, html[lang="en"] .nav-lang .fl-us { display: none; }
+html[lang="en"] .nav-lang .fl-fr { display: block; }
+@media (max-width: 420px) { .nav-lang { padding: 8px 6px; } }
+@media (max-width: 360px) { .nav-lang { padding: 8px 4px; } .nav-lang [data-t] { display: none; } }
 @media (max-width: 960px) { .nav-links { display: none; } .nav-login { padding: 9px 12px; font-size: 14px; } .nav-right .btn-primary { padding: 9px 14px; font-size: 14px; } }
 @media (max-width: 420px) { .nav-inner { gap: 12px; } .nav-right { gap: 8px; } .nav-login { display: none; } .logo { font-size: 24px; } .nav-right .btn-primary { padding: 9px 12px; font-size: 13px; } }
 
@@ -840,6 +850,7 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-right">
+      <a class="nav-lang" id="nav-lang" href="/en" data-href-en="/" hreflang="en" lang="en" aria-label="English" data-aria-en="Français"><span class="fl fl-us"><svg viewBox="0 0 20 14" preserveAspectRatio="none" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect y="0.00" width="20" height="1.08" fill="#B22234"/><rect y="2.15" width="20" height="1.08" fill="#B22234"/><rect y="4.31" width="20" height="1.08" fill="#B22234"/><rect y="6.46" width="20" height="1.08" fill="#B22234"/><rect y="8.62" width="20" height="1.08" fill="#B22234"/><rect y="10.77" width="20" height="1.08" fill="#B22234"/><rect y="12.92" width="20" height="1.08" fill="#B22234"/><rect width="9" height="7.54" fill="#3C3B6E"/><g fill="#fff"><circle cx="1.00" cy="1.00" r=".42"/><circle cx="1.00" cy="2.60" r=".42"/><circle cx="1.00" cy="4.20" r=".42"/><circle cx="1.00" cy="5.80" r=".42"/><circle cx="2.75" cy="1.00" r=".42"/><circle cx="2.75" cy="2.60" r=".42"/><circle cx="2.75" cy="4.20" r=".42"/><circle cx="2.75" cy="5.80" r=".42"/><circle cx="4.50" cy="1.00" r=".42"/><circle cx="4.50" cy="2.60" r=".42"/><circle cx="4.50" cy="4.20" r=".42"/><circle cx="4.50" cy="5.80" r=".42"/><circle cx="6.25" cy="1.00" r=".42"/><circle cx="6.25" cy="2.60" r=".42"/><circle cx="6.25" cy="4.20" r=".42"/><circle cx="6.25" cy="5.80" r=".42"/><circle cx="8.00" cy="1.00" r=".42"/><circle cx="8.00" cy="2.60" r=".42"/><circle cx="8.00" cy="4.20" r=".42"/><circle cx="8.00" cy="5.80" r=".42"/></g></svg></span><span class="fl fl-fr"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg></span><span data-t="nav.lang">EN</span></a>
       <a class="btn btn-ghost nav-login" href="https://app.mazeo.co" data-t="nav.login">Se connecter</a>
       <a class="btn btn-primary" href="/demo" data-href-en="/en/demo" data-t="nav.cta">Réserver une démo</a>
     </div>
@@ -1438,7 +1449,7 @@ document.documentElement.classList.add("js");
     "final.p.avant": "Leave your email, then pick your slot for a 30-minute demo.",
     "final.p": "Leave your email, then pick your slot for a 30-minute demo. Or <a href=\"#prix\">subscribe right away</a>.",
     "foot.tagline": "The only prospecting tool built for market research.", "foot.eu": "Data hosted in the European Union", "foot.rgpd": "GDPR-compliant",
-    "foot.privacy": "Privacy", "foot.lang": "Français", "foot.legal": "Legal notice", "foot.terms": "Terms of use", "foot.cgv": "Terms of sale"
+    "foot.privacy": "Privacy", "foot.lang": "Français", "nav.lang": "FR", "foot.legal": "Legal notice", "foot.terms": "Terms of use", "foot.cgv": "Terms of sale"
   };
   var META = {
     fr: { title: "mazeo · le seul outil de prospection dédié au market research", desc: "L’intégralité du secteur, scoré et mis à jour en temps réel. Vos prochains clients sont sur mazeo : la bonne entreprise, la bonne personne, au bon moment." },
@@ -1817,7 +1828,7 @@ document.documentElement.classList.add("js");
   else if (PAGE_EN && qsLang && wanted === "fr") { location.replace("/" + location.hash); }
   setLang(PAGE_EN ? "en" : "fr");
   var langSwitch = document.getElementById("lang-switch");
-  if (langSwitch) langSwitch.addEventListener("click", function () { try { localStorage.setItem("mazeo_lang", lang === "fr" ? "en" : "fr"); } catch (err) {} });
+  [langSwitch, document.getElementById("nav-lang")].forEach(function (a) { if (a) a.addEventListener("click", function () { try { localStorage.setItem("mazeo_lang", lang === "fr" ? "en" : "fr"); } catch (err) {} }); });
 
   /* ---------- Le film (v15) : le bouton ouvre le panneau et lance la lecture ; croix, Échap ou le bouton referment ; contrôles maison ---------- */
   var playBtn = document.getElementById("play"); var videoPanel = document.getElementById("video-panel"); var film = document.getElementById("film"); var frame = document.getElementById("video-frame");
