@@ -74,6 +74,14 @@ button, input { font: inherit; }
 .nav-links a:hover { color: var(--ink); }
 .nav-links a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); padding-block: 6px; }
 .nav-right { display: flex; align-items: center; gap: 10px; }
+/* Bouton de langue du menu, comme sur l'accueil : drapeau de la langue d'arrivée + son code */
+.nav-lang { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: var(--r-btn); color: var(--slate); font-size: 14px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; text-decoration: none; }
+.nav-lang:hover { background: var(--soft); color: var(--ink); text-decoration: none; }
+.nav-lang .fl { position: relative; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; flex: none; }
+.nav-lang .fl::after { content: ""; position: absolute; inset: 0; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.nav-lang .fl svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 420px) { .nav-inner { gap: 12px; } .nav-lang { padding: 8px 6px; } }
+@media (max-width: 360px) { .nav-right { gap: 6px; } .nav-right .btn-primary { padding: 9px 10px; } .nav-lang { padding: 8px 4px; } .nav-lang .code { display: none; } }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: var(--r-btn); font-weight: 600; font-size: 15.5px; line-height: 1.2; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background-color .15s, border-color .15s; }
 .btn-primary { background: var(--blue); color: #fff; }
 .btn-primary:hover { background: var(--blue-deep); }
@@ -403,6 +411,7 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
       <a href="/?lang=en#faq">FAQ</a>
     </nav>
     <div class="nav-right">
+      <a class="nav-lang" href="/ressources" hreflang="fr" lang="fr" aria-label="Français" onclick="try{localStorage.setItem('mazeo_lang','fr')}catch(e){}"><span class="fl"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg></span><span class="code">FR</span></a>
       <a class="btn btn-ghost nav-login" href="https://app.mazeo.co/?hl=en">Log in</a>
       <a class="btn btn-primary" href="/en/demo">Book a demo</a>
     </div>

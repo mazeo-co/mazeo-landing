@@ -500,7 +500,7 @@ a.btn, a.btn:hover { text-decoration: none; }
     var shareTop = shareButton("top");
     barRight.appendChild(el("button", { class: "pill-btn", id: "sound-btn", "aria-pressed": String(soundOn), text: soundOn ? t("soundOn") : t("soundOff"),
       onclick: function () { soundOn = !soundOn; save("gqe_sound", soundOn); renderBar(); tone([660]); } }));
-    var other = LANG === "fr" ? ["en", "Royaume-Uni", "English"] : ["fr", "France", "Français"];
+    var other = LANG === "fr" ? ["en", "États-Unis", "English"] : ["fr", "France", "Français"];
     barRight.appendChild(el("button", { class: "lang", id: "lang-" + other[0], "aria-label": other[2], title: other[2], onclick: function () { if (FORCE_LANG) { location.href = other[0] === "en" ? "/en/quiz" : "/quiz"; return; } LANG = other[0]; save("gqe_lang", LANG); render(); } }, [flag(other[1])]));
     barRight.appendChild(shareTop);
 
