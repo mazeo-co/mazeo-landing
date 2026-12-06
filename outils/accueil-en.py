@@ -62,7 +62,7 @@ AIDE = r"""<!doctype html><meta charset="utf-8"><body><script>
   var film = doc.getElementById("film");
   if (film) { film.setAttribute("aria-label", "mazeo in one minute"); film.setAttribute("poster", "/assets/mazeo-film-poster-en.jpg");
     var so = film.querySelector("source"); if (so) so.setAttribute("src", "/assets/mazeo-film-en.mp4"); }
-  var sw = doc.getElementById("lang-switch"); if (sw) { sw.setAttribute("hreflang", "fr"); sw.setAttribute("lang", "fr"); }
+  doc.querySelectorAll("#lang-switch, #nav-lang").forEach(function (sw) { sw.setAttribute("hreflang", "fr"); sw.setAttribute("lang", "fr"); });
   doc.title = META.title;
   function meta(sel, v) { var m = doc.head.querySelector(sel); if (!m) throw new Error(sel + " introuvable"); m.setAttribute("content", v); }
   meta('meta[name="description"]', META.desc);
