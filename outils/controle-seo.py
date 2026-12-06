@@ -15,7 +15,8 @@ Ce qui est vérifié, page par page (pages indexables : pas de noindex) :
   - une image de partage (og:image) ;
   - chaque lien interne mène à une page qui existe, sans .html ;
   - chaque événement (balisage Event) est à venir et complet : organisateur, intervenant, offre.
-Et pour le site : le plan du site, /en et les copies anglaises sont à jour de leurs sources.
+Et pour le site : le plan du site, /en et les copies anglaises sont à jour de leurs sources ;
+chaque ressource du sommaire (/ressources, /en/resources) a sa carte dans le carrousel de l'accueil.
 """
 import html
 import json
@@ -145,6 +146,27 @@ def controler_sources(rapide):
             defaut("site", f"{quoi} n'est pas à jour : {(r.stderr or r.stdout).strip()}")
 
 
+def controler_carrousel():
+    """Chaque tuile du sommaire des ressources a sa carte dans le carrousel « Ressources » de l'accueil,
+    dans la même langue. Sinon une nouvelle ressource n'apparaît jamais quand on fait défiler l'accueil."""
+    for sommaire, accueil in (("ressources.html", "index.html"), ("en/resources.html", "en/index.html")):
+        s = (DEPOT / sommaire).read_text(encoding="utf-8")
+        galerie = s.split('class="container galerie"', 1)[-1].split("</section>", 1)[0]
+        tuiles = re.findall(r'<a class="tuile[^"]*"[^>]*href="([^"#?]+)', galerie)
+        a = (DEPOT / accueil).read_text(encoding="utf-8")
+        m = re.search(r'<ul class="rs-grid rs-track" id="rs-car">(.*?)</ul>', a, re.S)
+        if not m:
+            defaut(accueil, "carrousel des ressources introuvable (id rs-car)")
+            continue
+        cartes = m.group(1)
+        if accueil == "en/index.html":  # les cartes masquées en anglais ne comptent pas
+            cartes = re.sub(r'<li class="rs-fr-seul">.*?</li>', "", cartes, flags=re.S)
+        liens = set(re.findall(r'<h3><a href="([^"#?]+)', cartes))
+        for t in tuiles:
+            if t not in liens:
+                defaut(accueil, f"la ressource {t} est dans {sommaire} mais pas dans le carrousel de l'accueil")
+
+
 if __name__ == "__main__":
     rapide = "--rapide" in sys.argv
     fichiers = fichiers_html()
@@ -154,6 +176,7 @@ if __name__ == "__main__":
         controler_page(f, (DEPOT / f).read_text(encoding="utf-8"), servies, langues_par_url)
     controler_langues(langues_par_url)
     controler_sources(rapide)
+    controler_carrousel()
     if defauts:
         print(f"{len(defauts)} défaut(s) SEO :")
         print("\n".join("  - " + d for d in defauts))

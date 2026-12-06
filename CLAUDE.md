@@ -41,7 +41,7 @@ Chaque ressource (growth academy et ses fiches, Village, Pitch, Quiz, salons, De
 
 `<script src="/assets/fil-ressources.js"></script>`
 
-- Nouvelle ressource : ajouter cette ligne dans sa page (FR et EN), et son chemin dans la liste `RESSOURCES` de `assets/fil-ressources.js`. Puis `python3 outils/plan-du-site.py` et `python3 outils/controle-seo.py`.
+- Nouvelle ressource : ajouter cette ligne dans sa page (FR et EN), son chemin dans la liste `RESSOURCES` de `assets/fil-ressources.js`, sa tuile dans le sommaire (`ressources.html`, `en/resources.html`) et sa carte dans le carrousel « Ressources » de `index.html` (puis `python3 outils/accueil-en.py`). Le contrôle SEO échoue si une tuile du sommaire n'a pas sa carte sur l'accueil. Une ressource sans version anglaise porte `class="rs-fr-seul"` sur son `<li>`. Puis `python3 outils/plan-du-site.py` et `python3 outils/controle-seo.py`.
 - Les générateurs hors dépôt la posent déjà : `~/dev/quiz-build.py`, `~/dev/salons-etudes/site.py`, `~/dev/infographie-pistes/site_village.py`.
 - Le bouton de langue (drapeau + « EN » / « FR », comme sur l'accueil) est dans cette barre depuis le 06/12/2026. Il vise la page sœur lue dans `<link rel="alternate" hreflang>` ; l'ancien bouton rond des pages est masqué par la barre. Le drapeau de l'anglais est américain.
 - Une page calée sur la hauteur de l'écran retranche `var(--fil-h)` (exemple : `academy.html`, `pitch-des-etudes.html`).

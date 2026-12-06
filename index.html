@@ -822,6 +822,9 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 @media (max-width: 720px) { .rs-grid.rs-track > li { flex-basis: 86%; } }
 #ressources .car-nav { margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) { .rs-card, .rs-card:hover { transform: none; transition: none; } }
+/* Toute ressource du sommaire /ressources a sa carte ici (contrôle SEO, 06/12/2026). Une ressource sans version anglaise (le film 100 ans) porte rs-fr-seul : masquée sur /en. */
+.rs-fm { background: #151210; }
+html[lang="en"] .rs-fr-seul { display: none; }
 /* Le Pitch des études et la growth academy dans le carrousel (23/10/2026) */
 .rs-pt { display: grid; place-content: center; justify-items: center; gap: 14px; background: #fff; }
 .rs-pt .rs-by, .rs-ga .rs-by { color: var(--meta); } .rs-pt .rs-by b, .rs-ga .rs-by b { color: var(--ink); }
@@ -925,6 +928,8 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
           <li data-name="BrandTrends" tabindex="0"><img src="/assets/clients/brandtrends.jpg" alt="BrandTrends" width="66" height="66"></li>
           <li data-name="QualiQuanti" tabindex="0"><img src="/assets/clients/qualiquanti.jpg" alt="QualiQuanti" width="66" height="66"></li>
           <li data-name="Adding-Light" tabindex="0"><img src="/assets/clients/adding-light.jpg" alt="Adding-Light" width="66" height="66"></li>
+          <li data-name="Audirep" tabindex="0"><img src="/assets/clients/audirep.jpg" alt="Audirep" width="66" height="66"></li>
+          <li data-name="Imagora" tabindex="0"><img src="/assets/clients/imagora.jpg" alt="Imagora" width="66" height="66"></li>
         </ul>
       </div>
     </div>
@@ -1259,7 +1264,7 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
   </section>
 
   <!-- ================= FAQ ================= -->
-  <!-- ================= RESSOURCES (29/09/2026) : les deux contenus gratuits, avant la FAQ ================= -->
+  <!-- ================= RESSOURCES (29/09/2026) : une carte par ressource du sommaire /ressources (le contrôle SEO le vérifie), avant la FAQ ================= -->
   <section class="section section-soft" id="ressources">
     <div class="container">
       <div class="rs-head">
@@ -1286,6 +1291,10 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
         <li><article class="rs-card">
           <div class="rs-visual rs-qz" aria-hidden="true"><p class="rs-by"><span data-t="rs.qBy">présenté par</span> <b>mazeo<span>.</span></b></p><p class="rs-show" data-t="rs.qShow">Le Grand Quiz<br>des <span>Études</span></p></div>
           <div class="rs-body"><h3><a href="/quiz" data-href-en="/en/quiz" data-t="rs.qT">Le Grand Quiz des Études</a></h3><p data-t="rs.qD">Dix questions, trois minutes. Votre score face au secteur.</p></div>
+        </article></li>
+        <li class="rs-fr-seul"><article class="rs-card">
+          <div class="rs-visual rs-vl rs-fm" aria-hidden="true"><img src="/assets/100-ans/intro.jpg" width="1280" height="720" alt="" loading="lazy"></div>
+          <div class="rs-body"><h3><a href="/100-ans-etudes-de-marche">100 ans d'études de marché</a></h3><p>Un film en neuf chapitres : les méthodes, les questions et les erreurs du métier.</p></div>
         </article></li>
         <li><article class="rs-card">
           <div class="rs-visual rs-sl"><div class="rs-rl" aria-hidden="true"><span class="rs-l1"><span data-t="rs.sL1a">les </span><span class="rs-mk"><span data-t="rs.sL1b">rencontres</span><svg viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 C 70 6, 170 4, 314 9 L 318 50 C 210 56, 100 58, 2 54 Z" fill="#FFD23F"/></svg></span></span><span class="rs-l2" data-t="rs.sL2">du market research</span></div><img src="/assets/salons/badges-fr.webp" data-src-en="/assets/salons/badges-en.webp" width="900" height="700" alt="" loading="lazy"></div>
