@@ -3,7 +3,10 @@
      <script src="/assets/fil-ressources.js"></script>
    Elle se pose avant le reste de la page (aucun saut à l'affichage), suit la langue de la page
    (y compris quand la page change de langue sans recharger) et s'aligne sur l'en-tête de la page.
-   Elle pose aussi --fil-h sur <html> : une page calée sur la hauteur de l'écran peut la retrancher. */
+   Elle pose aussi --fil-h sur <html> : une page calée sur la hauteur de l'écran peut la retrancher.
+   Depuis le 06/12/2026, elle porte aussi le bouton de langue, le même que dans le menu de l'accueil :
+   drapeau américain + « EN » vers la page anglaise, drapeau français + « FR » au retour. La page sœur est lue
+   dans <link rel="alternate" hreflang>. L'ancien bouton rond de l'en-tête de chaque ressource (.lang) est masqué. */
 (function () {
   var moi = document.currentScript;
   if (!moi || !moi.parentNode || document.querySelector('.fil-mz')) return;
@@ -48,7 +51,11 @@
 
   var T = {
     ressources: ['Ressources', 'Resources'], toutes: ['Toutes les ressources', 'All resources'],
-    page: ['/ressources', '/en/resources'], accueil: ['/', '/?lang=en'], aria: ["Fil d'Ariane", 'Breadcrumb']
+    page: ['/ressources', '/en/resources'], accueil: ['/', '/?lang=en'], aria: ["Fil d'Ariane", 'Breadcrumb'],
+    // le bouton montre la langue d'arrivée : depuis le français, l'anglais (drapeau américain), et inversement
+    autre: ['en', 'fr'], code: ['EN', 'FR'], nomAutre: ['English', 'Français'],
+    drapeau: ['<svg viewBox="0 0 20 14" preserveAspectRatio="none" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect y="0.00" width="20" height="1.08" fill="#B22234"/><rect y="2.15" width="20" height="1.08" fill="#B22234"/><rect y="4.31" width="20" height="1.08" fill="#B22234"/><rect y="6.46" width="20" height="1.08" fill="#B22234"/><rect y="8.62" width="20" height="1.08" fill="#B22234"/><rect y="10.77" width="20" height="1.08" fill="#B22234"/><rect y="12.92" width="20" height="1.08" fill="#B22234"/><rect width="9" height="7.54" fill="#3C3B6E"/><g fill="#fff"><circle cx="1.00" cy="1.00" r=".42"/><circle cx="1.00" cy="2.60" r=".42"/><circle cx="1.00" cy="4.20" r=".42"/><circle cx="1.00" cy="5.80" r=".42"/><circle cx="2.75" cy="1.00" r=".42"/><circle cx="2.75" cy="2.60" r=".42"/><circle cx="2.75" cy="4.20" r=".42"/><circle cx="2.75" cy="5.80" r=".42"/><circle cx="4.50" cy="1.00" r=".42"/><circle cx="4.50" cy="2.60" r=".42"/><circle cx="4.50" cy="4.20" r=".42"/><circle cx="4.50" cy="5.80" r=".42"/><circle cx="6.25" cy="1.00" r=".42"/><circle cx="6.25" cy="2.60" r=".42"/><circle cx="6.25" cy="4.20" r=".42"/><circle cx="6.25" cy="5.80" r=".42"/><circle cx="8.00" cy="1.00" r=".42"/><circle cx="8.00" cy="2.60" r=".42"/><circle cx="8.00" cy="4.20" r=".42"/><circle cx="8.00" cy="5.80" r=".42"/></g></svg>',
+      '<svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg>']
   };
 
   var css = document.createElement('style');
@@ -65,10 +72,18 @@
     '.fil-mz .fil-ici{overflow:hidden;text-overflow:ellipsis;min-width:0}' +
     '.fil-mz .fil-tout{margin-left:auto;padding-left:16px;color:#0062CC}' +
     '.fil-mz .fil-tout:hover{color:#0062CC}' +
+    '.fil-mz .fil-lang{flex:none;display:inline-flex;align-items:center;gap:7px;margin-left:14px;padding:5px 9px;border-radius:9px;font-weight:700;letter-spacing:.03em;color:#3A4250}' +
+    '.fil-mz .fil-lang:hover{background:#EEF0F3;color:#0A0A0A;text-decoration:none}' +
+    '.fil-mz .fil-fl{position:relative;width:20px;height:14px;border-radius:3px;overflow:hidden;flex:none}' +
+    '.fil-mz .fil-fl svg{display:block;width:100%;height:100%}' +
+    '.fil-mz .fil-fl::after{content:"";position:absolute;inset:0;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}' +
+    'a.lang,button.lang{display:none!important}' +
     '.fil-mz.nuit{background:#0B0D10;border-bottom-color:#1F2635}' +
     '.fil-mz.nuit .fil-in{color:#8A94A6}.fil-mz.nuit a{color:#C9D1DD}.fil-mz.nuit a:hover{color:#fff}' +
     '.fil-mz.nuit .fil-logo{color:#fff}.fil-mz.nuit i{color:#3A4250}.fil-mz.nuit .fil-tout{color:#7DBBFF}' +
-    '@media (max-width:640px){.fil-mz .fil-tout{display:none}.fil-mz .fil-in{padding:0 20px}}' +
+    '.fil-mz.nuit .fil-lang:hover{background:#1F2635;color:#fff}' +
+    '@media (max-width:640px){.fil-mz .fil-tout,.fil-mz .fil-mob{display:none}.fil-mz .fil-in{padding:0 20px}.fil-mz .fil-lang{margin-left:auto;padding:5px 6px}' +
+      '.fil-mz .fil-res{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}}' +
     '@media print{.fil-mz{display:none}}';
   (document.head || document.documentElement).appendChild(css);
 
@@ -85,12 +100,24 @@
   }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
+  // La page sœur dans l'autre langue. Les salons changent d'adresse quand une fiche s'ouvre
+  // (/salons/<salon>) sans changer leur <link rel="alternate"> : on suit alors l'adresse affichée.
+  function pageSoeur(k) {
+    var m = location.pathname.replace(/\.html$/, '').match(/^\/(?:salons|en\/market-research-conferences)\/([^\/]+)$/);
+    if (m) return (k ? '/salons/' : '/en/market-research-conferences/') + m[1];
+    var soeur = document.querySelector('link[rel="alternate"][hreflang="' + T.autre[k] + '"]');
+    return soeur ? (soeur.getAttribute('href').replace(/^https?:\/\/[^\/]+/, '') || '/') : null;
+  }
+
   function dessiner() {
     var k = langue(), h = '';
     h += '<a class="fil-logo" href="' + T.accueil[k] + '">mazeo<span>.</span></a><i aria-hidden="true">/</i>';
-    h += '<a href="' + T.page[k] + '">' + T.ressources[k] + '</a><i aria-hidden="true">/</i>';
+    // Sur téléphone, une fiche à trois niveaux perd le maillon « Ressources » (classe fil-mob),
+    // sinon le bouton de langue sort de l'écran.
+    var mob = (r.accueil && r.sous) ? ' class="fil-mob"' : '';
+    h += '<a' + mob + ' href="' + T.page[k] + '">' + T.ressources[k] + '</a><i' + mob + ' aria-hidden="true">/</i>';
     if (r.accueil && r.sous) {
-      h += '<a href="' + r.accueil[k] + '">' + esc(r.nom[k]) + '</a><i aria-hidden="true">/</i>';
+      h += '<a class="fil-res" href="' + r.accueil[k] + '">' + esc(r.nom[k]) + '</a><i aria-hidden="true">/</i>';
       h += '<span class="fil-ici" aria-current="page">' + esc(r.sous[k]) + '</span>';
     } else if (r.accueil) {
       h += '<a class="fil-ici" href="' + r.accueil[k] + '">' + esc(r.nom[k]) + '</a>';
@@ -98,8 +125,18 @@
       h += '<span class="fil-ici" aria-current="page">' + esc(r.nom[k]) + '</span>';
     }
     h += '<a class="fil-tout" href="' + T.page[k] + '#' + r.fam[k] + '">← ' + T.toutes[k] + '</a>';
+    var cible = pageSoeur(k);
+    if (cible) {
+      h += '<a class="fil-lang" href="' + esc(cible) + '" hreflang="' + T.autre[k] + '" lang="' + T.autre[k] + '" aria-label="' + T.nomAutre[k] + '">' +
+        '<span class="fil-fl">' + T.drapeau[k] + '</span>' + T.code[k] + '</a>';
+    }
     nav.setAttribute('aria-label', T.aria[k]);
     nav.innerHTML = '<div class="fil-in">' + h + '</div>';
+    var bl = nav.querySelector('.fil-lang');
+    if (bl) bl.addEventListener('click', function () {
+      var c = pageSoeur(langue()); if (c) bl.setAttribute('href', c);
+      try { localStorage.setItem('mazeo_lang', bl.getAttribute('hreflang')); } catch (e) {}
+    });
     aligner();
   }
 
