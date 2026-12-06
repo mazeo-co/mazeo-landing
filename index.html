@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Instrument+Serif&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@800&text=mazeo.&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@800&text=abcdefghijklmnopqrstuvwxyz%C3%A9%E2%80%99.-0123456789%20&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&text=ABCDEFGHIJKLMNOPQRSTUVWXYZ%C3%89&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&text=abcdefghijklmnopqrstuvwxyz%20&display=swap">
 <script src="/assets/market-logos.js" defer></script>
@@ -837,38 +837,33 @@ html[lang="en"] .rs-fr-seul { display: none; }
 .rs-gnm { display: flex; align-items: center; gap: 8px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(32px, 3vw, 46px); line-height: 1; letter-spacing: -0.01em; color: var(--ink); }
 .rs-gnm svg { width: .6em; height: .6em; }
 
-/* ===== Hors quota : la boutique (06/12/2026). Noir et vert seulement, style plat. ===== */
-.shop { --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --k: #0B0B0B; --obj: #1C1C1C; }
+/* ===== insight shop : la boutique (07/12/2026). Bloc vert, nom écrit comme le logo, point blanc. ===== */
 #shop { scroll-margin-top: -24px; }
-@media (max-width: 960px) { #shop { scroll-margin-top: 12px; } }
-.shop-head { max-width: 900px; }
-.shop-q { font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--meta); }
-.shop-bar { position: relative; height: 4px; max-width: 360px; margin-top: 14px; background: var(--line); border-radius: 2px; overflow: hidden; }
-.shop-bar span { position: absolute; top: 0; bottom: 0; left: 0; width: 87%; background: var(--green); border-radius: 2px; }
-.shop-title { margin-top: 28px; font-size: clamp(36px, 4.6vw, 64px); }
-.shop-title .dot { color: var(--green); }
-.shop-sub { margin-top: 16px; }
-.shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; list-style: none; margin: 44px 0 0; padding: 0; }
-.shop-grid > li { display: flex; }
-.shop-card { display: flex; flex-direction: column; width: 100%; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: border-color .15s, transform .2s; }
-.shop-card:hover { text-decoration: none; border-color: var(--ink); transform: translateY(-2px); }
-.shop-visual { background: var(--k); aspect-ratio: 1 / 1; display: grid; place-items: center; padding: 12%; }
-.shop-visual svg { width: 100%; height: auto; display: block; overflow: visible; }
-.shop-visual .obj { fill: var(--obj); }
-.shop-visual .mono { font-family: var(--mono); }
-.shop-visual .disp { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; }
-.shop-body { padding: 16px 18px 18px; }
-.shop-name { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
-.shop-box { flex: 0 0 auto; width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 4px; display: grid; place-items: center; }
-.shop-box.is-on { background: var(--green); border-color: var(--green); }
-.shop-box.is-on::after { content: ""; width: 5px; height: 9px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
-.shop-meta { margin-top: 8px; font-family: var(--mono); font-size: 13.5px; color: var(--meta); }
-.shop-foot { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
-.shop-cta { display: inline-flex; align-items: center; padding: 16px 26px; border-radius: var(--r-btn); background: var(--ink); color: var(--green); font-weight: 700; font-size: 17px; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background-color .15s; }
+.shop-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 450px); gap: 48px; align-items: center; padding: 38px 38px 38px 56px; border-radius: 28px; background: var(--green); color: var(--ink); }
+.shop-k { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.shop-title { margin-top: 18px; font-family: var(--logo-font); font-weight: 800; font-size: clamp(68px, 9vw, 132px); line-height: .84; letter-spacing: -0.065em; color: var(--ink); }
+.shop-title .dot { color: #fff; }
+.shop-sub { margin: 26px 0 0; max-width: 420px; font-size: 19px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.shop-foot { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.shop-cta { display: inline-flex; align-items: center; padding: 15px 24px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-weight: 700; font-size: 16.5px; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background-color .15s; }
 .shop-cta:hover { background: #000; text-decoration: none; }
-.shop-note { font-family: var(--mono); font-size: 13px; color: var(--meta); }
-@media (max-width: 960px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 36px; } .shop-body { padding: 14px 14px 16px; } .shop-name { font-size: 16px; } }
-@media (max-width: 359px) { .shop-grid { grid-template-columns: 1fr; } }
+.shop-note { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; letter-spacing: .04em; color: var(--ink); }
+.shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+.shop-grid > li { display: flex; }
+.shop-card { display: flex; flex-direction: column; width: 100%; padding: 8px 8px 12px; border-radius: 20px; background: #fff; color: var(--ink); text-decoration: none; transition: transform .2s; }
+.shop-card:hover { text-decoration: none; transform: translateY(-3px); }
+.shop-ph { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 13px; background: #F4F4F5; container-type: inline-size; }
+.shop-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shop-pt > span { display: inline-block; }
+.shop-pt { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--logo-font); font-weight: 800; letter-spacing: -0.05em; line-height: .92; white-space: nowrap; }
+.shop-pt.k { color: var(--ink); mix-blend-mode: multiply; opacity: .93; }
+.shop-pt.w { color: #fff; opacity: .94; }
+.shop-pt i { font-style: normal; color: var(--green); mix-blend-mode: normal; }
+.shop-body { display: flex; justify-content: space-between; gap: 10px; padding: 10px 4px 0; font-size: 15px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.shop-body small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--meta); }
+.shop-body b { white-space: nowrap; }
+@media (max-width: 960px) { .shop-panel { grid-template-columns: 1fr; padding: 40px 28px; gap: 34px; } }
+@media (max-width: 480px) { .shop-panel { padding: 32px 18px 18px; border-radius: 22px; } .shop-grid { gap: 10px; } .shop-card { padding: 7px 7px 11px; border-radius: 16px; } .shop-body { font-size: 13.5px; flex-direction: column; gap: 4px; } }
 </style>
 </head>
 <!-- Accès sur démo (16/10) : la classe avant-ouverture garde « Réserver une démo » à la place de « Souscrire ». Ne pas la retirer : depuis le 15/10, un paiement en ligne ouvre un compte tout seul, et les accès s’ouvrent seulement après une démo. -->
@@ -1350,91 +1345,40 @@ html[lang="en"] .rs-fr-seul { display: none; }
     </div>
   </section>
 
-  <!-- ================= HORS QUOTA : LA BOUTIQUE ================= -->
-  <!-- Une section-questionnaire : surtitre Q42, barre de progression, cases, « Valider mes réponses ».
-       Aucune vente ici : tout mène à la boutique externe (SHOP_URL, réglée dans le script en bas de section). -->
+  <!-- ================= INSIGHT SHOP : LA BOUTIQUE ================= -->
+  <!-- Bloc vert : le nom écrit comme le logo, point blanc. Aucune vente ici : tout mène à la boutique externe
+       (SHOP_URL, réglée dans le script en bas de section). Photos : serveur d'images Spreadshirt, impression posée
+       en maquette ; à remplacer par les visuels de la vraie boutique une fois créée. -->
   <section class="section shop" id="shop">
     <div class="container">
-      <div class="shop-head reveal">
-        <p class="shop-q" data-t="sh.q">Q42 · Choix multiple · Base&nbsp;: vous</p>
-        <div class="shop-bar" aria-hidden="true"><span></span></div>
-        <h2 class="shop-title" data-t="sh.h2">Hors quota<span class="dot">.</span></h2>
-        <p class="lead shop-sub" data-t="sh.sub">La boutique de ceux qui savent ce que veut dire IR&nbsp;1&nbsp;%.</p>
-      </div>
-      <ul class="shop-grid reveal">
+      <div class="shop-panel reveal">
+        <div class="shop-head">
+          <p class="shop-k" data-t="sh.q">Collection 01 · terrain</p>
+          <h2 class="shop-title">insight<br>shop<span class="dot">.</span></h2>
+          <p class="shop-sub" data-t="sh.sub">Le merch des gens qui savent ce que veut dire IR&nbsp;1&nbsp;%.</p>
+          <div class="shop-foot">
+            <a class="shop-cta" href="#shop" data-shop-link data-t="sh.cta">Voir la boutique&nbsp;→</a>
+            <p class="shop-note" data-t="sh.note">Imprimé à la demande · zéro stock · zéro biais.</p>
+          </div>
+        </div>
+        <ul class="shop-grid">
         <li><a class="shop-card" href="#shop" data-shop-link>
-          <div class="shop-visual">
-            <svg viewBox="0 0 200 170" role="img" aria-label="Mug noir, texte vert : CAWI. CATI. CAPI. CAFÉ." data-aria-en="Black mug, green text: CAWI. CATI. CAPI. CAFÉ." xmlns="http://www.w3.org/2000/svg">
-              <path d="M142 56h14a24 24 0 0 1 0 54h-14" fill="none" stroke="#1C1C1C" stroke-width="13"/>
-              <rect x="36" y="26" width="108" height="116" rx="14" fill="#1C1C1C"/>
-              <text class="disp" x="90" y="62" text-anchor="middle" font-size="19" fill="#00EF8B">CAWI.</text>
-              <text class="disp" x="90" y="86" text-anchor="middle" font-size="19" fill="#00EF8B">CATI.</text>
-              <text class="disp" x="90" y="110" text-anchor="middle" font-size="19" fill="#00EF8B">CAPI.</text>
-              <text class="disp" x="90" y="134" text-anchor="middle" font-size="19" fill="#00EF8B">CAFÉ.</text>
-            </svg>
-          </div>
-          <div class="shop-body">
-            <p class="shop-name"><span class="shop-box is-on" aria-hidden="true"></span><span data-t="sh.p1">Mug CAFÉ</span></p>
-            <p class="shop-meta"><span data-t="sh.pr19">19&nbsp;€</span> · <span data-t="sh.noir">noir</span></p>
-          </div>
+          <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/812/views/1,appearanceId=1.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt k" aria-hidden="true" style="left:36%;right:36%;top:29%;bottom:60%;font-size:6.6cqw"><span>1000<br>nat rep<i>.</i></span></span></div>
+          <div class="shop-body"><span><span data-t="sh.p1">T-shirt 1000 nat rep.</span><small data-t="sh.k1">T-shirt</small></span><b data-t="sh.pr29">29&nbsp;€</b></div>
         </a></li>
         <li><a class="shop-card" href="#shop" data-shop-link>
-          <div class="shop-visual">
-            <svg viewBox="0 0 200 200" role="img" aria-label="Sweat noir : IR 1 %, LOI 45 min, CPI 2 €. Bonne chance." data-aria-en="Black hoodie: IR 1%, LOI 45 min, CPI €2. Good luck." xmlns="http://www.w3.org/2000/svg">
-              <path d="M58 64 14 148q-3 8 5 11l24 8 29-56z" fill="#1C1C1C"/>
-              <path d="M142 64l44 84q3 8-5 11l-24 8-29-56z" fill="#1C1C1C"/>
-              <rect x="56" y="56" width="88" height="134" rx="9" fill="#1C1C1C"/>
-              <path d="M74 60c0-32 52-32 52 0l-10 4c0-20-32-20-32 0z" fill="#1C1C1C"/>
-              <ellipse cx="100" cy="62" rx="15" ry="5.5" fill="#0B0B0B"/>
-              <text class="mono" x="100" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">IR 1 %</text>
-              <text class="mono" x="100" y="117" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">LOI 45 min</text>
-              <text class="mono" x="100" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">CPI 2 €</text>
-              <text class="disp" x="100" y="160" text-anchor="middle" font-size="12" fill="#00EF8B">Bonne chance.</text>
-            </svg>
-          </div>
-          <div class="shop-body">
-            <p class="shop-name"><span class="shop-box is-on" aria-hidden="true"></span><span data-t="sh.p2">Sweat Brief</span></p>
-            <p class="shop-meta"><span data-t="sh.pr49">49&nbsp;€</span> · <span data-t="sh.noir2">noir</span></p>
-          </div>
+          <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/949/views/1,appearanceId=2.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt w" aria-hidden="true" style="left:31%;right:31%;top:33%;bottom:33%;font-size:10.4cqw"><span>cawi.<br>cati.<br>capi.<br>café<i>.</i></span></span></div>
+          <div class="shop-body"><span><span data-t="sh.p2">Mug café.</span><small data-t="sh.k2">Mug</small></span><b data-t="sh.pr19">19&nbsp;€</b></div>
         </a></li>
         <li><a class="shop-card" href="#shop" data-shop-link>
-          <div class="shop-visual">
-            <svg viewBox="0 0 200 170" role="img" aria-label="Mug blanc, texte noir : Ce café me satisfait : tout à fait, plutôt, plutôt pas, NSP." data-aria-en="White mug, black text: This coffee satisfies me: strongly agree, somewhat, not really, don’t know." xmlns="http://www.w3.org/2000/svg">
-              <path d="M142 56h14a24 24 0 0 1 0 54h-14" fill="none" stroke="#FFFFFF" stroke-width="13"/>
-              <rect x="36" y="26" width="108" height="116" rx="14" fill="#FFFFFF"/>
-              <text class="disp" x="52" y="58" font-size="10.5" fill="#000000">Ce café me satisfait :</text>
-              <text class="mono" x="52" y="78" font-size="9" fill="#000000">■ Tout à fait</text>
-              <text class="mono" x="52" y="93" font-size="9" fill="#000000">□ Plutôt</text>
-              <text class="mono" x="52" y="108" font-size="9" fill="#000000">□ Plutôt pas</text>
-              <text class="mono" x="52" y="123" font-size="9" fill="#000000">□ NSP</text>
-            </svg>
-          </div>
-          <div class="shop-body">
-            <p class="shop-name"><span class="shop-box" aria-hidden="true"></span><span data-t="sh.p3">Mug Likert</span></p>
-            <p class="shop-meta"><span data-t="sh.pr19b">19&nbsp;€</span> · <span data-t="sh.blanc">blanc</span></p>
-          </div>
+          <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/111/views/1,appearanceId=2.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt w" aria-hidden="true" style="left:37%;right:37%;top:38%;bottom:52%;font-size:5.6cqw"><span>quota<br>full<i>.</i></span></span></div>
+          <div class="shop-body"><span><span data-t="sh.p3">Sweat quota full.</span><small data-t="sh.k3">Sweat à capuche</small></span><b data-t="sh.pr55">55&nbsp;€</b></div>
         </a></li>
         <li><a class="shop-card" href="#shop" data-shop-link>
-          <div class="shop-visual">
-            <svg viewBox="0 0 200 200" role="img" aria-label="Sweat vert mazeo, texte noir : 1000 NAT REP" data-aria-en="mazeo-green hoodie, black text: 1000 NAT REP" xmlns="http://www.w3.org/2000/svg">
-              <path d="M58 64 14 148q-3 8 5 11l24 8 29-56z" fill="#00EF8B"/>
-              <path d="M142 64l44 84q3 8-5 11l-24 8-29-56z" fill="#00EF8B"/>
-              <rect x="56" y="56" width="88" height="134" rx="9" fill="#00EF8B"/>
-              <path d="M74 60c0-32 52-32 52 0l-10 4c0-20-32-20-32 0z" fill="#00EF8B"/>
-              <ellipse cx="100" cy="62" rx="15" ry="5.5" fill="#0B0B0B"/>
-              <text class="disp" x="100" y="112" text-anchor="middle" font-size="22" fill="#000000">1000</text>
-              <text class="disp" x="100" y="134" text-anchor="middle" font-size="17" fill="#000000">NAT REP</text>
-            </svg>
-          </div>
-          <div class="shop-body">
-            <p class="shop-name"><span class="shop-box" aria-hidden="true"></span><span data-t="sh.p4">Sweat 1000 NAT REP</span></p>
-            <p class="shop-meta"><span data-t="sh.pr49b">49&nbsp;€</span> · <span data-t="sh.vert">vert</span></p>
-          </div>
+          <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/56/views/1,appearanceId=1.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt k" aria-hidden="true" style="left:32%;right:32%;top:57%;bottom:31%;font-size:6.6cqw"><span>screened<br>out<i>.</i></span></span></div>
+          <div class="shop-body"><span><span data-t="sh.p4">Tote screened out.</span><small data-t="sh.k4">Tote bag</small></span><b data-t="sh.pr19">19&nbsp;€</b></div>
         </a></li>
-      </ul>
-      <div class="shop-foot reveal">
-        <a class="shop-cta" href="#shop" data-shop-link data-t="sh.cta">Valider mes réponses&nbsp;→</a>
-        <p class="shop-note" data-t="sh.note">Imprimé à la demande · zéro stock · zéro biais</p>
+        </ul>
       </div>
     </div>
     <script>
@@ -1523,7 +1467,7 @@ document.documentElement.classList.add("js");
 (function () {
   /* ---------- Langue : le français est dans le HTML, l'anglais dans ce dictionnaire. /en est cette page déjà traduite (outils/accueil-en.mjs) ---------- */
   var EN = {
-    "sh.q": "Q42 · Multiple choice · Base: you", "sh.h2": "Hors quota<span class=\"dot\">.</span>", "sh.sub": "The shop for people who know what IR 1% means.", "sh.p1": "CAFÉ mug", "sh.p2": "Brief hoodie", "sh.p3": "Likert mug", "sh.p4": "1000 NAT REP hoodie", "sh.pr19": "€19", "sh.pr19b": "€19", "sh.pr49": "€49", "sh.pr49b": "€49", "sh.noir": "black", "sh.noir2": "black", "sh.blanc": "white", "sh.vert": "green", "sh.cta": "Submit my answers&nbsp;→", "sh.note": "Printed on demand · zero stock · zero bias",
+    "sh.q": "Collection 01 · fieldwork", "sh.sub": "Merch for people who know what IR 1% means.", "sh.p1": "1000 nat rep. T-shirt", "sh.k1": "T-shirt", "sh.p2": "café. mug", "sh.k2": "Mug", "sh.p3": "quota full. hoodie", "sh.k3": "Hoodie", "sh.p4": "screened out. tote", "sh.k4": "Tote bag", "sh.pr29": "€29", "sh.pr19": "€19", "sh.pr55": "€55", "sh.cta": "Visit the shop&nbsp;→", "sh.note": "Printed on demand · zero stock · zero bias.",
     "nav.res": "Resources", "rs.eyebrow": "Resources", "rs.h2": "Free resources for the industry.", "rs.all": "All resources", "foot.res": "Resources",
     "rs.pT": "Le Pitch des études: how research providers position themselves", "rs.pD": "Only 6% clearly say what problem they solve. Test yours.", "rs.gBy": "presented by", "rs.gT": "The growth academy: prospecting basics", "rs.gD": "Short, free practical guides to prospect better.", "rs.vT": "Le Village des études: the industry in figures", "rs.vD": "13,000 professionals, 1,300 companies: who does research in France.", "rs.qBy": "presented by", "rs.qShow": "The Great Market<br><span>Research</span> Quiz", "rs.qT": "The Great Market Research Quiz", "rs.qD": "Ten questions, three minutes. Your score against the industry.", "rs.fT": "100 years of market research", "rs.fD": "A film in nine chapters: the methods, the questions and the mistakes of the trade.",
     "rs.sL1a": "market research ", "rs.sL1b": "events", "rs.sL2": "Worldwide", "rs.aT": "Dernier appel: public research tenders", "rs.bL1": "The insight<br>job board", "rs.bL2": "France", "rs.bT": "The insight job board", "rs.bD": "Who is hiring in market research. Checked daily.", "rs.aD": "Open research tenders in France, checked daily.", "rs.sT": "Market research events", "rs.sD": "62 trade shows and conferences worldwide: dates, prices, audience.",
