@@ -835,6 +835,39 @@ html[lang="en"] .rs-fr-seul { display: none; }
 .rs-ga { display: grid; place-content: center; justify-items: center; gap: 10px; background: #F7F7F5; }
 .rs-gnm { display: flex; align-items: center; gap: 8px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(32px, 3vw, 46px); line-height: 1; letter-spacing: -0.01em; color: var(--ink); }
 .rs-gnm svg { width: .6em; height: .6em; }
+
+/* ===== Hors quota : la boutique (06/12/2026). Noir et vert seulement, style plat. ===== */
+.shop { --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --k: #0B0B0B; --obj: #1C1C1C; }
+#shop { scroll-margin-top: -24px; }
+@media (max-width: 960px) { #shop { scroll-margin-top: 12px; } }
+.shop-head { max-width: 900px; }
+.shop-q { font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--meta); }
+.shop-bar { position: relative; height: 4px; max-width: 360px; margin-top: 14px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.shop-bar span { position: absolute; top: 0; bottom: 0; left: 0; width: 87%; background: var(--green); border-radius: 2px; }
+.shop-title { margin-top: 28px; font-size: clamp(36px, 4.6vw, 64px); }
+.shop-title .dot { color: var(--green); }
+.shop-sub { margin-top: 16px; }
+.shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; list-style: none; margin: 44px 0 0; padding: 0; }
+.shop-grid > li { display: flex; }
+.shop-card { display: flex; flex-direction: column; width: 100%; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: border-color .15s, transform .2s; }
+.shop-card:hover { text-decoration: none; border-color: var(--ink); transform: translateY(-2px); }
+.shop-visual { background: var(--k); aspect-ratio: 1 / 1; display: grid; place-items: center; padding: 12%; }
+.shop-visual svg { width: 100%; height: auto; display: block; overflow: visible; }
+.shop-visual .obj { fill: var(--obj); }
+.shop-visual .mono { font-family: var(--mono); }
+.shop-visual .disp { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; }
+.shop-body { padding: 16px 18px 18px; }
+.shop-name { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.shop-box { flex: 0 0 auto; width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 4px; display: grid; place-items: center; }
+.shop-box.is-on { background: var(--green); border-color: var(--green); }
+.shop-box.is-on::after { content: ""; width: 5px; height: 9px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+.shop-meta { margin-top: 8px; font-family: var(--mono); font-size: 13.5px; color: var(--meta); }
+.shop-foot { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.shop-cta { display: inline-flex; align-items: center; padding: 16px 26px; border-radius: var(--r-btn); background: var(--ink); color: var(--green); font-weight: 700; font-size: 17px; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background-color .15s; }
+.shop-cta:hover { background: #000; text-decoration: none; }
+.shop-note { font-family: var(--mono); font-size: 13px; color: var(--meta); }
+@media (max-width: 960px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 36px; } .shop-body { padding: 14px 14px 16px; } .shop-name { font-size: 16px; } }
+@media (max-width: 359px) { .shop-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <!-- Accès sur démo (16/10) : la classe avant-ouverture garde « Réserver une démo » à la place de « Souscrire ». Ne pas la retirer : depuis le 15/10, un paiement en ligne ouvre un compte tout seul, et les accès s’ouvrent seulement après une démo. -->
@@ -1316,6 +1349,105 @@ html[lang="en"] .rs-fr-seul { display: none; }
     </div>
   </section>
 
+  <!-- ================= HORS QUOTA : LA BOUTIQUE ================= -->
+  <!-- Une section-questionnaire : surtitre Q42, barre de progression, cases, « Valider mes réponses ».
+       Aucune vente ici : tout mène à la boutique externe (SHOP_URL, réglée dans le script en bas de section). -->
+  <section class="section shop" id="shop">
+    <div class="container">
+      <div class="shop-head reveal">
+        <p class="shop-q" data-t="sh.q">Q42 · Multiple choice · Base: you</p>
+        <div class="shop-bar" aria-hidden="true"><span></span></div>
+        <h2 class="shop-title" data-t="sh.h2">Hors quota<span class="dot">.</span></h2>
+        <p class="lead shop-sub" data-t="sh.sub">The shop for people who know what IR 1% means.</p>
+      </div>
+      <ul class="shop-grid reveal">
+        <li><a class="shop-card" href="#shop" data-shop-link="">
+          <div class="shop-visual">
+            <svg viewBox="0 0 200 170" role="img" aria-label="Black mug, green text: CAWI. CATI. CAPI. CAFÉ." data-aria-en="Black mug, green text: CAWI. CATI. CAPI. CAFÉ." xmlns="http://www.w3.org/2000/svg">
+              <path d="M142 56h14a24 24 0 0 1 0 54h-14" fill="none" stroke="#1C1C1C" stroke-width="13"></path>
+              <rect x="36" y="26" width="108" height="116" rx="14" fill="#1C1C1C"></rect>
+              <text class="disp" x="90" y="62" text-anchor="middle" font-size="19" fill="#00EF8B">CAWI.</text>
+              <text class="disp" x="90" y="86" text-anchor="middle" font-size="19" fill="#00EF8B">CATI.</text>
+              <text class="disp" x="90" y="110" text-anchor="middle" font-size="19" fill="#00EF8B">CAPI.</text>
+              <text class="disp" x="90" y="134" text-anchor="middle" font-size="19" fill="#00EF8B">CAFÉ.</text>
+            </svg>
+          </div>
+          <div class="shop-body">
+            <p class="shop-name"><span class="shop-box is-on" aria-hidden="true"></span><span data-t="sh.p1">CAFÉ mug</span></p>
+            <p class="shop-meta"><span data-t="sh.pr19">€19</span> · <span data-t="sh.noir">black</span></p>
+          </div>
+        </a></li>
+        <li><a class="shop-card" href="#shop" data-shop-link="">
+          <div class="shop-visual">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Black hoodie: IR 1%, LOI 45 min, CPI €2. Good luck." data-aria-en="Black hoodie: IR 1%, LOI 45 min, CPI €2. Good luck." xmlns="http://www.w3.org/2000/svg">
+              <path d="M58 64 14 148q-3 8 5 11l24 8 29-56z" fill="#1C1C1C"></path>
+              <path d="M142 64l44 84q3 8-5 11l-24 8-29-56z" fill="#1C1C1C"></path>
+              <rect x="56" y="56" width="88" height="134" rx="9" fill="#1C1C1C"></rect>
+              <path d="M74 60c0-32 52-32 52 0l-10 4c0-20-32-20-32 0z" fill="#1C1C1C"></path>
+              <ellipse cx="100" cy="62" rx="15" ry="5.5" fill="#0B0B0B"></ellipse>
+              <text class="mono" x="100" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">IR 1 %</text>
+              <text class="mono" x="100" y="117" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">LOI 45 min</text>
+              <text class="mono" x="100" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">CPI 2 €</text>
+              <text class="disp" x="100" y="160" text-anchor="middle" font-size="12" fill="#00EF8B">Bonne chance.</text>
+            </svg>
+          </div>
+          <div class="shop-body">
+            <p class="shop-name"><span class="shop-box is-on" aria-hidden="true"></span><span data-t="sh.p2">Brief hoodie</span></p>
+            <p class="shop-meta"><span data-t="sh.pr49">€49</span> · <span data-t="sh.noir2">black</span></p>
+          </div>
+        </a></li>
+        <li><a class="shop-card" href="#shop" data-shop-link="">
+          <div class="shop-visual">
+            <svg viewBox="0 0 200 170" role="img" aria-label="White mug, black text: This coffee satisfies me: strongly agree, somewhat, not really, don’t know." data-aria-en="White mug, black text: This coffee satisfies me: strongly agree, somewhat, not really, don’t know." xmlns="http://www.w3.org/2000/svg">
+              <path d="M142 56h14a24 24 0 0 1 0 54h-14" fill="none" stroke="#FFFFFF" stroke-width="13"></path>
+              <rect x="36" y="26" width="108" height="116" rx="14" fill="#FFFFFF"></rect>
+              <text class="disp" x="52" y="58" font-size="10.5" fill="#000000">Ce café me satisfait :</text>
+              <text class="mono" x="52" y="78" font-size="9" fill="#000000">■ Tout à fait</text>
+              <text class="mono" x="52" y="93" font-size="9" fill="#000000">□ Plutôt</text>
+              <text class="mono" x="52" y="108" font-size="9" fill="#000000">□ Plutôt pas</text>
+              <text class="mono" x="52" y="123" font-size="9" fill="#000000">□ NSP</text>
+            </svg>
+          </div>
+          <div class="shop-body">
+            <p class="shop-name"><span class="shop-box" aria-hidden="true"></span><span data-t="sh.p3">Likert mug</span></p>
+            <p class="shop-meta"><span data-t="sh.pr19b">€19</span> · <span data-t="sh.blanc">white</span></p>
+          </div>
+        </a></li>
+        <li><a class="shop-card" href="#shop" data-shop-link="">
+          <div class="shop-visual">
+            <svg viewBox="0 0 200 200" role="img" aria-label="mazeo-green hoodie, footnote: * Low base, interpret with caution." data-aria-en="mazeo-green hoodie, footnote: * Low base, interpret with caution." xmlns="http://www.w3.org/2000/svg">
+              <path d="M58 64 14 148q-3 8 5 11l24 8 29-56z" fill="#00EF8B"></path>
+              <path d="M142 64l44 84q3 8-5 11l-24 8-29-56z" fill="#00EF8B"></path>
+              <rect x="56" y="56" width="88" height="134" rx="9" fill="#00EF8B"></rect>
+              <path d="M74 60c0-32 52-32 52 0l-10 4c0-20-32-20-32 0z" fill="#00EF8B"></path>
+              <ellipse cx="100" cy="62" rx="15" ry="5.5" fill="#0B0B0B"></ellipse>
+              <text class="mono" x="64" y="160" font-size="7" font-weight="600" fill="#000000">* Base faible,</text>
+              <text class="mono" x="64" y="170" font-size="7" font-weight="600" fill="#000000">à interpréter</text>
+              <text class="mono" x="64" y="180" font-size="7" font-weight="600" fill="#000000">avec prudence.</text>
+            </svg>
+          </div>
+          <div class="shop-body">
+            <p class="shop-name"><span class="shop-box" aria-hidden="true"></span><span data-t="sh.p4">Low base hoodie</span></p>
+            <p class="shop-meta"><span data-t="sh.pr49b">€49</span> · <span data-t="sh.vert">green</span></p>
+          </div>
+        </a></li>
+      </ul>
+      <div class="shop-foot reveal">
+        <a class="shop-cta" href="#shop" data-shop-link="" data-t="sh.cta">Submit my answers&nbsp;→</a>
+        <p class="shop-note" data-t="sh.note">Printed on demand · zero stock · zero bias</p>
+      </div>
+    </div>
+    <script>
+      // L'adresse de la boutique (Spreadshop). Vide tant qu'elle n'existe pas : les liens restent sur place.
+      var SHOP_URL = "";
+      if (SHOP_URL) {
+        document.querySelectorAll("#shop [data-shop-link]").forEach(function (a) {
+          a.setAttribute("href", SHOP_URL); a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener");
+        });
+      }
+    </script>
+  </section>
+
   <section class="section" id="faq">
     <div class="container">
       <div class="head reveal">
@@ -1391,6 +1523,7 @@ document.documentElement.classList.add("js");
 (function () {
   /* ---------- Langue : le français est dans le HTML, l'anglais dans ce dictionnaire. /en est cette page déjà traduite (outils/accueil-en.mjs) ---------- */
   var EN = {
+    "sh.q": "Q42 · Multiple choice · Base: you", "sh.h2": "Hors quota<span class=\"dot\">.</span>", "sh.sub": "The shop for people who know what IR 1% means.", "sh.p1": "CAFÉ mug", "sh.p2": "Brief hoodie", "sh.p3": "Likert mug", "sh.p4": "Low base hoodie", "sh.pr19": "€19", "sh.pr19b": "€19", "sh.pr49": "€49", "sh.pr49b": "€49", "sh.noir": "black", "sh.noir2": "black", "sh.blanc": "white", "sh.vert": "green", "sh.cta": "Submit my answers&nbsp;→", "sh.note": "Printed on demand · zero stock · zero bias",
     "nav.res": "Resources", "rs.eyebrow": "Resources", "rs.h2": "Free resources for the industry.", "rs.all": "All resources", "foot.res": "Resources",
     "rs.pT": "Le Pitch des études: how research providers position themselves", "rs.pD": "Only 6% clearly say what problem they solve. Test yours.", "rs.gBy": "presented by", "rs.gT": "The growth academy: prospecting basics", "rs.gD": "Short, free practical guides to prospect better.", "rs.vT": "Le Village des études: the industry in figures", "rs.vD": "13,000 professionals, 1,300 companies: who does research in France.", "rs.qBy": "presented by", "rs.qShow": "The Great Market<br><span>Research</span> Quiz", "rs.qT": "The Great Market Research Quiz", "rs.qD": "Ten questions, three minutes. Your score against the industry.", "rs.fT": "100 years of market research", "rs.fD": "A film in nine chapters: the methods, the questions and the mistakes of the trade.",
     "rs.sL1a": "market research ", "rs.sL1b": "events", "rs.sL2": "Worldwide", "rs.aT": "Dernier appel: public research tenders", "rs.bL1": "The insight<br>job board", "rs.bL2": "France", "rs.bT": "The insight job board", "rs.bD": "Who is hiring in market research. Checked daily.", "rs.aD": "Open research tenders in France, checked daily.", "rs.sT": "Market research events", "rs.sD": "62 trade shows and conferences worldwide: dates, prices, audience.",
