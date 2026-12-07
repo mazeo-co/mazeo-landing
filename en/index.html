@@ -847,6 +847,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
 .shop-cta { display: inline-flex; align-items: center; padding: 15px 24px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-weight: 700; font-size: 16.5px; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background-color .15s; }
 .shop-cta:hover { background: #000; text-decoration: none; }
 .shop-note { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; letter-spacing: .04em; color: var(--ink); }
+.shop-sold { margin: 16px 0 0; font-size: 13.5px; font-weight: 500; color: var(--ink); opacity: .78; }
 .shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
 .shop-grid > li { display: flex; }
 .shop-card { display: flex; flex-direction: column; width: 100%; padding: 8px 8px 12px; border-radius: 20px; background: #fff; color: var(--ink); text-decoration: none; transition: transform .2s; }
@@ -1346,7 +1347,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
 
   <!-- ================= INSIGHT SHOP : LA BOUTIQUE ================= -->
   <!-- Bloc vert : le nom écrit comme le logo, point blanc. Aucune vente ici : tout mène à la boutique externe
-       (SHOP_URL, réglée dans le script en bas de section). Photos : serveur d'images Spreadshirt, impression posée
+       (SHOP_URL, réglée dans le script en bas de section). Photos : produits réels du catalogue Spreadshirt (812 t-shirt, 949 mug, 20 sweat à capuche, 56 sac), impression posée
        en maquette ; à remplacer par les visuels de la vraie boutique une fois créée. -->
   <section class="section shop" id="shop">
     <div class="container">
@@ -1359,6 +1360,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
             <a class="shop-cta" href="#shop" data-shop-link="" data-t="sh.cta">Visit the shop&nbsp;→</a>
             <p class="shop-note" data-t="sh.note">Printed on demand · zero stock · zero bias.</p>
           </div>
+          <p class="shop-sold" data-t="sh.sold">Sold and shipped by Spreadshirt.</p>
         </div>
         <ul class="shop-grid">
         <li><a class="shop-card" href="#shop" data-shop-link="">
@@ -1370,7 +1372,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
           <div class="shop-body"><span><span data-t="sh.p2">café. mug</span><small data-t="sh.k2">Mug</small></span><b data-t="sh.pr19">€19</b></div>
         </a></li>
         <li><a class="shop-card" href="#shop" data-shop-link="">
-          <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/111/views/1,appearanceId=2.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt w" aria-hidden="true" style="left:37%;right:37%;top:38%;bottom:52%;font-size:5.6cqw"><span>quota<br>full<i>.</i></span></span></div>
+          <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/20/views/1,appearanceId=2.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt w" aria-hidden="true" style="left:34%;right:34%;top:31%;bottom:54%;font-size:6.6cqw"><span>quota<br>full<i>.</i></span></span></div>
           <div class="shop-body"><span><span data-t="sh.p3">quota full. hoodie</span><small data-t="sh.k3">Hoodie</small></span><b data-t="sh.pr55">€55</b></div>
         </a></li>
         <li><a class="shop-card" href="#shop" data-shop-link="">
@@ -1466,7 +1468,7 @@ document.documentElement.classList.add("js");
 (function () {
   /* ---------- Langue : le français est dans le HTML, l'anglais dans ce dictionnaire. /en est cette page déjà traduite (outils/accueil-en.mjs) ---------- */
   var EN = {
-    "sh.q": "Collection 01 · fieldwork", "sh.sub": "Merch for people who know what IR 1% means.", "sh.p1": "1000 nat rep. T-shirt", "sh.k1": "T-shirt", "sh.p2": "café. mug", "sh.k2": "Mug", "sh.p3": "quota full. hoodie", "sh.k3": "Hoodie", "sh.p4": "screened out. tote", "sh.k4": "Tote bag", "sh.pr29": "€29", "sh.pr19": "€19", "sh.pr55": "€55", "sh.cta": "Visit the shop&nbsp;→", "sh.note": "Printed on demand · zero stock · zero bias.",
+    "sh.q": "Collection 01 · fieldwork", "sh.sub": "Merch for people who know what IR 1% means.", "sh.p1": "1000 nat rep. T-shirt", "sh.k1": "T-shirt", "sh.p2": "café. mug", "sh.k2": "Mug", "sh.p3": "quota full. hoodie", "sh.k3": "Hoodie", "sh.p4": "screened out. tote", "sh.k4": "Tote bag", "sh.pr29": "€29", "sh.pr19": "€19", "sh.pr55": "€55", "sh.cta": "Visit the shop&nbsp;→", "sh.note": "Printed on demand · zero stock · zero bias.", "sh.sold": "Sold and shipped by Spreadshirt.",
     "nav.res": "Resources", "rs.eyebrow": "Resources", "rs.h2": "Free resources for the industry.", "rs.all": "All resources", "foot.res": "Resources",
     "rs.pT": "Le Pitch des études: how research providers position themselves", "rs.pD": "Only 6% clearly say what problem they solve. Test yours.", "rs.gBy": "presented by", "rs.gT": "The growth academy: prospecting basics", "rs.gD": "Short, free practical guides to prospect better.", "rs.vT": "Le Village des études: the industry in figures", "rs.vD": "13,000 professionals, 1,300 companies: who does research in France.", "rs.qBy": "presented by", "rs.qShow": "The Great Market<br><span>Research</span> Quiz", "rs.qT": "The Great Market Research Quiz", "rs.qD": "Ten questions, three minutes. Your score against the industry.", "rs.fT": "100 years of market research", "rs.fD": "A film in nine chapters: the methods, the questions and the mistakes of the trade.",
     "rs.sL1a": "market research ", "rs.sL1b": "events", "rs.sL2": "Worldwide", "rs.aT": "Dernier appel: public research tenders", "rs.bL1": "The insight<br>job board", "rs.bL2": "France", "rs.bT": "The insight job board", "rs.bD": "Who is hiring in market research. Checked daily.", "rs.aD": "Open research tenders in France, checked daily.", "rs.sT": "Market research events", "rs.sD": "62 trade shows and conferences worldwide: dates, prices, audience.",
