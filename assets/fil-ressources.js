@@ -45,7 +45,7 @@
     { re: /^\/bourse-emploi$|^\/en\/insight-jobs$/, fam: ['opportunites', 'opportunities'],
       nom: ["La Bourse de l'emploi insight", 'The insight job board'] },
     // la boutique : pas de famille, elle n'est pas dans le sommaire des ressources
-    { re: /^\/(en\/)?insight-shop$/, nom: ['insight shop', 'insight shop'] }
+    { re: /^\/(en\/)?insight-shop$/, fam: ['vivre', 'life'], nom: ['insight shop', 'insight shop'] }
   ];
   var r = null;
   for (var i = 0; i < RESSOURCES.length; i++) if (RESSOURCES[i].re.test(chemin)) { r = RESSOURCES[i]; break; }

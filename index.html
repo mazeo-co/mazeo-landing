@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Instrument+Serif&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@800&text=abcdefghijklmnopqrstuvwxyz%C3%A9%E2%80%99.-0123456789%20&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@800&text=mazeo.&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&text=ABCDEFGHIJKLMNOPQRSTUVWXYZ%C3%89&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&text=abcdefghijklmnopqrstuvwxyz%20&display=swap">
 <script src="/assets/market-logos.js" defer></script>
@@ -836,35 +836,6 @@ html[lang="en"] .rs-fr-seul { display: none; }
 .rs-ga { display: grid; place-content: center; justify-items: center; gap: 10px; background: #F7F7F5; }
 .rs-gnm { display: flex; align-items: center; gap: 8px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(32px, 3vw, 46px); line-height: 1; letter-spacing: -0.01em; color: var(--ink); }
 .rs-gnm svg { width: .6em; height: .6em; }
-
-/* ===== insight shop : la boutique (07/12/2026). Bloc vert, nom écrit comme le logo, point blanc. ===== */
-#shop { scroll-margin-top: -24px; }
-.shop-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 450px); gap: 48px; align-items: center; padding: 38px 38px 38px 56px; border-radius: 28px; background: var(--green); color: var(--ink); }
-.shop-k { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-.shop-title { margin-top: 18px; font-family: var(--logo-font); font-weight: 800; font-size: clamp(68px, 9vw, 132px); line-height: .84; letter-spacing: -0.065em; color: var(--ink); }
-.shop-title .dot { color: #fff; }
-.shop-sub { margin: 26px 0 0; max-width: 420px; font-size: 19px; line-height: 1.4; font-weight: 600; color: var(--ink); }
-.shop-foot { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-.shop-cta { display: inline-flex; align-items: center; padding: 15px 24px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-weight: 700; font-size: 16.5px; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background-color .15s; }
-.shop-cta:hover { background: #000; text-decoration: none; }
-.shop-note { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; letter-spacing: .04em; color: var(--ink); }
-.shop-sold { margin: 16px 0 0; font-size: 13.5px; font-weight: 500; color: var(--ink); opacity: .78; }
-.shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
-.shop-grid > li { display: flex; }
-.shop-card { display: flex; flex-direction: column; width: 100%; padding: 8px 8px 12px; border-radius: 20px; background: #fff; color: var(--ink); text-decoration: none; transition: transform .2s; }
-.shop-card:hover { text-decoration: none; transform: translateY(-3px); }
-.shop-ph { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 13px; background: #F4F4F5; container-type: inline-size; }
-.shop-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.shop-pt > span { display: inline-block; }
-.shop-pt { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--logo-font); font-weight: 800; letter-spacing: -0.05em; line-height: .92; white-space: nowrap; }
-.shop-pt.k { color: var(--ink); mix-blend-mode: multiply; opacity: .93; }
-.shop-pt.w { color: #fff; opacity: .94; }
-.shop-pt i { font-style: normal; color: var(--green); mix-blend-mode: normal; }
-.shop-body { display: flex; justify-content: space-between; gap: 10px; padding: 10px 4px 0; font-size: 15px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
-.shop-body small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--meta); }
-.shop-body b { white-space: nowrap; }
-@media (max-width: 960px) { .shop-panel { grid-template-columns: 1fr; padding: 40px 28px; gap: 34px; } }
-@media (max-width: 480px) { .shop-panel { padding: 32px 18px 18px; border-radius: 22px; } .shop-grid { gap: 10px; } .shop-card { padding: 7px 7px 11px; border-radius: 16px; } .shop-body { font-size: 13.5px; flex-direction: column; gap: 4px; } }
 </style>
 </head>
 <!-- Accès sur démo (16/10) : la classe avant-ouverture garde « Réserver une démo » à la place de « Souscrire ». Ne pas la retirer : depuis le 15/10, un paiement en ligne ouvre un compte tout seul, et les accès s’ouvrent seulement après une démo. -->
@@ -1346,45 +1317,6 @@ html[lang="en"] .rs-fr-seul { display: none; }
     </div>
   </section>
 
-  <!-- ================= INSIGHT SHOP : LA BOUTIQUE ================= -->
-  <!-- Bloc vert : le nom écrit comme le logo, point blanc. Aucune vente ici : tout mène à la page /insight-shop
-       (SHOP_URL, réglée dans le script en bas de section). Prix : ceux de la boutique, relevés le 07/12/2026. Photos : produits réels du catalogue Spreadshirt (812 t-shirt, 949 mug, 20 sweat à capuche, 56 sac), impression posée
-       en maquette ; à remplacer par les visuels de la vraie boutique une fois créée. -->
-  <section class="section shop" id="shop">
-    <div class="container">
-      <div class="shop-panel reveal">
-        <div class="shop-head">
-          <p class="shop-k" data-t="sh.q">Collection 01 · terrain</p>
-          <h2 class="shop-title">insight<br>shop<span class="dot">.</span></h2>
-          <p class="shop-sub" data-t="sh.sub">Le merch des gens qui savent ce que veut dire IR&nbsp;1&nbsp;%.</p>
-          <div class="shop-foot">
-            <a class="shop-cta" href="/insight-shop" data-href-en="/en/insight-shop" data-shop-link data-t="sh.cta">Voir la boutique&nbsp;→</a>
-            <p class="shop-note" data-t="sh.note">Imprimé à la demande · zéro stock · zéro biais.</p>
-          </div>
-          <p class="shop-sold" data-t="sh.sold">Vendu et expédié par Spreadshirt.</p>
-        </div>
-        <ul class="shop-grid">
-        <li><a class="shop-card" href="/insight-shop" data-href-en="/en/insight-shop" data-shop-link>
-          <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/812/views/1,appearanceId=1.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt k" aria-hidden="true" style="left:36%;right:36%;top:29%;bottom:60%;font-size:6.6cqw"><span>1000<br>nat rep<i>.</i></span></span></div>
-          <div class="shop-body"><span><span data-t="sh.p1">T-shirt 1000 nat rep.</span><small data-t="sh.k1">T-shirt</small></span><b data-t="sh.pr1">20,99&nbsp;€</b></div>
-        </a></li>
-        <li><a class="shop-card" href="/insight-shop" data-href-en="/en/insight-shop" data-shop-link>
-          <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/949/views/1,appearanceId=2.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt w" aria-hidden="true" style="left:31%;right:31%;top:33%;bottom:33%;font-size:10.4cqw"><span>cawi.<br>cati.<br>capi.<br>café<i>.</i></span></span></div>
-          <div class="shop-body"><span><span data-t="sh.p2">Mug café.</span><small data-t="sh.k2">Mug</small></span><b data-t="sh.pr2">14,49&nbsp;€</b></div>
-        </a></li>
-        <li><a class="shop-card" href="/insight-shop" data-href-en="/en/insight-shop" data-shop-link>
-          <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/20/views/1,appearanceId=2.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt w" aria-hidden="true" style="left:34%;right:34%;top:31%;bottom:54%;font-size:6.6cqw"><span>quota<br>full<i>.</i></span></span></div>
-          <div class="shop-body"><span><span data-t="sh.p3">Sweat quota full.</span><small data-t="sh.k3">Sweat à capuche</small></span><b data-t="sh.pr3">31,99&nbsp;€</b></div>
-        </a></li>
-        <li><a class="shop-card" href="/insight-shop" data-href-en="/en/insight-shop" data-shop-link>
-          <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/56/views/1,appearanceId=1.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt k" aria-hidden="true" style="left:32%;right:32%;top:57%;bottom:31%;font-size:6.6cqw"><span>screened<br>out<i>.</i></span></span></div>
-          <div class="shop-body"><span><span data-t="sh.p4">Tote screened out.</span><small data-t="sh.k4">Tote bag</small></span><b data-t="sh.pr4">11,49&nbsp;€</b></div>
-        </a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="faq">
     <div class="container">
       <div class="head reveal">
@@ -1460,7 +1392,6 @@ document.documentElement.classList.add("js");
 (function () {
   /* ---------- Langue : le français est dans le HTML, l'anglais dans ce dictionnaire. /en est cette page déjà traduite (outils/accueil-en.mjs) ---------- */
   var EN = {
-    "sh.q": "Collection 01 · fieldwork", "sh.sub": "Merch for people who know what IR 1% means.", "sh.p1": "1000 nat rep. T-shirt", "sh.k1": "T-shirt", "sh.p2": "café. mug", "sh.k2": "Mug", "sh.p3": "quota full. hoodie", "sh.k3": "Hoodie", "sh.p4": "screened out. tote", "sh.k4": "Tote bag", "sh.pr1": "€20.99", "sh.pr2": "€14.49", "sh.pr3": "€31.99", "sh.pr4": "€11.49", "sh.cta": "Visit the shop&nbsp;→", "sh.note": "Printed on demand · zero stock · zero bias.", "sh.sold": "Sold and shipped by Spreadshirt.",
     "nav.res": "Resources", "rs.eyebrow": "Resources", "rs.h2": "Free resources for the industry.", "rs.all": "All resources", "foot.res": "Resources",
     "rs.pT": "Le Pitch des études: how research providers position themselves", "rs.pD": "Only 6% clearly say what problem they solve. Test yours.", "rs.gBy": "presented by", "rs.gT": "The growth academy: prospecting basics", "rs.gD": "Short, free practical guides to prospect better.", "rs.vT": "Le Village des études: the industry in figures", "rs.vD": "13,000 professionals, 1,300 companies: who does research in France.", "rs.qBy": "presented by", "rs.qShow": "The Great Market<br><span>Research</span> Quiz", "rs.qT": "The Great Market Research Quiz", "rs.qD": "Ten questions, three minutes. Your score against the industry.", "rs.fT": "100 years of market research", "rs.fD": "A film in nine chapters: the methods, the questions and the mistakes of the trade.",
     "rs.sL1a": "market research ", "rs.sL1b": "events", "rs.sL2": "Worldwide", "rs.aT": "Dernier appel: public research tenders", "rs.bL1": "The insight<br>job board", "rs.bL2": "France", "rs.bT": "The insight job board", "rs.bD": "Who is hiring in market research. Checked daily.", "rs.aD": "Open research tenders in France, checked daily.", "rs.sT": "Market research events", "rs.sD": "62 trade shows and conferences worldwide: dates, prices, audience.",
