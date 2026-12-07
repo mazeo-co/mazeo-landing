@@ -96,7 +96,6 @@ section.bloc{padding-block:72px 8px}
 .groupe .sur span{color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:none;font-size:14px}
 
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.trio{grid-template-columns:repeat(3,1fr);gap:24px}
 .carte{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .carte:hover{transform:translateY(-3px);box-shadow:0 28px 56px -32px rgba(21,18,16,.45)}
 .carte .img{position:relative;aspect-ratio:16/9;background:var(--nuit)}
@@ -111,7 +110,7 @@ section.bloc{padding-block:72px 8px}
 
 /* le prochain chapitre */
 .prochain-bloc{display:grid;grid-template-columns:1.05fr .95fr;border-radius:18px;overflow:hidden;background:var(--nuit);color:#EDE6DA}
-.prochain-bloc .img{min-height:360px;background:url(/assets/100-ans/ch3.jpg) center/cover}
+.prochain-bloc .img{min-height:360px;background:url(/assets/100-ans/ch4.jpg) center/cover}
 .prochain-bloc .txt{padding:44px 48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .prochain-bloc h3{color:#fff;font-size:28px;line-height:1.18;margin-bottom:12px}
 .prochain-bloc p{margin:0 0 22px;font-size:16px;color:#CFC6B8}
@@ -202,11 +201,11 @@ section.bloc{padding-block:72px 8px}
 
   <section class="bloc" id="chapitres">
     <h2>The episodes</h2>
-    <p class="intro">The film comes out episode by episode: an introduction, nine chapters, a conclusion. Three are online. The next ones arrive one by one. The film is narrated in French; on YouTube, you can turn on subtitles and choose Auto-translate › English.</p>
+    <p class="intro">The film comes out episode by episode: an introduction, nine chapters, a conclusion. Four are online. The next ones arrive one by one. The film is narrated in French; on YouTube, you can turn on subtitles and choose Auto-translate › English.</p>
 
     <div class="groupe">
-      <p class="sur">Online <span>3 episodes, under four minutes each</span></p>
-      <div class="duo trio">
+      <p class="sur">Online <span>4 episodes, under five minutes each</span></p>
+      <div class="duo">
         <a class="carte" href="#haut" data-film="introduction">
           <div class="img"><img src="/assets/100-ans/en/intro.jpg" width="1280" height="720" alt="" loading="lazy"><span class="duree">1 min 25</span></div>
           <div class="corps">
@@ -234,17 +233,26 @@ section.bloc{padding-block:72px 8px}
             <span class="lien">Watch</span>
           </div>
         </a>
+        <a class="carte" href="#haut" data-film="chapitre-3">
+          <div class="img"><img src="/assets/100-ans/en/ch3.jpg" width="1280" height="720" alt="" loading="lazy"><span class="duree">4 min 33</span></div>
+          <div class="corps">
+            <span class="tag">Chapter 3 · 1939 · The why</span>
+            <h3>What your customers won't tell you</h3>
+            <p>Why do we choose one soap over another? A psychologist stops asking and lets buyers talk. Two years later, a sociologist finds a new way to run a group interview: the future focus group.</p>
+            <span class="lien">Watch</span>
+          </div>
+        </a>
       </div>
     </div>
 
     <div class="groupe" id="prochain">
       <p class="sur">Next episode</p>
       <div class="prochain-bloc">
-        <div class="img" role="img" aria-label="The set of chapter 3: two soaps, a pollster and a psychologist face to face."></div>
+        <div class="img" role="img" aria-label="The set of chapter 4: Coca-Cola's old and new recipes, side by side."></div>
         <div class="txt">
-          <span class="tag">Chapter 3 · 1941 · The why</span>
-          <h3>How do you find out why people like what they like?</h3>
-          <p>Why do we buy one soap rather than another? Pollsters ask the buyers. A young psychologist, just arrived from Vienna, claims this is pointless.</p>
+          <span class="tag">Chapter 4 · 1985 · The question</span>
+          <h3>Can a study be right and still lead to a mistake?</h3>
+          <p>In 1985, Coca-Cola has every tool: the questionnaire, the sample, the interview. Yet it changes its recipe, and its customers revolt. Chapter 4 tells why.</p>
           <form class="form" id="alerte" novalidate>
             <div class="ligne"><input type="email" id="alerte-email" placeholder="Work email" aria-label="Work email" autocomplete="email" required><button class="cta" type="submit">Tell me when it is out</button></div>
             <p class="msg" id="alerte-msg" role="status" aria-live="polite"></p>
@@ -256,7 +264,6 @@ section.bloc{padding-block:72px 8px}
     <div class="groupe">
       <p class="sur">Coming up <span>each chapter answers one question</span></p>
       <div class="avenir">
-        <div class="av"><span class="n">4</span><span class="quand">1985 · The question</span><h3>Can a study be right and still lead to a mistake?</h3></div>
         <div class="av"><span class="n">5</span><span class="quand">1995 · Observing</span><h3>How do you find out what people do, without asking them anything?</h3></div>
         <div class="av"><span class="n">6</span><span class="quand">2000 · Online panels</span><h3>How do you survey thousands of people in a few days?</h3></div>
         <div class="av"><span class="n">7</span><span class="quand">2004 · The scanner</span><h3>Can we see what people cannot put into words?</h3></div>
@@ -296,8 +303,20 @@ section.bloc{padding-block:72px 8px}
           <tr><td>Today, most polls rely on a representative sample of around a thousand people.</td><td>Ipsos, « Les questions que vous vous posez sur les sondages » (in French).</td></tr>
         </table>
       </details>
+      <details open>
+        <summary>Chapter 3 · 1939 · The why <span>7 sources</span></summary>
+        <table>
+          <tr><td>Ernest Dichter, a psychologist from Vienna, settles in New York in 1938. In 1939, the Compton agency commissions him to study Ivory soap, from Procter &amp; Gamble.</td><td>Daniel Horowitz, “The Birth of a Salesman: Ernest Dichter and the Objects of Desire”, Hagley Museum &amp; Library; Lawrence R. Samuel, <i>Freud on Madison Avenue</i>, 2010.</td></tr>
+          <tr><td>What Dichter takes from his interviews: the bath before a date, the soap given a personality, the idea of washing away the past. And the slogan “Be smart and get a fresh start with Ivory Soap”.</td><td>Same text by Daniel Horowitz, quoting Dichter (1947); Stefan Schwarzkopf and Rainer Gries (eds.), <i>Ernest Dichter and Motivation Research</i>, 2010.</td></tr>
+          <tr><td>Motivation research, and nearly half a century of work for major brands. The title of “father of motivation research” is debated by historians.</td><td>Hagley Museum &amp; Library, Ernest Dichter papers (reports from 1938 to 1988); Schwarzkopf and Gries, 2010.</td></tr>
+          <tr><td>November 1941, Paul Lazarsfeld's lab at Columbia: listeners test propaganda radio shows with a green button and a red button. Robert Merton notices that the interviewer steers the answers, then runs the next group himself.</td><td>Robert K. Merton, “The Focussed Interview and Focus Groups”, <i>Public Opinion Quarterly</i>, 1987; <i>Time</i>, 29 June 1942.</td></tr>
+          <tr><td>The name “focus group” appears in advertising in the early 1960s. When Merton dies, <i>The New York Times</i> calls him the father of the focus group.</td><td>Raymond M. Lee, “The Secret Life of Focus Groups”, <i>The American Sociologist</i>, 2010; Michael T. Kaufman, <i>The New York Times</i>, 24 February 2003.</td></tr>
+          <tr><td>During the war, the US Army tests the films shown to its soldiers. In 1988, two focus groups held in New Jersey shape George Bush's campaign.</td><td>Carl Hovland et al., <i>Experiments on Mass Communication</i>, 1949; <i>Time</i>, 21 November 1988.</td></tr>
+          <tr><td>Qualitative research accounts for 14% of global market research spending, nearly eight billion dollars (our calculation: 14% of 54 billion).</td><td>ESOMAR, <i>Global Market Research</i> 2024, presented in <i>Research World</i>, March 2025.</td></tr>
+        </table>
+      </details>
       <details>
-        <summary>Chapters 3 to 9 <span>published with each chapter</span></summary>
+        <summary>Chapters 4 to 9 <span>published with each chapter</span></summary>
         <p class="vide">The sources of each chapter are published on its release day.</p>
       </details>
     </div>
@@ -323,7 +342,8 @@ section.bloc{padding-block:72px 8px}
 const FILMS = {
   "introduction": { titre: "The introduction", duree: "1 min 25", affiche: "/assets/100-ans/en/intro.jpg", youtube: "k-MqhRSUmSs", fichier: "/assets/100-ans/films/introduction.mp4" },
   "chapitre-1": { titre: "Chapter 1 · 1923 · Asking", duree: "2 min 35", affiche: "/assets/100-ans/en/ch1.jpg", youtube: "7z2y_jWrFrw", fichier: "/assets/100-ans/films/chapitre-1.mp4" },
-  "chapitre-2": { titre: "Chapter 2 · 1936 · The sample", duree: "3 min 22", affiche: "/assets/100-ans/en/ch2.jpg", youtube: "fIUANiyxUR0" }
+  "chapitre-2": { titre: "Chapter 2 · 1936 · The sample", duree: "3 min 22", affiche: "/assets/100-ans/en/ch2.jpg", youtube: "fIUANiyxUR0" },
+  "chapitre-3": { titre: "Chapter 3 · 1939 · The why", duree: "4 min 33", affiche: "/assets/100-ans/en/ch3.jpg", youtube: "J6A5a1TE1c8" }
 };
 const $ = id => document.getElementById(id);
 (function () {
