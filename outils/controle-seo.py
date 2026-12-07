@@ -152,8 +152,7 @@ def controler_carrousel():
     for sommaire, accueil in (("ressources.html", "index.html"), ("en/resources.html", "en/index.html")):
         s = (DEPOT / sommaire).read_text(encoding="utf-8")
         galerie = s.split('class="container galerie"', 1)[-1].split("</section>", 1)[0]
-        # une tuile marquée data-hors-accueil est voulue hors de l'accueil (insight shop, décision de Romain du 07/12/2026)
-        tuiles = [h for balise, h in re.findall(r'(<a class="tuile[^"]*"[^>]*href="([^"#?]+)"[^>]*>)', galerie) if "data-hors-accueil" not in balise]
+        tuiles = re.findall(r'<a class="tuile[^"]*"[^>]*href="([^"#?]+)', galerie)
         a = (DEPOT / accueil).read_text(encoding="utf-8")
         m = re.search(r'<ul class="rs-grid rs-track" id="rs-car">(.*?)</ul>', a, re.S)
         if not m:
