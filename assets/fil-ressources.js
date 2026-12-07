@@ -71,6 +71,7 @@
     '.fil-mz .fil-logo:hover{text-decoration:none}' +
     '.fil-mz .fil-logo span{color:#00EF8B}' +
     '.fil-mz i{font-style:normal;color:#C3C8D0}' +
+    '.fil-mz .fil-ici,.fil-mz .fil-res{line-height:1.5}' +
     '.fil-mz .fil-ici{overflow:hidden;text-overflow:ellipsis;min-width:0}' +
     '.fil-mz .fil-tout{margin-left:auto;padding-left:16px;color:#0062CC}' +
     '.fil-mz .fil-tout:hover{color:#0062CC}' +
