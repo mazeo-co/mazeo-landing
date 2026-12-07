@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ressources gratuites pour le market research | mazeo</title>
-<meta name="description" content="Des ressources gratuites pour le secteur des études : le secteur en chiffres, les appels d&#x27;offres, les salons et le Grand Quiz des Études.">
+<title>Le hub des études de marché : les ressources | mazeo</title>
+<meta name="description" content="Des ressources pour le secteur des études : le secteur en chiffres, les appels d&#x27;offres, les salons et le Grand Quiz des Études.">
 <link rel="canonical" href="https://www.mazeo.co/ressources">
 <link rel="alternate" hreflang="fr" href="https://www.mazeo.co/ressources">
 <link rel="alternate" hreflang="en" href="https://www.mazeo.co/en/resources">
@@ -13,8 +13,8 @@
 <meta property="og:site_name" content="mazeo">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://www.mazeo.co/ressources">
-<meta property="og:title" content="Ressources gratuites pour le market research">
-<meta property="og:description" content="Des ressources gratuites pour le secteur des études : le secteur en chiffres, les appels d&#x27;offres, les salons et le Grand Quiz des Études.">
+<meta property="og:title" content="Le hub des études de marché : les ressources de mazeo">
+<meta property="og:description" content="Des ressources pour le secteur des études : le secteur en chiffres, les appels d&#x27;offres, les salons et le Grand Quiz des Études.">
 <meta property="og:image" content="https://www.mazeo.co/og-image-v3.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -324,7 +324,7 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 .g-onglets button.on .nb { background: var(--ink); color: #fff; }
 .g-maj { margin-left: auto; padding-bottom: 13px; font-size: 13.5px; color: var(--meta); white-space: nowrap; }
 .galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 274px; gap: 22px; padding-top: 34px; padding-bottom: 104px;
-  grid-template-areas: "aca aca vil vil" "aca aca pit qui" "film film sal sal" "film film da bou"; }
+  grid-template-areas: "aca aca vil vil" "aca aca pit qui" "film film sal sal" "film film da bou" "shop shop shop shop"; }
 .t-growth-academy { grid-area: aca; } .t-village { grid-area: vil; } .t-pitch { grid-area: pit; } .t-quiz { grid-area: qui; }
 .t-film { grid-area: film; } .t-rencontres { grid-area: sal; } .t-dernier-appel { grid-area: da; } .t-bourse { grid-area: bou; }
 .tuile { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; color: var(--ink); transition: transform .2s, box-shadow .2s; }
@@ -389,10 +389,24 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 .galerie.filtre .t-growth-academy .t-leg { flex: 1; justify-content: center; border-top: 0; padding: 30px 40px 30px 36px; }
 .galerie.filtre .t-growth-academy .visual { height: auto; min-height: 280px; }
 .galerie.filtre .t-growth-academy .t-cta { margin-top: 18px; padding-top: 0; }
+/* insight shop (07/12/2026) : une bande verte en bas de la mosaïque, famille « Faire vivre le secteur ». Absente de l'accueil (data-hors-accueil). */
+.t-shop { grid-area: shop; }
+.visual.sh { display: flex; align-items: center; gap: 28px; padding: 0 30px; background: #00EF8B; border-bottom: 0; }
+.sh-n { flex: none; }
+.sh-t { margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 56px; line-height: .86; letter-spacing: -0.065em; color: #0A0A0A; }
+.sh-t i { font-style: normal; color: #fff; }
+.sh-by { margin: 10px 0 0 2px; font-size: 13px; font-weight: 500; line-height: 1; color: rgba(10,10,10,.7); }
+.sh-by b { font-family: Inter, system-ui, sans-serif; font-weight: 800; font-size: 16px; line-height: 1; letter-spacing: -.4px; color: #0A0A0A; }
+.sh-by b span { color: #fff; }
+.sh-p { flex: 1; min-width: 0; align-self: stretch; display: flex; justify-content: flex-end; gap: 14px; padding-block: 18px; overflow: hidden; }
+.sh-p img { flex: none; height: 100%; width: auto; aspect-ratio: 1 / 1; border-radius: 14px; background: #F4F4F5; object-fit: cover; }
+.galerie.filtre .sh-p, .sh-p.court { justify-content: flex-start; }
+.galerie.filtre .sh-t { font-size: 44px; }
+@media (max-width: 640px) { .visual.sh { padding: 0 20px; gap: 18px; } .sh-t { font-size: 44px; } .sh-p { justify-content: flex-start; } }
 @keyframes g-entre { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .galerie.filtre .tuile { animation: none; } .tuile, .tuile:hover { transform: none; transition: none; } }
 @media (max-width: 1100px) {
-  .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "aca aca" "aca aca" "vil vil" "pit qui" "film film" "film film" "sal sal" "da bou"; }
+  .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "aca aca" "aca aca" "vil vil" "pit qui" "film film" "film film" "sal sal" "da bou" "shop shop"; }
   .galerie.filtre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
@@ -435,14 +449,15 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 <main id="top">
 
   <section class="container g-tete">
-    <h1>Les ressources</h1>
-    <p class="g-sous">mazeo a cartographié tout le secteur des études. Nous partageons ici des ressources gratuites. Ces ressources aident à mieux prospecter, à connaître le secteur et à trouver des opportunités.</p>
+    <h1>Le hub des études de marché</h1>
+    <p class="g-sous">mazeo a cartographié tout le secteur des études. Ce hub réunit ce que nous faisons pour le secteur. De quoi mieux prospecter, connaître le secteur, trouver des opportunités. Et le faire vivre.</p>
     <div class="g-onglets" role="group" aria-label="Familles de ressources">
-      <button type="button" class="on" data-f="tout" aria-pressed="true">Tout <span class="nb">8</span></button>
+      <button type="button" class="on" data-f="tout" aria-pressed="true">Tout <span class="nb">9</span></button>
       <button type="button" data-f="prospecter" aria-pressed="false">Mieux prospecter <span class="nb">1</span></button>
       <button type="button" data-f="secteur" aria-pressed="false">Connaître le secteur <span class="nb">4</span></button>
       <button type="button" data-f="opportunites" aria-pressed="false">Trouver des opportunités <span class="nb">3</span></button>
-      <span class="g-maj">Mises à jour le 27 novembre 2026</span>
+      <button type="button" data-f="vivre" aria-pressed="false">Faire vivre le secteur <span class="nb">1</span></button>
+      <span class="g-maj">Mises à jour le 7 décembre 2026</span>
     </div>
   </section>
 
@@ -504,6 +519,13 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
             <p class="sub">Qui recrute dans le market research</p>
           </div>
       <div class="t-leg"><span class="t-fam">Trouver des opportunités</span><b>La Bourse de l'emploi insight</b><p class="t-court">Les offres d'emploi du market research et de l'insight en France, vérifiées chaque jour.</p><p class="t-long">Les annonces de recrutement du market research et de l'insight en France, chez les instituts et les annonceurs. Relevées sur tous les job boards français, vérifiées chaque jour.</p><ul class="facts t-faits"><li>Vérifiées chaque jour</li><li>France</li><li>Un email par mois</li></ul><span class="t-cta">Voir les annonces <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="t-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+    <a class="tuile t-shop" data-f="vivre" data-hors-accueil href="/insight-shop">
+      <div class="visual sh" aria-hidden="true">
+        <div class="sh-n"><p class="sh-t">insight<br>shop<i>.</i></p><p class="sh-by">by <b>mazeo<span>.</span></b></p></div>
+        <div class="sh-p"><img src="https://image.spreadshirtmedia.net/image-server/v1/products/DPT20A2DPV1D31967724730760X0Y349W2345H1530/views/1/x.png?width=400&height=400&appearanceId=2" alt="" width="400" height="400" loading="lazy" referrerpolicy="no-referrer"><img src="https://image.spreadshirtmedia.net/image-server/v1/products/DPT1589A2DPV1D31968293040407X0Y0W911H596/views/1/x.png?width=400&height=400&appearanceId=2" alt="" width="400" height="400" loading="lazy" referrerpolicy="no-referrer"><img src="https://image.spreadshirtmedia.net/image-server/v1/products/DPT812A1DPV1D31969460626831X3Y280W2345H1900/views/1/x.png?width=400&height=400&appearanceId=1" alt="" width="400" height="400" loading="lazy" referrerpolicy="no-referrer"><img src="https://image.spreadshirtmedia.net/image-server/v1/products/DPT949A2DTV1D31968180900999X2Y5W431H702/views/1/x.png?width=400&height=400&appearanceId=2" alt="" width="400" height="400" loading="lazy" referrerpolicy="no-referrer"></div>
+      </div>
+      <div class="t-leg"><span class="t-fam">Faire vivre le secteur</span><b>insight shop</b><p class="t-court">Le merch des études de marché : le jargon du métier sur des t-shirts, des mugs et des casquettes.</p><p class="t-long">Quota full, team quali, so what? Le jargon des études de marché sur des t-shirts, des mugs et des casquettes. Imprimé, vendu et livré par Spreadshirt.</p><ul class="facts t-faits"><li>T-shirts, mugs, casquettes</li><li>Imprimé à la demande</li><li>Vendu par Spreadshirt</li></ul><span class="t-cta">Voir la boutique <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="t-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
   </section>
 

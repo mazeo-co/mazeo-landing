@@ -43,7 +43,9 @@
     { re: /^\/appels-offres$|^\/en\/public-tenders$/, fam: ['opportunites', 'opportunities'],
       nom: ['Dernier appel', 'Dernier appel'] },
     { re: /^\/bourse-emploi$|^\/en\/insight-jobs$/, fam: ['opportunites', 'opportunities'],
-      nom: ["La Bourse de l'emploi insight", 'The insight job board'] }
+      nom: ["La Bourse de l'emploi insight", 'The insight job board'] },
+    // la boutique : pas de famille, elle n'est pas dans le sommaire des ressources
+    { re: /^\/(en\/)?insight-shop$/, fam: ['vivre', 'life'], nom: ['insight shop', 'insight shop'] }
   ];
   var r = null;
   for (var i = 0; i < RESSOURCES.length; i++) if (RESSOURCES[i].re.test(chemin)) { r = RESSOURCES[i]; break; }
@@ -124,7 +126,7 @@
     } else {
       h += '<span class="fil-ici" aria-current="page">' + esc(r.nom[k]) + '</span>';
     }
-    h += '<a class="fil-tout" href="' + T.page[k] + '#' + r.fam[k] + '">← ' + T.toutes[k] + '</a>';
+    h += '<a class="fil-tout" href="' + T.page[k] + (r.fam ? '#' + r.fam[k] : '') + '">← ' + T.toutes[k] + '</a>';
     var cible = pageSoeur(k);
     if (cible) {
       h += '<a class="fil-lang" href="' + esc(cible) + '" hreflang="' + T.autre[k] + '" lang="' + T.autre[k] + '" aria-label="' + T.nomAutre[k] + '">' +
