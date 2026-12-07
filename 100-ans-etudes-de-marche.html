@@ -96,7 +96,6 @@ section.bloc{padding-block:72px 8px}
 .groupe .sur span{color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:none;font-size:14px}
 
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.trio{grid-template-columns:repeat(3,1fr);gap:24px}
 .carte{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .carte:hover{transform:translateY(-3px);box-shadow:0 28px 56px -32px rgba(21,18,16,.45)}
 .carte .img{position:relative;aspect-ratio:16/9;background:var(--nuit)}
@@ -111,7 +110,7 @@ section.bloc{padding-block:72px 8px}
 
 /* le prochain chapitre */
 .prochain-bloc{display:grid;grid-template-columns:1.05fr .95fr;border-radius:18px;overflow:hidden;background:var(--nuit);color:#EDE6DA}
-.prochain-bloc .img{min-height:360px;background:url(/assets/100-ans/ch3.jpg) center/cover}
+.prochain-bloc .img{min-height:360px;background:url(/assets/100-ans/ch4.jpg) center/cover}
 .prochain-bloc .txt{padding:44px 48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .prochain-bloc h3{color:#fff;font-size:28px;line-height:1.18;margin-bottom:12px}
 .prochain-bloc p{margin:0 0 22px;font-size:16px;color:#CFC6B8}
@@ -202,11 +201,11 @@ section.bloc{padding-block:72px 8px}
 
   <section class="bloc" id="chapitres">
     <h2>Les épisodes</h2>
-    <p class="intro">Le film sort épisode par épisode : une introduction, neuf chapitres, une conclusion. Trois sont en ligne. Les suivants arrivent un par un.</p>
+    <p class="intro">Le film sort épisode par épisode : une introduction, neuf chapitres, une conclusion. Quatre sont en ligne. Les suivants arrivent un par un.</p>
 
     <div class="groupe">
-      <p class="sur">En ligne <span>3 épisodes, moins de quatre minutes chacun</span></p>
-      <div class="duo trio">
+      <p class="sur">En ligne <span>4 épisodes, moins de cinq minutes chacun</span></p>
+      <div class="duo">
         <a class="carte" href="#haut" data-film="introduction">
           <div class="img"><img src="/assets/100-ans/intro.jpg" width="1280" height="720" alt="" loading="lazy"><span class="duree">1 min 25</span></div>
           <div class="corps">
@@ -234,17 +233,26 @@ section.bloc{padding-block:72px 8px}
             <span class="lien">Regarder</span>
           </div>
         </a>
+        <a class="carte" href="#haut" data-film="chapitre-3">
+          <div class="img"><img src="/assets/100-ans/ch3.jpg" width="1280" height="720" alt="" loading="lazy"><span class="duree">4 min 33</span></div>
+          <div class="corps">
+            <span class="tag">Chapitre 3 · 1939 · Le pourquoi</span>
+            <h3>Ce que vos clients ne disent pas</h3>
+            <p>Pourquoi choisit-on un savon plutôt qu'un autre ? Un psychologue cesse de poser la question et laisse les acheteurs parler. Deux ans plus tard, un sociologue invente une nouvelle façon de mener l'entretien de groupe : le futur focus group.</p>
+            <span class="lien">Regarder</span>
+          </div>
+        </a>
       </div>
     </div>
 
     <div class="groupe" id="prochain">
       <p class="sur">Prochain épisode</p>
       <div class="prochain-bloc">
-        <div class="img" role="img" aria-label="Le plateau du chapitre 3 : deux savons, un sondeur et un psychologue face à face."></div>
+        <div class="img" role="img" aria-label="Le plateau du chapitre 4 : l'ancienne et la nouvelle recette de Coca-Cola, côte à côte."></div>
         <div class="txt">
-          <span class="tag">Chapitre 3 · 1941 · Le pourquoi</span>
-          <h3>Comment savoir pourquoi les gens aiment ce qu'ils aiment ?</h3>
-          <p>Pourquoi achète-t-on un savon plutôt qu'un autre ? Les sondeurs le demandent aux acheteurs. Un jeune psychologue, tout juste arrivé de Vienne, affirme que cela ne sert à rien.</p>
+          <span class="tag">Chapitre 4 · 1985 · La question</span>
+          <h3>Une étude peut-elle être juste, et mener quand même à une erreur ?</h3>
+          <p>En 1985, Coca-Cola a tous les outils : le questionnaire, l'échantillon, l'entretien. Elle change pourtant sa recette, et ses clients se révoltent. Le chapitre 4 raconte pourquoi.</p>
           <form class="form" id="alerte" novalidate>
             <div class="ligne"><input type="email" id="alerte-email" placeholder="Email professionnel" aria-label="Email professionnel" autocomplete="email" required><button class="cta" type="submit">Me prévenir de sa sortie</button></div>
             <p class="msg" id="alerte-msg" role="status" aria-live="polite"></p>
@@ -256,7 +264,6 @@ section.bloc{padding-block:72px 8px}
     <div class="groupe">
       <p class="sur">À venir <span>chaque chapitre répond à une question</span></p>
       <div class="avenir">
-        <div class="av"><span class="n">4</span><span class="quand">1985 · La question</span><h3>Une étude peut-elle être juste, et mener quand même à une erreur ?</h3></div>
         <div class="av"><span class="n">5</span><span class="quand">1995 · Observer</span><h3>Comment savoir ce que les gens font, sans rien leur demander ?</h3></div>
         <div class="av"><span class="n">6</span><span class="quand">2000 · Les panels en ligne</span><h3>Comment interroger des milliers de personnes en quelques jours ?</h3></div>
         <div class="av"><span class="n">7</span><span class="quand">2004 · Le scanner</span><h3>Peut-on voir ce que les gens ne savent pas dire ?</h3></div>
@@ -296,8 +303,20 @@ section.bloc{padding-block:72px 8px}
           <tr><td>Aujourd'hui, la plupart des sondages reposent sur un échantillon représentatif d'un millier de personnes.</td><td>Ipsos, « Les questions que vous vous posez sur les sondages ».</td></tr>
         </table>
       </details>
+      <details open>
+        <summary>Chapitre 3 · 1939 · Le pourquoi <span>7 sources</span></summary>
+        <table>
+          <tr><td>Ernest Dichter, psychologue venu de Vienne, s'installe à New York en 1938. En 1939, l'agence Compton lui confie une étude sur le savon Ivory, de Procter &amp; Gamble.</td><td>Daniel Horowitz, « The Birth of a Salesman: Ernest Dichter and the Objects of Desire », Hagley Museum &amp; Library ; Lawrence R. Samuel, <i>Freud on Madison Avenue</i>, 2010.</td></tr>
+          <tr><td>Ce que Dichter retient de ses entretiens : le bain avant un rendez-vous, le savon à qui l'on prête une personnalité, l'idée de se débarrasser du passé. Et le slogan « Be smart and get a fresh start with Ivory Soap ».</td><td>Même texte de Daniel Horowitz, qui cite Dichter (1947) ; Stefan Schwarzkopf et Rainer Gries (dir.), <i>Ernest Dichter and Motivation Research</i>, 2010.</td></tr>
+          <tr><td>L'étude de motivation, et près d'un demi-siècle de travaux pour de grandes marques. Le titre de « père des études de motivation » est discuté par les historiens.</td><td>Hagley Museum &amp; Library, fonds Ernest Dichter (rapports de 1938 à 1988) ; Schwarzkopf et Gries, 2010.</td></tr>
+          <tr><td>Novembre 1941, laboratoire de Paul Lazarsfeld à Columbia : des auditeurs testent des émissions de propagande avec un bouton vert et un bouton rouge. Robert Merton remarque que l'enquêteur oriente les réponses, puis mène le groupe suivant.</td><td>Robert K. Merton, « The Focussed Interview and Focus Groups », <i>Public Opinion Quarterly</i>, 1987 ; <i>Time</i>, 29 juin 1942.</td></tr>
+          <tr><td>Le nom « focus group » apparaît dans la publicité au début des années 1960. À sa mort, le <i>New York Times</i> présente Merton comme le père du focus group.</td><td>Raymond M. Lee, « The Secret Life of Focus Groups », <i>The American Sociologist</i>, 2010 ; Michael T. Kaufman, <i>The New York Times</i>, 24 février 2003.</td></tr>
+          <tr><td>Pendant la guerre, l'armée américaine teste les films montrés aux soldats. En 1988, deux focus groups réunis dans le New Jersey orientent la campagne de George Bush.</td><td>Carl Hovland et al., <i>Experiments on Mass Communication</i>, 1949 ; <i>Time</i>, 21 novembre 1988.</td></tr>
+          <tr><td>Les études qualitatives pèsent 14 % des dépenses mondiales d'études de marché, soit près de huit milliards de dollars (notre calcul : 14 % de 54 milliards).</td><td>ESOMAR, <i>Global Market Research</i> 2024, présenté dans <i>Research World</i>, mars 2025.</td></tr>
+        </table>
+      </details>
       <details>
-        <summary>Chapitres 3 à 9 <span>publiées avec chaque chapitre</span></summary>
+        <summary>Chapitres 4 à 9 <span>publiées avec chaque chapitre</span></summary>
         <p class="vide">Les sources de chaque chapitre paraissent le jour de sa sortie.</p>
       </details>
     </div>
@@ -323,7 +342,8 @@ section.bloc{padding-block:72px 8px}
 const FILMS = {
   "introduction": { titre: "L'introduction", duree: "1 min 25", affiche: "/assets/100-ans/intro.jpg", youtube: "k-MqhRSUmSs", fichier: "/assets/100-ans/films/introduction.mp4" },
   "chapitre-1": { titre: "Chapitre 1 · 1923 · Demander", duree: "2 min 35", affiche: "/assets/100-ans/ch1.jpg", youtube: "7z2y_jWrFrw", fichier: "/assets/100-ans/films/chapitre-1.mp4" },
-  "chapitre-2": { titre: "Chapitre 2 · 1936 · L'échantillon", duree: "3 min 22", affiche: "/assets/100-ans/ch2.jpg", youtube: "fIUANiyxUR0" }
+  "chapitre-2": { titre: "Chapitre 2 · 1936 · L'échantillon", duree: "3 min 22", affiche: "/assets/100-ans/ch2.jpg", youtube: "fIUANiyxUR0" },
+  "chapitre-3": { titre: "Chapitre 3 · 1939 · Le pourquoi", duree: "4 min 33", affiche: "/assets/100-ans/ch3.jpg", youtube: "J6A5a1TE1c8" }
 };
 const $ = id => document.getElementById(id);
 (function () {
