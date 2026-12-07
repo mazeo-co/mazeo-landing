@@ -1346,8 +1346,8 @@ html[lang="en"] .rs-fr-seul { display: none; }
   </section>
 
   <!-- ================= INSIGHT SHOP : LA BOUTIQUE ================= -->
-  <!-- Bloc vert : le nom écrit comme le logo, point blanc. Aucune vente ici : tout mène à la boutique externe
-       (SHOP_URL, réglée dans le script en bas de section). Photos : produits réels du catalogue Spreadshirt (812 t-shirt, 949 mug, 20 sweat à capuche, 56 sac), impression posée
+  <!-- Bloc vert : le nom écrit comme le logo, point blanc. Aucune vente ici : tout mène à la page /insight-shop
+       (SHOP_URL, réglée dans le script en bas de section). Prix : ceux de la boutique, relevés le 07/12/2026. Photos : produits réels du catalogue Spreadshirt (812 t-shirt, 949 mug, 20 sweat à capuche, 56 sac), impression posée
        en maquette ; à remplacer par les visuels de la vraie boutique une fois créée. -->
   <section class="section shop" id="shop">
     <div class="container">
@@ -1357,39 +1357,35 @@ html[lang="en"] .rs-fr-seul { display: none; }
           <h2 class="shop-title">insight<br>shop<span class="dot">.</span></h2>
           <p class="shop-sub" data-t="sh.sub">Merch for people who know what IR 1% means.</p>
           <div class="shop-foot">
-            <a class="shop-cta" href="#shop" data-shop-link="" data-t="sh.cta">Visit the shop&nbsp;→</a>
+            <a class="shop-cta" href="/insight-shop" data-shop-link="" data-t="sh.cta">Visit the shop&nbsp;→</a>
             <p class="shop-note" data-t="sh.note">Printed on demand · zero stock · zero bias.</p>
           </div>
           <p class="shop-sold" data-t="sh.sold">Sold and shipped by Spreadshirt.</p>
         </div>
         <ul class="shop-grid">
-        <li><a class="shop-card" href="#shop" data-shop-link="">
+        <li><a class="shop-card" href="/insight-shop" data-shop-link="">
           <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/812/views/1,appearanceId=1.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt k" aria-hidden="true" style="left:36%;right:36%;top:29%;bottom:60%;font-size:6.6cqw"><span>1000<br>nat rep<i>.</i></span></span></div>
-          <div class="shop-body"><span><span data-t="sh.p1">1000 nat rep. T-shirt</span><small data-t="sh.k1">T-shirt</small></span><b data-t="sh.pr29">€29</b></div>
+          <div class="shop-body"><span><span data-t="sh.p1">1000 nat rep. T-shirt</span><small data-t="sh.k1">T-shirt</small></span><b data-t="sh.pr1">€20.99</b></div>
         </a></li>
-        <li><a class="shop-card" href="#shop" data-shop-link="">
+        <li><a class="shop-card" href="/insight-shop" data-shop-link="">
           <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/949/views/1,appearanceId=2.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt w" aria-hidden="true" style="left:31%;right:31%;top:33%;bottom:33%;font-size:10.4cqw"><span>cawi.<br>cati.<br>capi.<br>café<i>.</i></span></span></div>
-          <div class="shop-body"><span><span data-t="sh.p2">café. mug</span><small data-t="sh.k2">Mug</small></span><b data-t="sh.pr19">€19</b></div>
+          <div class="shop-body"><span><span data-t="sh.p2">café. mug</span><small data-t="sh.k2">Mug</small></span><b data-t="sh.pr2">€14.49</b></div>
         </a></li>
-        <li><a class="shop-card" href="#shop" data-shop-link="">
+        <li><a class="shop-card" href="/insight-shop" data-shop-link="">
           <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/20/views/1,appearanceId=2.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt w" aria-hidden="true" style="left:34%;right:34%;top:31%;bottom:54%;font-size:6.6cqw"><span>quota<br>full<i>.</i></span></span></div>
-          <div class="shop-body"><span><span data-t="sh.p3">quota full. hoodie</span><small data-t="sh.k3">Hoodie</small></span><b data-t="sh.pr55">€55</b></div>
+          <div class="shop-body"><span><span data-t="sh.p3">quota full. hoodie</span><small data-t="sh.k3">Hoodie</small></span><b data-t="sh.pr3">€31.99</b></div>
         </a></li>
-        <li><a class="shop-card" href="#shop" data-shop-link="">
+        <li><a class="shop-card" href="/insight-shop" data-shop-link="">
           <div class="shop-ph"><img src="https://image.spreadshirtmedia.net/image-server/v1/productTypes/56/views/1,appearanceId=1.jpg?width=500&amp;height=500&amp;backgroundColor=F4F4F5" alt="" width="500" height="500" loading="lazy" decoding="async"><span class="shop-pt k" aria-hidden="true" style="left:32%;right:32%;top:57%;bottom:31%;font-size:6.6cqw"><span>screened<br>out<i>.</i></span></span></div>
-          <div class="shop-body"><span><span data-t="sh.p4">screened out. tote</span><small data-t="sh.k4">Tote bag</small></span><b data-t="sh.pr19">€19</b></div>
+          <div class="shop-body"><span><span data-t="sh.p4">screened out. tote</span><small data-t="sh.k4">Tote bag</small></span><b data-t="sh.pr4">€11.49</b></div>
         </a></li>
         </ul>
       </div>
     </div>
     <script>
-      // L'adresse de la boutique (Spreadshop). Vide tant qu'elle n'existe pas : les liens restent sur place.
-      var SHOP_URL = "";
-      if (SHOP_URL) {
-        document.querySelectorAll("#shop [data-shop-link]").forEach(function (a) {
-          a.setAttribute("href", SHOP_URL); a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener");
-        });
-      }
+      // Tout mène à la page de la boutique sur le site (/insight-shop), qui renvoie chaque produit vers sa fiche Spreadshirt.
+      var SHOP_URL = "/insight-shop";
+      document.querySelectorAll("#shop [data-shop-link]").forEach(function (a) { a.setAttribute("href", SHOP_URL); });
     </script>
   </section>
 
@@ -1468,7 +1464,7 @@ document.documentElement.classList.add("js");
 (function () {
   /* ---------- Langue : le français est dans le HTML, l'anglais dans ce dictionnaire. /en est cette page déjà traduite (outils/accueil-en.mjs) ---------- */
   var EN = {
-    "sh.q": "Collection 01 · fieldwork", "sh.sub": "Merch for people who know what IR 1% means.", "sh.p1": "1000 nat rep. T-shirt", "sh.k1": "T-shirt", "sh.p2": "café. mug", "sh.k2": "Mug", "sh.p3": "quota full. hoodie", "sh.k3": "Hoodie", "sh.p4": "screened out. tote", "sh.k4": "Tote bag", "sh.pr29": "€29", "sh.pr19": "€19", "sh.pr55": "€55", "sh.cta": "Visit the shop&nbsp;→", "sh.note": "Printed on demand · zero stock · zero bias.", "sh.sold": "Sold and shipped by Spreadshirt.",
+    "sh.q": "Collection 01 · fieldwork", "sh.sub": "Merch for people who know what IR 1% means.", "sh.p1": "1000 nat rep. T-shirt", "sh.k1": "T-shirt", "sh.p2": "café. mug", "sh.k2": "Mug", "sh.p3": "quota full. hoodie", "sh.k3": "Hoodie", "sh.p4": "screened out. tote", "sh.k4": "Tote bag", "sh.pr1": "€20.99", "sh.pr2": "€14.49", "sh.pr3": "€31.99", "sh.pr4": "€11.49", "sh.cta": "Visit the shop&nbsp;→", "sh.note": "Printed on demand · zero stock · zero bias.", "sh.sold": "Sold and shipped by Spreadshirt.",
     "nav.res": "Resources", "rs.eyebrow": "Resources", "rs.h2": "Free resources for the industry.", "rs.all": "All resources", "foot.res": "Resources",
     "rs.pT": "Le Pitch des études: how research providers position themselves", "rs.pD": "Only 6% clearly say what problem they solve. Test yours.", "rs.gBy": "presented by", "rs.gT": "The growth academy: prospecting basics", "rs.gD": "Short, free practical guides to prospect better.", "rs.vT": "Le Village des études: the industry in figures", "rs.vD": "13,000 professionals, 1,300 companies: who does research in France.", "rs.qBy": "presented by", "rs.qShow": "The Great Market<br><span>Research</span> Quiz", "rs.qT": "The Great Market Research Quiz", "rs.qD": "Ten questions, three minutes. Your score against the industry.", "rs.fT": "100 years of market research", "rs.fD": "A film in nine chapters: the methods, the questions and the mistakes of the trade.",
     "rs.sL1a": "market research ", "rs.sL1b": "events", "rs.sL2": "Worldwide", "rs.aT": "Dernier appel: public research tenders", "rs.bL1": "The insight<br>job board", "rs.bL2": "France", "rs.bT": "The insight job board", "rs.bD": "Who is hiring in market research. Checked daily.", "rs.aD": "Open research tenders in France, checked daily.", "rs.sT": "Market research events", "rs.sD": "62 trade shows and conferences worldwide: dates, prices, audience.",
