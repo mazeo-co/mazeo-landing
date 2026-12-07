@@ -171,7 +171,9 @@ dialog::backdrop{background:rgba(10,10,10,.6)}
 .pr-par{font-size:max(11px,4.4cqw);color:#A1A1AA;font-weight:500;line-height:1.2}
 .pr-mz{font-size:max(19px,11cqw);font-weight:800;letter-spacing:-.05em;line-height:1.1}
 .pr-t{margin-top:5cqw;font-size:max(13px,7.6cqw);font-weight:700;letter-spacing:-.03em;line-height:1.15}
-.pr-b{margin-top:auto;align-self:flex-start;background:var(--g);color:var(--k);border-radius:999px;padding:max(6px,3cqw) max(11px,5.5cqw);font-size:max(12.5px,5cqw);font-weight:700;white-space:nowrap;line-height:1.2}
+.pr-b{margin-top:auto;align-self:flex-start;max-width:100%;background:var(--g);color:var(--k);border-radius:999px;padding:max(6px,3cqw) max(11px,5.5cqw);font-size:max(12.5px,5cqw);font-weight:700;white-space:nowrap;line-height:1.2}
+.pr-b i{font-style:normal}
+@container (max-width:230px){.pr-b{align-self:stretch;text-align:center;padding-inline:4px;font-size:max(11px,6.6cqw)}.pr-b i{display:none}}
 /* mazeo avant le pied de page */
 .mzb{padding-bottom:8px}
 .mzb-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center;background:var(--k);color:#fff;border-radius:24px;padding:clamp(24px,3.4vw,44px)}
@@ -363,7 +365,7 @@ grid.innerHTML=ITEMS.map((it,i)=>{const m=P[it.p];return `<button class="card" d
   <div class="cimg">${photo(it.p,it)}${it.nw?'<span class="new">New</span>':''}<span class="plus" aria-hidden="true">+</span></div>
   <div class="r1"><span>${it.n}</span><b${it.url?'':' class="soon"'}>${it.price}</b></div>
   <div class="r2"><span>${m.kind}</span><span class="cols">${`<i style="background:${m.cols[0]}"></i>`}</span></div></button>`}).join('');
-grid.insertAdjacentHTML('afterbegin','<a class="promo" href="/en/demo"><span class="pr-in"><span class="pr-par">presented by</span><b class="pr-mz">mazeo<i class="d">.</i></b><span class="pr-t">The only prospecting tool built for market research.</span><span class="pr-b">Book a demo →</span></span></a>'.repeat(14));
+grid.insertAdjacentHTML('afterbegin','<a class="promo" href="/en/demo"><span class="pr-in"><span class="pr-par">presented by</span><b class="pr-mz">mazeo<i class="d">.</i></b><span class="pr-t">The only prospecting tool built for market research.</span><span class="pr-b">Book a demo<i> →</i></span></span></a>'.repeat(14));
 const FAM=['Tout','Clothing','Mugs','Tote bags','Caps','Posters','Accessories','Home and office','Plush toys','Stickers and badges'];
 // les quatre familles de mazeo (CATEGORIES de l'app), plus le merch mazeo
 const JOBS=[['Tous','All'],['B','Research buyers'],['P','Research providers'],['F','Fieldwork &amp; data collection'],['S','Tools &amp; tech services'],['Z','mazeo<i class="d">.</i>']];
