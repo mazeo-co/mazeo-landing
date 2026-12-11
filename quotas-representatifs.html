@@ -100,7 +100,8 @@ h1 { font-family: var(--font); font-weight: 400; font-size: 17.5px; line-height:
 .bulle span { font-weight: 400; color: #C9CED8; }
 
 /* « Partager » : le menu du Grand Quiz, avec ses pastilles */
-.share { position: absolute; right: 28px; top: 20px; }
+/* la barre du site se cale sur la première balise header de la page : cette page n'en a aucune, la barre garde donc ses marges (32 px) */
+.share { position: absolute; right: 32px; top: 20px; }
 .pill { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 17px; font-weight: 600; font-size: 14.5px; color: var(--ink); cursor: pointer; }
 .pill:hover { background: var(--soft); }
 .share-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 45; min-width: 220px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px; display: grid; gap: 2px; box-shadow: 0 16px 40px rgba(10, 10, 10, .18); text-align: left; }
@@ -176,7 +177,7 @@ h2 em { font-style: italic; color: var(--blue); }
 .puce[aria-pressed="true"]::before { background: var(--blue); border-color: var(--blue); }
 .grille { columns: 2; column-gap: 24px; margin-top: 26px; }
 .tab { break-inside: avoid; margin: 0 0 24px; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px 18px; background: #fff; }
-.tab header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.tab .t-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .tab h3 { font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -0.03em; color: var(--ink); }
 .tab .outils { display: flex; align-items: center; gap: 8px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
@@ -272,7 +273,7 @@ h2 em { font-style: italic; color: var(--blue); }
   .bloc { padding: 46px 18px 0; } h2 { font-size: 32px; } .chapo { font-size: 16px; }
   .preuves, .sources > div { grid-template-columns: 1fr; gap: 10px; }
   .preuves div { padding: 16px 0 6px; } .preuves div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
-  .grille { columns: 1; } .tab { padding: 18px 16px 14px; margin-bottom: 16px; } .tab header { flex-wrap: wrap; gap: 8px; }
+  .grille { columns: 1; } .tab { padding: 18px 16px 14px; margin-bottom: 16px; } .tab .t-h { flex-wrap: wrap; gap: 8px; }
   .tab table { font-size: 14px; } .tab th { font-size: 10px; letter-spacing: .04em; } .bp { display: none; }
   .emporter { margin-top: 46px; } .emporter .boite, .mzbox .boite { flex-direction: column; align-items: flex-start; padding: 26px 22px; gap: 18px; }
   .emporter .acts { flex-wrap: wrap; } .pied { margin-top: 44px; padding: 20px 18px 30px; }
@@ -625,7 +626,7 @@ function rendre() {
   $("chapo").innerHTML = "<b>"+esc(P.nom)+" · "+esc(cible())+" · "+nb(E.n)+" interviews.</b> Population de la cible : "+nb(popu(E.amin,haut()))+" personnes ("+esc(D[E.pays].ref)+"). Passez la souris sur un quota : le chiffre officiel s'affiche.";
   $("puces").innerHTML = criteres().map(([k,lab]) => '<button type="button" class="puce" data-crit="'+k+'" aria-pressed="'+!E.off.has(k)+'">'+esc(lab)+'</button>').join("");
   $("cartes").innerHTML = T.map(t => {
-    if (t.texte) return '<section class="tab" data-id="'+t.id+'"><header><h3>'+esc(t.titre)+'</h3></header><p class="dit" style="margin:0">'+esc(t.texte)+'</p>'
+    if (t.texte) return '<section class="tab" data-id="'+t.id+'"><div class="t-h"><h3>'+esc(t.titre)+'</h3></div><p class="dit" style="margin:0">'+esc(t.texte)+'</p>'
       +(t.actions && t.actions.length ? '<div class="proches"><span>Cibles exactes les plus proches :</span>'+t.actions.map(x => '<button type="button" class="copier" data-amin="'+x.amin+'" data-amax="'+x.amax+'">'+esc(nomCible(x.amin,x.amax))+"</button>").join("")+"</div>" : "")
       +(t.source ? '<p class="source">'+t.source+"</p>" : "")+"</section>";
     let alerte = false;
@@ -636,7 +637,7 @@ function rendre() {
       return "<td"+(estPc ? ' class="pc"' : "")+">"+barre+(typeof c === "number" ? (calc ? '<span class="q" tabindex="0" data-calc="'+t.id+"|"+i+"|"+j+'">'+nb(c)+"</span>" : nb(c))+(petit ? '<i class="petite" title="Moins de 30 interviews"></i>' : "") : esc(c))+(j === 0 && t.sous && t.sous[i] ? "<small>"+esc(t.sous[i])+"</small>" : "")+"</td>"; }).join("")+"</tr>").join("");
     const total = t.total ? '<tr class="total">'+t.total.map(c => "<td>"+(typeof c === "number" ? nb(c) : esc(c))+"</td>").join("")+"</tr>" : "";
     const choix = t.choix ? '<div class="seg" role="group" aria-label="Découpage">'+t.choix.options.map(([v,lab]) => '<button type="button" data-choix="'+t.choix.cle+'" data-v="'+v+'" aria-pressed="'+((t.choix.cle === "decoupe" ? t.choix.actif : E.tranches) === v)+'">'+esc(lab)+"</button>").join("")+"</div>" : "";
-    return '<section class="tab" data-id="'+t.id+'"'+(t.large ? ' style="column-span:all"' : "")+'><header><h3>'+esc(t.titre)+'</h3><div class="outils">'+choix+'<button class="copier" type="button" data-copier="'+t.id+'">Copier</button></div></header>'
+    return '<section class="tab" data-id="'+t.id+'"'+(t.large ? ' style="column-span:all"' : "")+'><div class="t-h"><h3>'+esc(t.titre)+'</h3><div class="outils">'+choix+'<button class="copier" type="button" data-copier="'+t.id+'">Copier</button></div></div>'
       +(t.dit ? '<p class="dit">'+esc(t.dit)+"</p>" : "")
       +"<table><thead><tr>"+t.entetes.map(e=>"<th>"+esc(e)+"</th>").join("")+"</tr></thead><tbody>"+corps+total+"</tbody></table>"
       +(alerte ? '<p class="alerte"><i class="petite" style="margin:0 6px 0 0"></i>Moins de 30 interviews : case trop petite pour être analysée seule.</p>' : "")
