@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="mazeo">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://www.mazeo.co/quotas-representatifs">
-<meta property="og:title" content="Quotas à la carte : les quotas représentatifs, pays par pays">
+<meta property="og:title" content="NatRep : les quotas représentatifs, pays par pays">
 <meta property="og:description" content="Les quotas d'un échantillon représentatif en France, en Belgique et en Suisse, par âge, sexe et région. Calculés sur les chiffres officiels, source à l'appui.">
 <meta property="og:image" content="https://www.mazeo.co/assets/quotas/og-quotas.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Quotas à la carte, présenté par mazeo">
+<meta property="og:image:alt" content="NatRep, présenté par mazeo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Quotas à la carte : les quotas représentatifs, pays par pays">
+<meta name="twitter:title" content="NatRep : les quotas représentatifs, pays par pays">
 <meta name="twitter:description" content="Les quotas d'un échantillon représentatif en France, en Belgique et en Suisse, par âge, sexe et région. Calculés sur les chiffres officiels, source à l'appui.">
 <meta name="twitter:image" content="https://www.mazeo.co/assets/quotas/og-quotas.png">
 <meta name="theme-color" content="#FFFFFF">
@@ -33,7 +33,7 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-/* Quotas à la carte · les quotas représentatifs, pays par pays. Page fabriquée par ~/dev/quotas-representatifs/site.py :
+/* NatRep (d'abord « Quotas à la carte ») · les quotas représentatifs, pays par pays. Page fabriquée par ~/dev/quotas-representatifs/site.py :
    ne pas la modifier à la main, modifier site_gabarit.html puis relancer site.py.
    Identité : la carte. Page blanche, lettres à empattements, un seul bleu (le bleu mazeo). */
 :root {
@@ -59,9 +59,13 @@ a:hover { text-decoration-color: currentColor; }
 
 /* ---------- le premier écran : le nom, puis la carte ---------- */
 .tete { position: relative; height: var(--tete); display: grid; align-content: center; justify-items: center; gap: 3px; text-align: center; padding: 0 28px; }
-.nm { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 52px; line-height: 1; letter-spacing: -0.012em; color: var(--ink); }
-.nm svg { width: .56em; height: .56em; flex: none; }
-.nm em { font-style: italic; color: var(--blue); }
+/* le logo : un point par répondant, un quota en bleu ; le nom en Bricolage Grotesque 800, tout en minuscules */
+.nm { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-weight: 800; font-size: 46px; line-height: 1; letter-spacing: -0.04em; color: var(--ink); }
+.nm svg { width: .9em; height: .9em; flex: none; }
+.acc { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 12px; margin-top: 7px; }
+.acc h1 { margin-top: 0; }
+.acc a { font-size: 15px; font-weight: 600; color: var(--blue); text-decoration: none; white-space: nowrap; }
+.acc a:hover { text-decoration: underline; }
 .by { font-size: 13.5px; color: var(--meta); display: flex; align-items: baseline; gap: 6px; }
 .by .mz { font-size: 16px; }
 h1 { font-family: var(--font); font-weight: 400; font-size: 17.5px; line-height: 1.4; color: var(--slate); margin-top: 7px; letter-spacing: -0.005em; }
@@ -226,6 +230,9 @@ h2 em { font-style: italic; color: var(--blue); }
 .s-crit { display: flex; flex-wrap: wrap; gap: 6px; }
 .s-crit span { font-size: 13px; font-weight: 600; color: var(--slate); background: var(--soft); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 11px; }
 .s-crit small { flex-basis: 100%; }
+.meth { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 44px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--ink); }
+.meth h3 { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 6px; }
+.meth p { font-size: 15.5px; line-height: 1.5; }
 .methode { font-size: 14.5px; color: var(--meta); margin-top: 16px; max-width: 860px; line-height: 1.55; }
 
 .emporter { margin-top: 68px; }
@@ -262,7 +269,7 @@ h2 em { font-style: italic; color: var(--blue); }
 
 @media (max-width: 900px) {
   .tete { height: auto; padding: 22px 18px 18px; }
-  .nm { font-size: 38px; gap: 9px; } h1 { font-size: 16px; }
+  h1 { font-size: 16px; }
   .share { position: relative; right: auto; top: auto; margin-top: 12px; } .share-menu { right: auto; left: 50%; transform: translateX(-50%); }
   .bandeau { height: auto; min-height: 0; max-height: none; background: #fff; }
   .carte { position: relative; height: 330px; background: #F3F5F8; overflow: hidden; }
@@ -275,6 +282,7 @@ h2 em { font-style: italic; color: var(--blue); }
   .barre .btn { flex: 1 1 40%; margin: 2px 5px 0; order: 4; }
   .bloc { padding: 46px 18px 0; } h2 { font-size: 32px; } .chapo { font-size: 16px; }
   .preuves, .sources > div { grid-template-columns: 1fr; gap: 10px; }
+  .meth { grid-template-columns: 1fr; gap: 20px; } .nm { font-size: 36px; gap: 10px; }
   .preuves div { padding: 16px 0 6px; } .preuves div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
   .grille { columns: 1; } .tab { padding: 18px 16px 14px; margin-bottom: 16px; } .tab .t-h { flex-wrap: wrap; gap: 8px; }
   .tab table { font-size: 14px; } .tab th { font-size: 10px; letter-spacing: .04em; } .bp { display: none; }
@@ -292,9 +300,9 @@ h2 em { font-style: italic; color: var(--blue); }
 <main>
 <section class="hero">
   <div class="tete">
-    <p class="nm"><svg viewBox="0 0 24 24" fill="none" stroke="#007BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Quotas <em>à la carte</em></span></p>
+    <p class="nm"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><circle cx="6" cy="6" r="4.8"/><circle cx="19" cy="6" r="4.8"/><circle cx="32" cy="6" r="4.8"/><circle cx="45" cy="6" r="4.8"/><circle cx="58" cy="6" r="4.8"/><circle cx="6" cy="19" r="4.8"/><circle cx="19" cy="19" r="4.8"/><circle cx="32" cy="19" r="4.8"/><circle cx="45" cy="19" r="4.8"/><circle cx="58" cy="19" r="4.8"/><circle cx="6" cy="32" r="4.8"/><circle cx="19" cy="32" r="4.8"/><circle cx="32" cy="32" r="4.8"/><circle cx="45" cy="32" r="4.8"/><circle cx="58" cy="32" r="4.8"/><circle cx="6" cy="45" r="4.8"/><circle cx="19" cy="45" r="4.8"/><circle cx="32" cy="45" r="4.8"/></g><g fill="#007BFF"><circle cx="45" cy="45" r="4.8"/><circle cx="58" cy="45" r="4.8"/><circle cx="6" cy="58" r="4.8"/><circle cx="19" cy="58" r="4.8"/><circle cx="32" cy="58" r="4.8"/><circle cx="45" cy="58" r="4.8"/><circle cx="58" cy="58" r="4.8"/></g></svg><span>natrep</span></p>
     <p class="by">présenté par <span class="mz">mazeo<i>.</i></span></p>
-    <h1>Les quotas représentatifs de chaque pays, calculés sur les chiffres officiels.</h1>
+    <div class="acc"><h1>Les quotas représentatifs de chaque pays, calculés sur les chiffres officiels.</h1><a href="#methode">Comprendre la méthode</a></div>
     <div class="share"><button class="pill" id="share" type="button" aria-expanded="false">Partager</button><div class="share-menu" id="share-menu" hidden></div></div>
   </div>
   <div class="bandeau" id="bandeau">
@@ -341,6 +349,19 @@ h2 em { font-style: italic; color: var(--blue); }
   <p class="methode"><b>Méthode.</b> Un quota est la part d'un groupe dans la population de la cible, multipliée par le nombre d'interviews. Les arrondis se font aux plus forts restes : le total tombe toujours sur le nombre d'interviews demandé. Un point orange signale une case de moins de 30 interviews, trop petite pour être analysée seule.</p>
 </section>
 
+<section class="bloc" id="methode">
+  <h2>La méthode <em>des quotas</em>.</h2>
+  <p class="chapo">Un échantillon national représentatif, ou «&nbsp;nat rep&nbsp;», reproduit la structure de la population de référence.</p>
+  <div class="meth">
+    <div><h3>Le principe</h3><p>La méthode des quotas impose à l'échantillon la même répartition que cette population, sur des variables de contrôle.</p></div>
+    <div><h3>Les variables de contrôle</h3><p>Elles dépendent du marché et de l'étude. En France, les instituts retiennent le plus souvent le sexe, l'âge, la catégorie socioprofessionnelle, la région et la taille d'agglomération. D'autres pays et d'autres études en retiennent d'autres : la région linguistique en Suisse, le niveau d'études ou la taille du foyer selon le sujet.</p></div>
+    <div><h3>Le quota</h3><p>C'est l'effectif à atteindre dans une catégorie. Les 18-24 ans représentent <span id="ex-p">10,3 %</span> des 18 ans et plus en France métropolitaine : sur 1 000 interviews, le quota est de <span id="ex-q">103</span>.</p></div>
+    <div><h3>Simples ou croisés</h3><p>Les quotas sont simples quand chaque variable est contrôlée séparément. Ils sont croisés quand deux variables sont contrôlées ensemble, le sexe et l'âge par exemple.</p></div>
+    <div><h3>Le redressement</h3><p>Des quotas tenus limitent le redressement, c'est-à-dire la pondération appliquée aux réponses après le terrain. Moins l'échantillon s'écarte de la structure cible, plus les résultats sont précis.</p></div>
+    <div><h3>La structure de référence</h3><p>C'est celle de la statistique publique : l'Insee en France, Statbel en Belgique, l'Office fédéral de la statistique en Suisse. Chaque tableau cite sa source.</p></div>
+  </div>
+</section>
+
 <section class="bloc emporter"><div class="boite">
   <div><h2>Emportez vos <em>quotas</em>.</h2><p>Un fichier Excel ou CSV avec chaque tableau, sa source et son lien. Prêt à coller dans votre brief de terrain.</p></div>
   <div class="acts"><button class="btn btn-1" type="button" data-porte="Excel">Télécharger en Excel</button><button class="btn btn-2" type="button" data-porte="CSV">Télécharger en CSV</button></div>
@@ -369,15 +390,15 @@ h2 em { font-style: italic; color: var(--blue); }
   <p class="bas"><span id="po-note" role="status" aria-live="polite"></span><button type="button" id="po-non">Fermer</button></p>
 </form></div>
 
-<script src="/assets/quotas/monde.js?v=dcbc820a"></script>
-<script src="/assets/quotas/donnees.js?v=dcbc820a"></script>
+<script src="/assets/quotas/monde.js?v=87f01792"></script>
+<script src="/assets/quotas/donnees.js?v=87f01792"></script>
 <script>
 const CARTE = window.MZ_MONDE, PAYS = {"FR":{"nom":"France","monnaie":"€","inst":"Insee","quoi":"l'institut national de la statistique","date":"recensement 2023","flag":"<rect width=\"10\" height=\"20\" fill=\"#0055A4\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#EF4135\"/>"},"BE":{"nom":"Belgique","monnaie":"€","inst":"Statbel","quoi":"l'office belge de statistique","date":"population au 1er janvier 2026","flag":"<rect width=\"10\" height=\"20\" fill=\"#000\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#FDDA24\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#EF3340\"/>"},"CH":{"nom":"Suisse","monnaie":"CHF","inst":"OFS","quoi":"l'Office fédéral de la statistique","date":"population au 31 décembre 2025","flag":"<rect width=\"30\" height=\"20\" fill=\"#DA291C\"/><rect x=\"12.5\" y=\"4\" width=\"5\" height=\"12\" fill=\"#fff\"/><rect x=\"9\" y=\"7.5\" width=\"12\" height=\"5\" fill=\"#fff\"/>"}}, D = window.MZ_QUOTAS;
 /* les critères dépendent du pays : âge, région, puis ceux que publie l'institut national, puis le revenu */
 const criteres = () => [["age","Âge et sexe"],["region","Région"], ...D[E.pays].crit.map(c => [c.id, c.puce]), ["revenu","Revenu"]];
 const AGES_MIN = [15,18,20,25,30,35,40,45,50,55,60,65];
 const AGES_MAX = [24,29,34,39,44,49,54,59,64,69,74,79,0];   // 0 = sans limite
-const E = { pays:"FR", n:1000, amin:18, amax:0, off:new Set(), decoupe:{}, tranches:"5", format:"Excel" };
+const E = { pays:"FR", n:1000, amin:18, amax:0, off:new Set(), decoupe:{}, alt:{}, tranches:"5", format:"Excel" };
 const $ = id => document.getElementById(id);
 const nb = x => Math.round(x).toLocaleString("fr-FR");
 const pc = x => (100*x).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
@@ -450,7 +471,7 @@ function tableaux(tout) {
   }
   if (oui("region")) {
     const cle = E.decoupe[E.pays] || d.decoupes[0][0], g = new Map();
-    for (const z of d.zones) { const k = z[cle]; const o = g.get(k) || {nom: cle === "id" ? z.nom : z.grp, k, p:0}; o.p += somme(z.M,E.amin,h)+somme(z.F,E.amin,h); g.set(k,o); }
+    for (const z of d.zones) { const k = z[cle]; const o = g.get(k) || {nom: cle === "id" ? z.nom : z[cle], k, p:0}; o.p += somme(z.M,E.amin,h)+somme(z.F,E.amin,h); g.set(k,o); }
     const L = [...g.values()].sort((x,y)=>y.p-x.p), q = repartir(L.map(x=>x.p), n), tot = L.reduce((s,x)=>s+x.p,0);
     const sous = d.sous && d.sous[cle], lien = d.lien && d.lien[cle];
     T.push({ id:"region", titre:"Région", pop: L.map(x => ({1: x.p})), popTot: tot, refs:[{ src:d.pop, champ:d.champ, lien }], entetes:["Région","Interviews","Part"],
@@ -463,13 +484,16 @@ function tableaux(tout) {
   for (const c of d.crit) {
     if (!oui(c.id)) continue;
     let fait = false;
-    for (const s of c.sources) {
+    for (const s0 of c.sources) {
+      /* un critère peut avoir une seconde vue (la CSP en trois groupes) : mêmes chiffres, regroupés */
+      const vue = s0.alt ? (E.alt[c.id] || s0.alt.options[0][0]) : null, s = vue && s0.alt.vues[vue] ? {...s0, ...s0.alt.vues[vue]} : s0;
       const r = mesure(s); if (!r) continue;
       const tot = r.tot || r.m.reduce((x,y)=>x+y,0), q = repartir(r.m, n);
       let dit = s.dit || "";
       if (s.part) dit = s.part.avant+pc(r.m.reduce((x,y)=>x+y,0)/(somme(s.part.tous.M,E.amin,h)+somme(s.part.tous.F,E.amin,h)))+s.part.apres;
       T.push({ id:c.id, titre:c.titre, pop: r.m.map(v => ({1: v})), popTot: tot, unite: r.tot ? "pct" : (s.type === "tranches" && s.qui === "Eurostat") ? "mille" : "", refs:[{ src:s.src, champ:s.champ, lien:s.lien }], entetes:[c.entete,"Interviews","Part"], lignes: r.noms.map((nom,i) => [nom, q[i], pc(r.m[i]/tot)]), sous: r.sous,
-        total:["Total",n,"100,0 %"], petites:[1], dit, source: src(s, true) });
+        total:["Total",n,"100,0 %"], petites:[1], dit, source: src(s, true),
+        choix: s0.alt ? { cle:"alt:"+c.id, options:s0.alt.options, actif:vue } : null });
       fait = true; break;
     }
     if (fait) continue;
@@ -641,7 +665,7 @@ function rendre() {
       const barre = estPc && maxPart ? '<i class="bp"><i style="width:'+Math.max(2, Math.round(100*enPc(c)/maxPart))+'%"></i></i>' : "";
       return "<td"+(estPc ? ' class="pc"' : "")+">"+barre+(typeof c === "number" ? (calc ? '<span class="q" tabindex="0" data-calc="'+t.id+"|"+i+"|"+j+'">'+nb(c)+"</span>" : nb(c))+(petit ? '<i class="petite" title="Moins de 30 interviews"></i>' : "") : esc(c))+(j === 0 && t.sous && t.sous[i] ? "<small>"+esc(t.sous[i])+"</small>" : "")+"</td>"; }).join("")+"</tr>").join("");
     const total = t.total ? '<tr class="total">'+t.total.map(c => "<td>"+(typeof c === "number" ? nb(c) : esc(c))+"</td>").join("")+"</tr>" : "";
-    const choix = t.choix ? '<div class="seg" role="group" aria-label="Découpage">'+t.choix.options.map(([v,lab]) => '<button type="button" data-choix="'+t.choix.cle+'" data-v="'+v+'" aria-pressed="'+((t.choix.cle === "decoupe" ? t.choix.actif : E.tranches) === v)+'">'+esc(lab)+"</button>").join("")+"</div>" : "";
+    const choix = t.choix ? '<div class="seg" role="group" aria-label="Découpage">'+t.choix.options.map(([v,lab]) => '<button type="button" data-choix="'+t.choix.cle+'" data-v="'+v+'" aria-pressed="'+((t.choix.actif !== undefined ? t.choix.actif : E.tranches) === v)+'">'+esc(lab)+"</button>").join("")+"</div>" : "";
     return '<section class="tab" data-id="'+t.id+'"'+(t.large ? ' style="column-span:all"' : "")+'><div class="t-h"><h3>'+esc(t.titre)+'</h3><div class="outils">'+choix+'<button class="copier" type="button" data-copier="'+t.id+'">Copier</button></div></div>'
       +(t.dit ? '<p class="dit">'+esc(t.dit)+"</p>" : "")
       +"<table><thead><tr>"+t.entetes.map(e=>"<th>"+esc(e)+"</th>").join("")+"</tr></thead><tbody>"+corps+total+"</tbody></table>"
@@ -705,7 +729,7 @@ function enregistrer(blob, nom) { const a = document.createElement("a"); a.href 
 function lignesFichier() {
   const L = [[{ v: "Quotas représentatifs · " + PAYS[E.pays].nom + " · " + cible() + " · " + E.n + " interviews", g: 1 }],
     ["Population de la cible : " + nb(popu(E.amin, haut())) + " personnes (" + D[E.pays].ref + ")."],
-    ["Fait avec Quotas à la carte, présenté par mazeo : https://www.mazeo.co/quotas-representatifs"], []];
+    ["Fait avec NatRep, présenté par mazeo : https://www.mazeo.co/quotas-representatifs"], []];
   for (const t of window.__T) {
     L.push([{ v: t.titre, g: 1 }]);
     if (t.texte) L.push([t.texte]);
@@ -800,7 +824,7 @@ const ICONS = {
 };
 { const u = encodeURIComponent(PAGE_URL), tx = encodeURIComponent(PARTAGE + " " + PAGE_URL);
   const liens = [["in", "LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + u], ["wa", "WhatsApp", "https://wa.me/?text=" + tx],
-    ["x", "X", "https://twitter.com/intent/tweet?text=" + encodeURIComponent(PARTAGE) + "&url=" + u], ["mail", "Email", "mailto:?subject=" + encodeURIComponent("Quotas à la carte : les quotas représentatifs, pays par pays") + "&body=" + tx]];
+    ["x", "X", "https://twitter.com/intent/tweet?text=" + encodeURIComponent(PARTAGE) + "&url=" + u], ["mail", "Email", "mailto:?subject=" + encodeURIComponent("NatRep : les quotas représentatifs, pays par pays") + "&body=" + tx]];
   $("share-menu").innerHTML = liens.map(l => '<a href="'+l[2]+'" target="_blank" rel="noopener"><i class="i-'+l[0]+'">'+ICONS[l[0]]+'</i>'+l[1]+'</a>').join("") + '<button type="button" id="copy"><i class="i-link">'+ICONS.link+'</i><span>Copier le lien</span></button>';
   $("copy").onclick = e => { const lab = e.currentTarget.lastChild; try { navigator.clipboard.writeText(PAGE_URL).then(() => { lab.textContent = "Lien copié"; }, () => { lab.textContent = PAGE_URL; }); } catch (x) { lab.textContent = PAGE_URL; } };
   $("share").onclick = e => { e.stopPropagation(); const m = $("share-menu"); m.hidden = !m.hidden; $("share").setAttribute("aria-expanded", String(!m.hidden)); };
@@ -821,7 +845,7 @@ document.addEventListener("click", e => {
   const zo = c.closest("[data-zoom]"); if (zo) { +zo.dataset.zoom ? voler({ lon: G.lon, lat: G.lat, k: G.k*zo.dataset.zoom }, 280) : voler(ACCUEIL); return; }
   const cr = c.closest("[data-crit]"); if (cr) { E.off.has(cr.dataset.crit) ? E.off.delete(cr.dataset.crit) : E.off.add(cr.dataset.crit); rendre(); return; }
   const pr = c.closest("[data-amin]"); if (pr) { E.amin = +pr.dataset.amin; E.amax = +pr.dataset.amax; $("amin").value = E.amin; optionsMax(); rendre(); return; }
-  const ch = c.closest("[data-choix]"); if (ch) { if (ch.dataset.choix === "decoupe") E.decoupe[E.pays] = ch.dataset.v; else E.tranches = ch.dataset.v; rendre(); return; }
+  const ch = c.closest("[data-choix]"); if (ch) { if (ch.dataset.choix === "decoupe") E.decoupe[E.pays] = ch.dataset.v; else if (ch.dataset.choix.startsWith("alt:")) E.alt[ch.dataset.choix.slice(4)] = ch.dataset.v; else E.tranches = ch.dataset.v; rendre(); return; }
   const k = c.closest("[data-copier]"); if (k) { copier(texteTableau(window.__T.find(t => t.id === k.dataset.copier), "\t")); return; }
   const po = c.closest("[data-porte]"); if (po) { po.dataset.porte && dejaDonne() ? telecharger(po.dataset.porte) : porte(po.dataset.porte); return; }
   const fo = c.closest("[data-format]"); if (fo) { porte(fo.dataset.format); return; }
@@ -834,6 +858,12 @@ document.addEventListener("mousemove", e => { const p = e.target.closest && e.ta
   b.innerHTML = esc(p.dataset.id in PAYS ? PAYS[p.dataset.id].nom : p.dataset.nom) + (p.dataset.id in PAYS ? "" : " <span>· pas encore disponible</span>"); b.style.display = "block"; b.style.left = e.clientX+"px"; b.style.top = e.clientY+"px"; });
 const zone = document.querySelector(".barre-zone"); const coller = () => zone.classList.toggle("colle", innerWidth > 900 && zone.getBoundingClientRect().top <= 0);
 addEventListener("scroll", coller, { passive: true }); addEventListener("resize", () => { mesurer(); demander(); coller(); }); document.fonts && document.fonts.ready.then(demander);
+{ /* l'exemple de « La méthode des quotas » : calculé sur les données, comme le tableau Âge et sexe pour 1 000 interviews de 18 ans et plus */
+  const z = D.FR.zones, P = (a, b, k) => z.reduce((t, x) => t + somme(x[k], a, b), 0), tr = [[18,24],[25,34],[35,49],[50,64],[65,100]];
+  const parts = []; tr.forEach(([a, b]) => parts.push(P(a, b, "M"), P(a, b, "F")));
+  const q = repartir(parts, 1000), tot = parts.reduce((x, y) => x + y, 0);
+  $("ex-p").textContent = pc((parts[0] + parts[1]) / tot); $("ex-q").textContent = String(q[0] + q[1]);
+}
 rendre();
 </script>
 </body>
