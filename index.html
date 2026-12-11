@@ -828,6 +828,7 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 @media (prefers-reduced-motion: reduce) { .rs-card, .rs-card:hover { transform: none; transition: none; } }
 /* Toute ressource du sommaire /ressources a sa carte ici (contrôle SEO, 06/12/2026). Une ressource sans version anglaise porte rs-fr-seul : masquée sur /en (aucune depuis le 06/12/2026 : le film 100 ans a sa page anglaise). */
 .rs-fm { background: #151210; }
+.rs-qo { background: #F3F5F8; }
 html[lang="en"] .rs-fr-seul { display: none; }
 /* Le Pitch des études et la growth academy dans le carrousel (23/10/2026) */
 .rs-pt { display: grid; place-content: center; justify-items: center; gap: 14px; background: #fff; }
@@ -1315,6 +1316,10 @@ html[lang="en"] .rs-fr-seul { display: none; }
         <li><article class="rs-card">
           <div class="rs-visual rs-qz" aria-hidden="true"><p class="rs-by"><span data-t="rs.qBy">présenté par</span> <b>mazeo<span>.</span></b></p><p class="rs-show" data-t="rs.qShow">Le Grand Quiz<br>des <span>Études</span></p></div>
           <div class="rs-body"><h3><a href="/quiz" data-href-en="/en/quiz" data-t="rs.qT">Le Grand Quiz des Études</a></h3><p data-t="rs.qD">Dix questions, trois minutes. Votre score face au secteur.</p></div>
+        </article></li>
+        <li class="rs-fr-seul"><article class="rs-card">
+          <div class="rs-visual rs-vl rs-qo" aria-hidden="true"><img src="/assets/quotas/tuile.jpg" width="1280" height="400" alt="" loading="lazy"></div>
+          <div class="rs-body"><h3><a href="/quotas-representatifs">Quotas à la carte : les quotas représentatifs par pays</a></h3><p>France, Belgique, Suisse. Calculés sur les chiffres officiels.</p></div>
         </article></li>
       </ul>
       <div class="car-nav" id="rs-nav">
