@@ -6,6 +6,9 @@
 <title>Quotas représentatifs : France, Belgique, Suisse | mazeo</title>
 <meta name="description" content="Les quotas d'un échantillon représentatif en France, en Belgique et en Suisse, par âge, sexe et région. Calculés sur les chiffres officiels, source à l'appui.">
 <link rel="canonical" href="https://www.mazeo.co/quotas-representatifs">
+<link rel="alternate" hreflang="fr" href="https://www.mazeo.co/quotas-representatifs">
+<link rel="alternate" hreflang="en" href="https://www.mazeo.co/en/representative-quotas">
+<link rel="alternate" hreflang="x-default" href="https://www.mazeo.co/quotas-representatifs">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="mazeo">
 <meta property="og:locale" content="fr_FR">
@@ -275,6 +278,8 @@ h2 em { font-style: italic; color: var(--blue); }
   .preuves div { padding: 16px 0 6px; } .preuves div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
   .grille { columns: 1; } .tab { padding: 18px 16px 14px; margin-bottom: 16px; } .tab .t-h { flex-wrap: wrap; gap: 8px; }
   .tab table { font-size: 14px; } .tab th { font-size: 10px; letter-spacing: .04em; } .bp { display: none; }
+  /* la grille des revenus a quatre colonnes de texte : sur un téléphone ses cases passent à la ligne, sinon le tableau sort de l'écran */
+  .tab[data-id="revenu"] table { font-size: 13px; } .tab[data-id="revenu"] td + td, .tab[data-id="revenu"] th + th { white-space: normal; padding-left: 8px; }
   .emporter { margin-top: 46px; } .emporter .boite, .mzbox .boite { flex-direction: column; align-items: flex-start; padding: 26px 22px; gap: 18px; }
   .emporter .acts { flex-wrap: wrap; } .pied { margin-top: 44px; padding: 20px 18px 30px; }
 }

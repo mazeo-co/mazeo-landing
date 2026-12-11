@@ -44,8 +44,8 @@
       nom: ['Dernier appel', 'Dernier appel'] },
     { re: /^\/bourse-emploi$|^\/en\/insight-jobs$/, fam: ['opportunites', 'opportunities'],
       nom: ["La Bourse de l'emploi insight", 'The insight job board'] },
-    // Quotas à la carte (11/12/2026) : en français seulement, donc sans bouton de langue (pas de page sœur)
-    { re: /^\/quotas-representatifs$/, fam: ['vivre', 'life'], nom: ['Quotas à la carte', 'Quotas à la carte'] },
+    // Quotas à la carte (11/12/2026) : le nom ne se traduit pas, « à la carte » se dit aussi en anglais
+    { re: /^\/quotas-representatifs$|^\/en\/representative-quotas$/, fam: ['vivre', 'life'], nom: ['Quotas à la carte', 'Quotas à la carte'] },
     // la boutique : pas de famille, elle n'est pas dans le sommaire des ressources
     { re: /^\/(en\/)?insight-shop$/, fam: ['vivre', 'life'], nom: ['insight shop', 'insight shop'] }
   ];
