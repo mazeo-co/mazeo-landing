@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quotas représentatifs : France, Belgique, Suisse | mazeo</title>
-<meta name="description" content="Les quotas d'un échantillon représentatif en France, en Belgique et en Suisse, par âge, sexe et région. Calculés sur les chiffres officiels, source à l'appui.">
+<title>NatRep : les quotas représentatifs, pays par pays | mazeo</title>
+<meta name="description" content="Les quotas d'un échantillon représentatif dans 31 pays, par âge, sexe et région. Calculés sur les chiffres de chaque office national, source à l'appui.">
 <link rel="canonical" href="https://www.mazeo.co/quotas-representatifs">
 <link rel="alternate" hreflang="fr" href="https://www.mazeo.co/quotas-representatifs">
 <link rel="alternate" hreflang="en" href="https://www.mazeo.co/en/representative-quotas">
@@ -14,14 +14,14 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://www.mazeo.co/quotas-representatifs">
 <meta property="og:title" content="NatRep : les quotas représentatifs, pays par pays">
-<meta property="og:description" content="Les quotas d'un échantillon représentatif en France, en Belgique et en Suisse, par âge, sexe et région. Calculés sur les chiffres officiels, source à l'appui.">
+<meta property="og:description" content="Les quotas d'un échantillon représentatif dans 31 pays, par âge, sexe et région. Calculés sur les chiffres de chaque office national, source à l'appui.">
 <meta property="og:image" content="https://www.mazeo.co/assets/quotas/og-quotas.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NatRep, présenté par mazeo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NatRep : les quotas représentatifs, pays par pays">
-<meta name="twitter:description" content="Les quotas d'un échantillon représentatif en France, en Belgique et en Suisse, par âge, sexe et région. Calculés sur les chiffres officiels, source à l'appui.">
+<meta name="twitter:description" content="Les quotas d'un échantillon représentatif dans 31 pays, par âge, sexe et région. Calculés sur les chiffres de chaque office national, source à l'appui.">
 <meta name="twitter:image" content="https://www.mazeo.co/assets/quotas/og-quotas.png">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -102,6 +102,8 @@ h1 { font-family: var(--font); font-weight: 400; font-size: 17.5px; line-height:
 .legende { position: absolute; left: 28px; bottom: 22px; display: grid; gap: 5px; font-size: 12.5px; color: var(--meta); pointer-events: none; }
 .legende i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; background: #CFE4FF; border: 1.2px solid var(--blue); }
 .legende i.non { background: #E4E8EE; border-color: #E4E8EE; }
+.legende .leg-dem { pointer-events: auto; border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--blue); cursor: pointer; }
+.legende .leg-dem:hover { text-decoration: underline; }
 .legende svg { width: 13px; height: 13px; margin: 0 6px 0 -1px; vertical-align: -2px; }
 .bulle { position: fixed; z-index: 60; pointer-events: none; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 600; padding: 5px 9px; border-radius: 7px; transform: translate(12px, 14px); display: none; white-space: nowrap; }
 .bulle span { font-weight: 400; color: #C9CED8; }
@@ -256,6 +258,8 @@ h2 em { font-style: italic; color: var(--blue); }
 .porte .quoi b { color: var(--ink); }
 .porte .seg { justify-self: start; }
 .porte .seg button { padding: 5px 14px; font-size: 14px; }
+.porte select { width: 100%; border: 1.5px solid #DDE1E9; border-radius: 11px; padding: 11px 12px; font-size: 16px; color: var(--ink); background: #fff; }
+.porte .ok { color: #067647; }
 .porte input[type=email] { width: 100%; border: 1.5px solid #DDE1E9; border-radius: 11px; padding: 12px 14px; font-size: 16px; color: var(--ink); }
 .porte input[type=email]:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-tint); }
 .porte label { display: flex; gap: 9px; align-items: center; font-size: 14px; color: var(--slate); }
@@ -313,7 +317,7 @@ h2 em { font-style: italic; color: var(--blue); }
       <button type="button" data-zoom="0.625" aria-label="Dézoomer" title="Dézoomer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
       <button type="button" data-zoom="0" aria-label="Revenir à l'Europe" title="Revenir à l'Europe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4"/></svg></button>
     </div>
-    <p class="legende"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Faites glisser le globe pour explorer</span><span><i></i>Disponible : cliquez sur le pays</span><span><i class="non"></i>Pas encore disponible</span></p>
+    <p class="legende"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Faites glisser le globe pour explorer</span><span><i></i>Disponible : cliquez sur le pays</span><span><i class="non"></i>Pas encore disponible : <button type="button" class="leg-dem" data-demande="">le demander</button></span></p>
     <aside class="fiche" id="fiche" aria-live="polite"></aside>
   </div>
 </section>
@@ -329,7 +333,7 @@ h2 em { font-style: italic; color: var(--blue); }
 <section class="bloc">
   <h2>Des chiffres que vous pouvez <em>vérifier</em>.</h2>
   <div class="preuves">
-    <div><p class="n">1</p><h3>Des chiffres officiels</h3><p>Chaque quota vient d'un office public de statistique : l'Insee en France, Statbel en Belgique, l'OFS en Suisse, Eurostat pour l'Europe.</p></div>
+    <div><p class="n">1</p><h3>Des chiffres officiels</h3><p>Chaque quota vient de l'office de statistique du pays : l'Insee en France, Destatis en Allemagne, l'Istat en Italie, l'ONS au Royaume-Uni… Chaque tableau cite le sien.</p></div>
     <div><p class="n">2</p><h3>Zéro estimation</h3><p>Chaque quota est une somme de chiffres publiés. Si le chiffre officiel n'existe pas pour votre cible, le tableau reste vide et la page vous dit pourquoi.</p></div>
     <div><p class="n">3</p><h3>Tout se vérifie</h3><p>Chaque tableau donne sa source, sa date et son lien. Un clic, et vous êtes sur la page officielle.</p></div>
   </div>
@@ -358,7 +362,7 @@ h2 em { font-style: italic; color: var(--blue); }
     <div><h3>Le quota</h3><p>C'est l'effectif à atteindre dans une catégorie. Les 18-24 ans représentent <span id="ex-p">10,3 %</span> des 18 ans et plus en France métropolitaine : sur 1 000 interviews, le quota est de <span id="ex-q">103</span>.</p></div>
     <div><h3>Simples ou croisés</h3><p>Les quotas sont simples quand chaque variable est contrôlée séparément. Ils sont croisés quand deux variables sont contrôlées ensemble, le sexe et l'âge par exemple.</p></div>
     <div><h3>Le redressement</h3><p>Des quotas tenus limitent le redressement, c'est-à-dire la pondération appliquée aux réponses après le terrain. Moins l'échantillon s'écarte de la structure cible, plus les résultats sont précis.</p></div>
-    <div><h3>La structure de référence</h3><p>C'est celle de la statistique publique : l'Insee en France, Statbel en Belgique, l'Office fédéral de la statistique en Suisse. Chaque tableau cite sa source.</p></div>
+    <div><h3>La structure de référence</h3><p>C'est celle de la statistique publique : l'office de statistique de chaque pays, comme l'Insee en France ou Destatis en Allemagne. Chaque tableau cite sa source.</p></div>
   </div>
 </section>
 
@@ -390,12 +394,30 @@ h2 em { font-style: italic; color: var(--blue); }
   <p class="bas"><span id="po-note" role="status" aria-live="polite"></span><button type="button" id="po-non">Fermer</button></p>
 </form></div>
 
+<div class="voile" id="voile-d"><form class="porte" id="demande">
+  <h2>Demandez <em>un pays</em>.</h2>
+  <p class="quoi">Choisissez le pays. Nous vous prévenons par email dès que ses quotas sont en ligne.</p>
+  <select id="de-pays" aria-label="Pays demandé"></select>
+  <input type="email" id="de-email" placeholder="Votre email professionnel" aria-label="Votre email professionnel" autocomplete="email">
+  <label><input type="checkbox" id="de-news" checked> Recevoir aussi les nouvelles de mazeo, une fois par semaine au plus.</label>
+  <button class="btn btn-1" type="submit" id="de-go">Demander ce pays</button>
+  <p class="bas"><span id="de-note" role="status" aria-live="polite"></span><button type="button" id="de-non">Fermer</button></p>
+</form></div>
+
 <script src="/assets/quotas/monde.js?v=87f01792"></script>
 <script src="/assets/quotas/donnees.js?v=87f01792"></script>
 <script>
-const CARTE = window.MZ_MONDE, PAYS = {"FR":{"nom":"France","monnaie":"€","inst":"Insee","quoi":"l'institut national de la statistique","date":"recensement 2023","flag":"<rect width=\"10\" height=\"20\" fill=\"#0055A4\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#EF4135\"/>"},"BE":{"nom":"Belgique","monnaie":"€","inst":"Statbel","quoi":"l'office belge de statistique","date":"population au 1er janvier 2026","flag":"<rect width=\"10\" height=\"20\" fill=\"#000\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#FDDA24\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#EF3340\"/>"},"CH":{"nom":"Suisse","monnaie":"CHF","inst":"OFS","quoi":"l'Office fédéral de la statistique","date":"population au 31 décembre 2025","flag":"<rect width=\"30\" height=\"20\" fill=\"#DA291C\"/><rect x=\"12.5\" y=\"4\" width=\"5\" height=\"12\" fill=\"#fff\"/><rect x=\"9\" y=\"7.5\" width=\"12\" height=\"5\" fill=\"#fff\"/>"}}, D = window.MZ_QUOTAS;
+const CARTE = window.MZ_MONDE, PAYS = {"DE":{"nom":"Allemagne","monnaie":"€","inst":"Destatis","quoi":"Destatis (Office fédéral de la statistique)","date":"population au 31 décembre 2025","flag":"<rect y=\"0.000\" width=\"30\" height=\"6.717\" fill=\"#000\"/><rect y=\"6.667\" width=\"30\" height=\"6.717\" fill=\"#DD0000\"/><rect y=\"13.333\" width=\"30\" height=\"6.717\" fill=\"#FFCE00\"/>","v":"5c3ab7d2"},"AT":{"nom":"Autriche","monnaie":"€","inst":"Statistik Austria","quoi":"Statistik Austria (Office autrichien de la statistique)","date":"population au 1er janvier 2026","flag":"<rect y=\"0.000\" width=\"30\" height=\"6.717\" fill=\"#C8102E\"/><rect y=\"6.667\" width=\"30\" height=\"6.717\" fill=\"#fff\"/><rect y=\"13.333\" width=\"30\" height=\"6.717\" fill=\"#C8102E\"/>","v":"9c16bfa3"},"BE":{"nom":"Belgique","monnaie":"€","inst":"Statbel","quoi":"l'office belge de statistique","date":"population au 1er janvier 2026","flag":"<rect width=\"10\" height=\"20\" fill=\"#000\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#FDDA24\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#EF3340\"/>"},"BG":{"nom":"Bulgarie","monnaie":"€","inst":"NSI","quoi":"NSI (Institut national de la statistique de Bulgarie)","date":"population au 1er janvier 2025","flag":"<rect y=\"0.000\" width=\"30\" height=\"6.717\" fill=\"#fff\"/><rect y=\"6.667\" width=\"30\" height=\"6.717\" fill=\"#00966E\"/><rect y=\"13.333\" width=\"30\" height=\"6.717\" fill=\"#D62612\"/>","v":"6842fcfc"},"CY":{"nom":"Chypre","monnaie":"€","inst":"CYSTAT","quoi":"CYSTAT (Service statistique de Chypre)","date":"population au 1er octobre 2021","flag":"<rect width=\"30\" height=\"20\" fill=\"#fff\"/><path d=\"M7.5,8.6c2.2-.9 6.3-1.6 9.8-2.6 2.1-.6 3.9-1.9 5.4-2.1-.6 1.4-2.6 2.4-3.2 3.3.6.9 1 2.3-.6 2.6-2.6.5-4.7.9-7.3 1.3-1.7.3-3.6-.4-4.1-2.5z\" fill=\"#D57800\"/><path d=\"M10,15.2c2.2,1.2 4.6,1.3 5,1.3M20,15.2c-2.2,1.2-4.6,1.3-5,1.3\" fill=\"none\" stroke=\"#4E5B31\" stroke-width=\".9\"/>","v":"2b6079d7"},"HR":{"nom":"Croatie","monnaie":"€","inst":"DZS","quoi":"DZS (Bureau de statistique de Croatie)","date":"population au 31 décembre 2025","flag":"<rect y=\"0.000\" width=\"30\" height=\"6.717\" fill=\"#FF0000\"/><rect y=\"6.667\" width=\"30\" height=\"6.717\" fill=\"#fff\"/><rect y=\"13.333\" width=\"30\" height=\"6.717\" fill=\"#171796\"/><rect x=\"12\" y=\"4.6\" width=\"6\" height=\"7.6\" fill=\"#fff\" stroke=\"#171796\" stroke-width=\".3\"/><rect x=\"12.0\" y=\"4.6\" width=\"1.5\" height=\"1.52\" fill=\"#FF0000\"/><rect x=\"15.0\" y=\"4.6\" width=\"1.5\" height=\"1.52\" fill=\"#FF0000\"/><rect x=\"13.5\" y=\"6.119999999999999\" width=\"1.5\" height=\"1.52\" fill=\"#FF0000\"/><rect x=\"16.5\" y=\"6.119999999999999\" width=\"1.5\" height=\"1.52\" fill=\"#FF0000\"/><rect x=\"12.0\" y=\"7.64\" width=\"1.5\" height=\"1.52\" fill=\"#FF0000\"/><rect x=\"15.0\" y=\"7.64\" width=\"1.5\" height=\"1.52\" fill=\"#FF0000\"/><rect x=\"13.5\" y=\"9.16\" width=\"1.5\" height=\"1.52\" fill=\"#FF0000\"/><rect x=\"16.5\" y=\"9.16\" width=\"1.5\" height=\"1.52\" fill=\"#FF0000\"/><rect x=\"12.0\" y=\"10.68\" width=\"1.5\" height=\"1.52\" fill=\"#FF0000\"/><rect x=\"15.0\" y=\"10.68\" width=\"1.5\" height=\"1.52\" fill=\"#FF0000\"/>","v":"ad64a617"},"DK":{"nom":"Danemark","monnaie":"kr","inst":"DST","quoi":"Danmarks Statistik (Statistique Danemark)","date":"population au 1er octobre 2026","flag":"<rect width=\"30\" height=\"20\" fill=\"#C8102E\"/><rect x=\"9.73\" width=\"3.24\" height=\"20\" fill=\"#fff\"/><rect y=\"8.57\" width=\"30\" height=\"2.86\" fill=\"#fff\"/>","v":"e1d845fa"},"ES":{"nom":"Espagne","monnaie":"€","inst":"INE","quoi":"INE (Institut national de la statistique)","date":"population au 1er janvier 2026","flag":"<rect width=\"30\" height=\"20\" fill=\"#AA151B\"/><rect y=\"5\" width=\"30\" height=\"10\" fill=\"#F1BF00\"/>","v":"79692157"},"EE":{"nom":"Estonie","monnaie":"€","inst":"Statistikaamet","quoi":"Statistikaamet (office de la statistique d'Estonie)","date":"population au 1er janvier 2026","flag":"<rect y=\"0.000\" width=\"30\" height=\"6.717\" fill=\"#0072CE\"/><rect y=\"6.667\" width=\"30\" height=\"6.717\" fill=\"#000\"/><rect y=\"13.333\" width=\"30\" height=\"6.717\" fill=\"#fff\"/>","v":"aa0f8bc6"},"FI":{"nom":"Finlande","monnaie":"€","inst":"Tilastokeskus","quoi":"Statistics Finland (Tilastokeskus, office de la statistique de Finlande)","date":"population au 31 décembre 2025","flag":"<rect width=\"30\" height=\"20\" fill=\"#fff\"/><rect x=\"8.33\" width=\"5.00\" height=\"20\" fill=\"#002F6C\"/><rect y=\"7.27\" width=\"30\" height=\"5.45\" fill=\"#002F6C\"/>","v":"c63aaa42"},"FR":{"nom":"France","monnaie":"€","inst":"Insee","quoi":"l'institut national de la statistique","date":"recensement 2023","flag":"<rect width=\"10\" height=\"20\" fill=\"#0055A4\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#EF4135\"/>"},"GR":{"nom":"Grèce","monnaie":"€","inst":"ELSTAT","quoi":"ELSTAT (Autorité statistique hellénique)","date":"population au 1er janvier 2025","flag":"<rect y=\"0.000\" width=\"30\" height=\"2.262\" fill=\"#0D5EAF\"/><rect y=\"2.222\" width=\"30\" height=\"2.262\" fill=\"#fff\"/><rect y=\"4.444\" width=\"30\" height=\"2.262\" fill=\"#0D5EAF\"/><rect y=\"6.667\" width=\"30\" height=\"2.262\" fill=\"#fff\"/><rect y=\"8.889\" width=\"30\" height=\"2.262\" fill=\"#0D5EAF\"/><rect y=\"11.111\" width=\"30\" height=\"2.262\" fill=\"#fff\"/><rect y=\"13.333\" width=\"30\" height=\"2.262\" fill=\"#0D5EAF\"/><rect y=\"15.556\" width=\"30\" height=\"2.262\" fill=\"#fff\"/><rect y=\"17.778\" width=\"30\" height=\"2.262\" fill=\"#0D5EAF\"/><rect width=\"11.11\" height=\"11.11\" fill=\"#0D5EAF\"/><rect y=\"4.444\" width=\"11.11\" height=\"2.222\" fill=\"#fff\"/><rect x=\"4.444\" width=\"2.222\" height=\"11.11\" fill=\"#fff\"/>","v":"99211944"},"HU":{"nom":"Hongrie","monnaie":"Ft","inst":"KSH","quoi":"KSH (Office central hongrois de statistique)","date":"population au 1er janvier 2026","flag":"<rect y=\"0.000\" width=\"30\" height=\"6.717\" fill=\"#CD2A3E\"/><rect y=\"6.667\" width=\"30\" height=\"6.717\" fill=\"#fff\"/><rect y=\"13.333\" width=\"30\" height=\"6.717\" fill=\"#436F4D\"/>","v":"432e130f"},"IE":{"nom":"Irlande","monnaie":"€","inst":"CSO","quoi":"CSO (Central Statistics Office, office central de la statistique)","date":"population au 3 avril 2022","flag":"<rect x=\"0.000\" width=\"10.050\" height=\"20\" fill=\"#169B62\"/><rect x=\"10.000\" width=\"10.050\" height=\"20\" fill=\"#fff\"/><rect x=\"20.000\" width=\"10.050\" height=\"20\" fill=\"#FF883E\"/>","v":"7bcd2cdb"},"IS":{"nom":"Islande","monnaie":"kr","inst":"Hagstofa","quoi":"Hagstofa Íslands (Statistics Iceland, office de la statistique d'Islande)","date":"population au 1er janvier 2026","flag":"<rect width=\"30\" height=\"20\" fill=\"#02529C\"/><rect x=\"8.40\" width=\"4.80\" height=\"20\" fill=\"#fff\"/><rect y=\"7.78\" width=\"30\" height=\"4.44\" fill=\"#fff\"/><rect x=\"9.60\" width=\"2.40\" height=\"20\" fill=\"#DC1E35\"/><rect y=\"8.89\" width=\"30\" height=\"2.22\" fill=\"#DC1E35\"/>","v":"ab4705d8"},"IT":{"nom":"Italie","monnaie":"€","inst":"Istat","quoi":"Istat (Institut national de statistique)","date":"population au 1er janvier 2026","flag":"<rect x=\"0.000\" width=\"10.050\" height=\"20\" fill=\"#009246\"/><rect x=\"10.000\" width=\"10.050\" height=\"20\" fill=\"#fff\"/><rect x=\"20.000\" width=\"10.050\" height=\"20\" fill=\"#CE2B37\"/>","v":"391d749e"},"LV":{"nom":"Lettonie","monnaie":"€","inst":"CSP","quoi":"CSP (Office central de la statistique de Lettonie)","date":"population au 1er janvier 2026","flag":"<rect width=\"30\" height=\"20\" fill=\"#9E3039\"/><rect y=\"8\" width=\"30\" height=\"4\" fill=\"#fff\"/>","v":"4a89b94a"},"LT":{"nom":"Lituanie","monnaie":"€","inst":"VDA","quoi":"Agence nationale des données (Valstybės duomenų agentūra, ex-Statistics Lithuania)","date":"population au 1er janvier 2026","flag":"<rect y=\"0.000\" width=\"30\" height=\"6.717\" fill=\"#FDB913\"/><rect y=\"6.667\" width=\"30\" height=\"6.717\" fill=\"#006A44\"/><rect y=\"13.333\" width=\"30\" height=\"6.717\" fill=\"#C1272D\"/>","v":"3d4d3654"},"LU":{"nom":"Luxembourg","monnaie":"€","inst":"STATEC","quoi":"STATEC (Institut national de la statistique du Luxembourg)","date":"population au 1er janvier 2025","flag":"<rect y=\"0.000\" width=\"30\" height=\"6.717\" fill=\"#EA141D\"/><rect y=\"6.667\" width=\"30\" height=\"6.717\" fill=\"#fff\"/><rect y=\"13.333\" width=\"30\" height=\"6.717\" fill=\"#51ADDA\"/>","v":"cfc98ace"},"MT":{"nom":"Malte","monnaie":"€","inst":"NSO","quoi":"NSO Malta (Office national de la statistique)","date":"population au 31 décembre 2025","flag":"<rect width=\"15\" height=\"20\" fill=\"#fff\"/><rect x=\"15\" width=\"15\" height=\"20\" fill=\"#CF142B\"/><rect x=\"2\" y=\"2\" width=\"4\" height=\"4\" fill=\"#A0A0A0\" stroke=\"#CF142B\" stroke-width=\".3\"/>","v":"48f12f4c"},"NO":{"nom":"Norvège","monnaie":"kr","inst":"SSB","quoi":"SSB (Statistisk sentralbyrå, office central de la statistique)","date":"population au 1er janvier 2026","flag":"<rect width=\"30\" height=\"20\" fill=\"#BA0C2F\"/><rect x=\"8.18\" width=\"5.45\" height=\"20\" fill=\"#fff\"/><rect y=\"7.50\" width=\"30\" height=\"5.00\" fill=\"#fff\"/><rect x=\"9.55\" width=\"2.73\" height=\"20\" fill=\"#00205B\"/><rect y=\"8.75\" width=\"30\" height=\"2.50\" fill=\"#00205B\"/>","v":"1cd30605"},"NL":{"nom":"Pays-Bas","monnaie":"€","inst":"CBS","quoi":"CBS (Bureau central de la statistique)","date":"population au 1er janvier 2026","flag":"<rect y=\"0.000\" width=\"30\" height=\"6.717\" fill=\"#AE1C28\"/><rect y=\"6.667\" width=\"30\" height=\"6.717\" fill=\"#fff\"/><rect y=\"13.333\" width=\"30\" height=\"6.717\" fill=\"#21468B\"/>","v":"a158140a"},"PL":{"nom":"Pologne","monnaie":"zł","inst":"GUS","quoi":"GUS (Office central de la statistique de Pologne)","date":"population au 31 décembre 2025","flag":"<rect y=\"0.000\" width=\"30\" height=\"10.050\" fill=\"#fff\"/><rect y=\"10.000\" width=\"30\" height=\"10.050\" fill=\"#DC143C\"/>","v":"1d2f5795"},"PT":{"nom":"Portugal","monnaie":"€","inst":"INE","quoi":"INE (Institut national de la statistique du Portugal)","date":"population au 31 décembre 2025","flag":"<rect width=\"12\" height=\"20\" fill=\"#006600\"/><rect x=\"12\" width=\"18\" height=\"20\" fill=\"#FF0000\"/><circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"none\" stroke=\"#FFE900\" stroke-width=\"1.2\"/><path d=\"M10.2,7.6h3.6v2.88c0,1.2 -1.8,1.92 -1.8,1.92c0,0 -1.8,-0.72 -1.8,-1.92z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\".6\"/>","v":"86c2738f"},"RO":{"nom":"Roumanie","monnaie":"lei","inst":"INS","quoi":"INS (Institut national de la statistique)","date":"population au 1er janvier 2026","flag":"<rect x=\"0.000\" width=\"10.050\" height=\"20\" fill=\"#002B7F\"/><rect x=\"10.000\" width=\"10.050\" height=\"20\" fill=\"#FCD116\"/><rect x=\"20.000\" width=\"10.050\" height=\"20\" fill=\"#CE1126\"/>","v":"e6b262c2"},"GB":{"nom":"Royaume-Uni","monnaie":"£","inst":"ONS","quoi":"ONS (Office for National Statistics, office national de statistique)","date":"population au 30 juin 2025","flag":"<svg viewBox=\"0 0 60 30\" width=\"30\" height=\"20\" preserveAspectRatio=\"none\"><clipPath id=\"uk-t\"><path d=\"M30,15h30v15zv15h-30zh-30v-15zv-15h30z\"/></clipPath><rect width=\"60\" height=\"30\" fill=\"#012169\"/><path d=\"M0,0L60,30M60,0L0,30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M0,0L60,30M60,0L0,30\" clip-path=\"url(#uk-t)\" stroke=\"#C8102E\" stroke-width=\"4\"/><path d=\"M30,0v30M0,15h60\" stroke=\"#fff\" stroke-width=\"10\"/><path d=\"M30,0v30M0,15h60\" stroke=\"#C8102E\" stroke-width=\"6\"/></svg>","v":"88989d24"},"SK":{"nom":"Slovaquie","monnaie":"€","inst":"ŠÚ SR","quoi":"ŠÚ SR (Office statistique de la République slovaque)","date":"population au 31 décembre 2025","flag":"<rect y=\"0.000\" width=\"30\" height=\"6.717\" fill=\"#fff\"/><rect y=\"6.667\" width=\"30\" height=\"6.717\" fill=\"#0B4EA2\"/><rect y=\"13.333\" width=\"30\" height=\"6.717\" fill=\"#EE1C25\"/><path d=\"M6,4h7.5v7.199999999999999c0,3.0 -3.75,4.800000000000001 -3.75,4.800000000000001c0,0 -3.75,-1.7999999999999998 -3.75,-4.800000000000001z\" fill=\"#EE1C25\" stroke=\"#fff\" stroke-width=\".6\"/><path d=\"M9.75,6.2v8M8.2,8.3h3.1M7.8,10.6h3.9\" stroke=\"#fff\" stroke-width=\"1\"/>","v":"b05c9ad6"},"SI":{"nom":"Slovénie","monnaie":"€","inst":"SURS","quoi":"SURS (Office statistique de la République de Slovénie)","date":"population au 1er juillet 2026","flag":"<rect y=\"0.000\" width=\"30\" height=\"6.717\" fill=\"#fff\"/><rect y=\"6.667\" width=\"30\" height=\"6.717\" fill=\"#005DA4\"/><rect y=\"13.333\" width=\"30\" height=\"6.717\" fill=\"#ED1C24\"/><path d=\"M6,3.2h6v4.8c0,2.0 -3.0,3.2 -3.0,3.2c0,0 -3.0,-1.2 -3.0,-3.2z\" fill=\"#005DA4\" stroke=\"#fff\" stroke-width=\".6\"/><path d=\"M6.6,8.6l1.6-1.8 1.4,1.5 1.4-1.5 1.6,1.8\" fill=\"none\" stroke=\"#fff\" stroke-width=\".7\"/>","v":"c4a40433"},"SE":{"nom":"Suède","monnaie":"kr","inst":"SCB","quoi":"SCB (Statistiska centralbyrån, office central de la statistique)","date":"population au 31 décembre 2025","flag":"<rect width=\"30\" height=\"20\" fill=\"#006AA7\"/><rect x=\"9.38\" width=\"3.75\" height=\"20\" fill=\"#FECC02\"/><rect y=\"8.00\" width=\"30\" height=\"4.00\" fill=\"#FECC02\"/>","v":"e57df427"},"CH":{"nom":"Suisse","monnaie":"CHF","inst":"OFS","quoi":"l'Office fédéral de la statistique","date":"population au 31 décembre 2025","flag":"<rect width=\"30\" height=\"20\" fill=\"#DA291C\"/><rect x=\"12.5\" y=\"4\" width=\"5\" height=\"12\" fill=\"#fff\"/><rect x=\"9\" y=\"7.5\" width=\"12\" height=\"5\" fill=\"#fff\"/>"},"CZ":{"nom":"Tchéquie","monnaie":"Kč","inst":"ČSÚ","quoi":"ČSÚ (Office tchèque de statistique)","date":"population au 31 décembre 2025","flag":"<rect width=\"30\" height=\"10\" fill=\"#fff\"/><rect y=\"10\" width=\"30\" height=\"10\" fill=\"#D7141A\"/><path d=\"M0,0L15,10L0,20z\" fill=\"#11457E\"/>","v":"fcbc8981"}}, D = window.MZ_QUOTAS;
 /* les critères dépendent du pays : âge, région, puis ceux que publie l'institut national, puis le revenu */
-const criteres = () => [["age","Âge et sexe"],["region","Région"], ...D[E.pays].crit.map(c => [c.id, c.puce]), ["revenu","Revenu"]];
+const criteres = () => [["age","Âge et sexe"], ...(D[E.pays].zones.length > 1 ? [["region","Région"]] : []), ...D[E.pays].crit.map(c => [c.id, c.puce]), ...(D[E.pays].rev ? [["revenu","Revenu"]] : [])];
+/* France, Belgique et Suisse arrivent avec la page ; les autres pays, un fichier chacun, au premier choix du pays */
+const SUFFIXE = "";
+function aller(id, puis) {
+  const fin = () => { E.pays = id; rendre(); if (puis) puis(); };
+  if (D[id]) return fin();
+  const s = document.createElement("script"); s.src = "/assets/quotas/pays/" + id + SUFFIXE + ".js?v=" + PAYS[id].v;
+  s.onload = () => { if (D[id]) fin(); }; document.head.appendChild(s);
+}
 const AGES_MIN = [15,18,20,25,30,35,40,45,50,55,60,65];
 const AGES_MAX = [24,29,34,39,44,49,54,59,64,69,74,79,0];   // 0 = sans limite
 const E = { pays:"FR", n:1000, amin:18, amax:0, off:new Set(), decoupe:{}, alt:{}, tranches:"5", format:"Excel" };
@@ -469,7 +491,7 @@ function tableaux(tout) {
       dit:"Quotas croisés : chaque case est un quota. Quotas simples : gardez la ligne et la colonne Total.",
       source: "Source : "+a(d.pop)+", "+esc(d.champ)+"." });
   }
-  if (oui("region")) {
+  if (oui("region") && d.zones.length > 1) {
     const cle = E.decoupe[E.pays] || d.decoupes[0][0], g = new Map();
     for (const z of d.zones) { const k = z[cle]; const o = g.get(k) || {nom: cle === "id" ? z.nom : z[cle], k, p:0}; o.p += somme(z.M,E.amin,h)+somme(z.F,E.amin,h); g.set(k,o); }
     const L = [...g.values()].sort((x,y)=>y.p-x.p), q = repartir(L.map(x=>x.p), n), tot = L.reduce((s,x)=>s+x.p,0);
@@ -502,7 +524,7 @@ function tableaux(tout) {
       texte: parQui.map(x => x.qui+" publie ce critère "+x.t.join(", et ")+".").join(" ")+" Votre cible ("+cible()+") ne tombe pas sur ces tranches : la page ne calcule rien plutôt que d'estimer.",
       source: (c.sources.length > 1 ? "Sources : " : "Source : ")+c.sources.map(s => a(s.src)).join(" ; ")+"." });
   }
-  if (oui("revenu")) {
+  if (oui("revenu") && d.rev) {
     const r = d.rev;
     if (r.type === "classes") T.push({ id:"revenu", titre:"Revenu mensuel du ménage", refs:[{ src:r.src, champ:r.champ, lien:r.lien }], large:true, entetes:r.entetes, lignes:r.lignes, total:null, petites:[], dit:r.dit, source: src(r) });
     else {
@@ -813,6 +835,25 @@ $("porte").addEventListener("submit", e => {
     .then(() => { go.disabled = false; });
 });
 
+/* ================= « Demander un pays » : un pays gris du globe, ou le lien de la légende ================= */
+const DEMANDABLES = TERRES.filter(t => !t.dispo && /^[A-Z]{2}$/.test(t.id)).map(t => [t.id, t.nom]).sort((x, y) => x[1].localeCompare(y[1], "fr"));
+$("de-pays").innerHTML = '<option value="">Choisissez un pays</option>' + DEMANDABLES.map(([k, nom]) => '<option value="'+k+'">'+esc(nom)+'</option>').join("");
+function demande(id) {
+  $("de-pays").value = id || ""; $("de-note").className = ""; $("de-note").textContent = ""; $("de-go").disabled = false;
+  $("voile-d").classList.add("vu"); (id ? $("de-email") : $("de-pays")).focus();
+}
+$("demande").addEventListener("submit", e => {
+  e.preventDefault();
+  const note = $("de-note"), go = $("de-go"), v = $("de-email").value.trim(), pays = $("de-pays").value;
+  if (!pays) { note.className = "err"; note.textContent = "Choisissez un pays."; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { note.className = "err"; note.textContent = "Entrez une adresse email valide."; return; }
+  go.disabled = true; note.className = ""; note.textContent = "Envoi en cours…";
+  fetch(EMAIL_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "quotas_pays", pays, email: v, lang: "fr", news: $("de-news").checked, page: location.href, salons: [] }) })
+    .then(r => { if (!r.ok) throw new Error(String(r.status)); $("de-email").value = ""; note.className = "ok";
+      note.textContent = "C'est noté. Nous vous prévenons dès que les quotas de ce pays sont en ligne."; })
+    .catch(() => { note.className = "err"; note.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant."; go.disabled = false; });
+});
+
 /* ================= « Partager » : le menu du Grand Quiz ================= */
 const PAGE_URL = "https://www.mazeo.co/quotas-representatifs", PARTAGE = "Les quotas représentatifs de chaque pays, calculés sur les chiffres officiels.";
 const ICONS = {
@@ -835,13 +876,16 @@ $("pays").innerHTML = Object.entries(PAYS).map(([k,p]) => '<option value="'+k+'"
 $("amin").innerHTML = AGES_MIN.map(a => '<option value="'+a+'"'+(a === E.amin ? " selected" : "")+">"+a+" ans</option>").join("");
 function optionsMax() { $("amax").innerHTML = AGES_MAX.filter(a => !a || a > E.amin+3).map(a => '<option value="'+a+'"'+(a === E.amax ? " selected" : "")+">"+(a ? a+" ans" : "sans limite")+"</option>").join(""); E.amax = +$("amax").value; }
 optionsMax();
-$("pays").addEventListener("change", e => { E.pays = e.target.value; rendre(); montrer(E.pays); });
+$("pays").addEventListener("change", e => aller(e.target.value, () => montrer(E.pays)));
 $("n").addEventListener("input", e => { const v = Math.floor(+e.target.value); if (v >= 1 && v <= 100000) { E.n = v; rendre(); } });
 $("amin").addEventListener("change", e => { E.amin = +e.target.value; optionsMax(); rendre(); });
 $("amax").addEventListener("change", e => { E.amax = +e.target.value; rendre(); });
 document.addEventListener("click", e => {
   const c = e.target.closest ? e.target : null; if (!c) return;
-  const pa = c.closest("path.dispo, .balise"); if (pa) { if (!G.glisse) { E.pays = pa.dataset.id; rendre(); } return; }
+  const pa = c.closest("path.dispo, .balise"); if (pa) { if (!G.glisse) aller(pa.dataset.id); return; }
+  const gris = c.closest("#carte path.p"); if (gris && !G.glisse && DEMANDABLES.some(x => x[0] === gris.dataset.id)) { demande(gris.dataset.id); return; }
+  const dm = c.closest("[data-demande]"); if (dm) { demande(dm.dataset.demande); return; }
+  if (c === $("voile-d") || c === $("de-non")) { $("voile-d").classList.remove("vu"); return; }
   const zo = c.closest("[data-zoom]"); if (zo) { +zo.dataset.zoom ? voler({ lon: G.lon, lat: G.lat, k: G.k*zo.dataset.zoom }, 280) : voler(ACCUEIL); return; }
   const cr = c.closest("[data-crit]"); if (cr) { E.off.has(cr.dataset.crit) ? E.off.delete(cr.dataset.crit) : E.off.add(cr.dataset.crit); rendre(); return; }
   const pr = c.closest("[data-amin]"); if (pr) { E.amin = +pr.dataset.amin; E.amax = +pr.dataset.amax; $("amin").value = E.amin; optionsMax(); rendre(); return; }
@@ -851,11 +895,11 @@ document.addEventListener("click", e => {
   const fo = c.closest("[data-format]"); if (fo) { porte(fo.dataset.format); return; }
   if (c === $("voile") || c === $("po-non")) fermerPorte();
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") fermerPorte();
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("path.dispo")) { e.preventDefault(); E.pays = e.target.dataset.id; rendre(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { fermerPorte(); $("voile-d").classList.remove("vu"); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("path.dispo")) { e.preventDefault(); aller(e.target.dataset.id); } });
 document.addEventListener("mousemove", e => { const p = e.target.closest && e.target.closest("#carte path.p, #carte .balise"), b = $("bulle"), loin = G.R0*G.k <= 620;
   if (!p || G.prise || (p.dataset.id in PAYS && !loin)) { b.style.display = "none"; return; }   /* de près, un pays disponible porte déjà son nom sur la carte */
-  b.innerHTML = esc(p.dataset.id in PAYS ? PAYS[p.dataset.id].nom : p.dataset.nom) + (p.dataset.id in PAYS ? "" : " <span>· pas encore disponible</span>"); b.style.display = "block"; b.style.left = e.clientX+"px"; b.style.top = e.clientY+"px"; });
+  b.innerHTML = esc(p.dataset.id in PAYS ? PAYS[p.dataset.id].nom : p.dataset.nom) + (p.dataset.id in PAYS ? "" : " <span>· pas encore disponible : cliquez pour le demander</span>"); b.style.display = "block"; b.style.left = e.clientX+"px"; b.style.top = e.clientY+"px"; });
 const zone = document.querySelector(".barre-zone"); const coller = () => zone.classList.toggle("colle", innerWidth > 900 && zone.getBoundingClientRect().top <= 0);
 addEventListener("scroll", coller, { passive: true }); addEventListener("resize", () => { mesurer(); demander(); coller(); }); document.fonts && document.fonts.ready.then(demander);
 { /* l'exemple de « La méthode des quotas » : calculé sur les données, comme le tableau Âge et sexe pour 1 000 interviews de 18 ans et plus */
