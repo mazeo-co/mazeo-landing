@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representative quotas: France, Belgium, Switzerland | mazeo</title>
+<meta name="description" content="Quotas for a nationally representative sample in France, Belgium and Switzerland, by age, sex and region. Calculated from official figures, with every source linked.">
+<link rel="canonical" href="https://www.mazeo.co/en/representative-quotas">
+<link rel="alternate" hreflang="fr" href="https://www.mazeo.co/quotas-representatifs">
+<link rel="alternate" hreflang="en" href="https://www.mazeo.co/en/representative-quotas">
+<link rel="alternate" hreflang="x-default" href="https://www.mazeo.co/quotas-representatifs">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mazeo">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.mazeo.co/en/representative-quotas">
+<meta property="og:title" content="Quotas à la carte: representative quotas, country by country">
+<meta property="og:description" content="Quotas for a nationally representative sample in France, Belgium and Switzerland, by age, sex and region. Calculated from official figures, with every source linked.">
+<meta property="og:image" content="https://www.mazeo.co/assets/quotas/og-quotas-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quotas à la carte, presented by mazeo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quotas à la carte: representative quotas, country by country">
+<meta name="twitter:description" content="Quotas for a nationally representative sample in France, Belgium and Switzerland, by age, sex and region. Calculated from official figures, with every source linked.">
+<meta name="twitter:image" content="https://www.mazeo.co/assets/quotas/og-quotas-en.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script defer src="/_vercel/insights/script.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Quotas à la carte · les quotas représentatifs, pays par pays. Page fabriquée par ~/dev/quotas-representatifs/site.py :
+   ne pas la modifier à la main, modifier site_gabarit.html puis relancer site.py.
+   Identité : la carte. Page blanche, lettres à empattements, un seul bleu (le bleu mazeo). */
+:root {
+  --ink: #0A0A0A; --slate: #3A4250; --body: #4A5262; --meta: #6B7280; --line: #E5E7EB; --line-2: #EEF0F3; --soft: #F8F9FA;
+  --blue: #007BFF; --blue-deep: #0066D6; --blue-text: #0062CC; --blue-tint: #E6F2FF; --green: #00EF8B; --amber: #B45309;
+  --font: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --display: 'Bricolage Grotesque', var(--font); --logo-font: 'Inter', var(--font); --serif: 'Instrument Serif', Georgia, serif;
+  --tete: 138px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; font-family: var(--font); font-size: 16px; line-height: 1.5; color: var(--body); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+p, h1, h2, h3 { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--blue-text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--blue-text) 35%, transparent); text-underline-offset: 2.5px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2.5px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* la marque mazeo (la barre « mazeo / Ressources » vient de /assets/fil-ressources.js) */
+.mz { font-family: var(--logo-font); font-weight: 800; font-size: 18px; letter-spacing: -0.3px; color: var(--ink); text-decoration: none; }
+.mz i { font-style: normal; color: var(--green); }
+
+/* ---------- le premier écran : le nom, puis la carte ---------- */
+.tete { position: relative; height: var(--tete); display: grid; align-content: center; justify-items: center; gap: 3px; text-align: center; padding: 0 28px; }
+.nm { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 52px; line-height: 1; letter-spacing: -0.012em; color: var(--ink); }
+.nm svg { width: .56em; height: .56em; flex: none; }
+.nm em { font-style: italic; color: var(--blue); }
+.by { font-size: 13.5px; color: var(--meta); display: flex; align-items: baseline; gap: 6px; }
+.by .mz { font-size: 16px; }
+h1 { font-family: var(--font); font-weight: 400; font-size: 17.5px; line-height: 1.4; color: var(--slate); margin-top: 7px; letter-spacing: -0.005em; }
+
+.bandeau { position: relative; height: calc(100vh - var(--fil-h, 41px) - var(--tete)); min-height: 500px; max-height: 660px; overflow: hidden; border-block: 1px solid var(--line-2);
+  background: #F3F5F8; user-select: none; -webkit-user-select: none; }
+.carte, .carte svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.carte svg { cursor: grab; touch-action: pan-y; }
+.carte svg.prise, .carte svg.prise path.dispo { cursor: grabbing; }
+.carte .mer { fill: url(#mer); stroke: #DCE2EA; stroke-width: 1; }
+.carte svg.loin .mer { filter: drop-shadow(0 18px 34px rgba(16, 24, 40, .13)); }
+.carte .grille { fill: none; stroke: #E3E8EE; stroke-width: .7; pointer-events: none; }
+.carte path.p { fill: #E4E8EE; stroke: #F9FAFC; stroke-width: .8; stroke-linejoin: round; }
+.carte path.dispo { fill: #CFE4FF; stroke: var(--blue); stroke-width: 1.2; cursor: pointer; transition: fill .18s ease; }
+.carte path.dispo:hover { fill: #A9D0FF; }
+.carte path.choisi, .carte path.choisi:hover { fill: var(--blue); }
+.carte text { font-family: var(--font); font-size: 11px; font-weight: 700; fill: #0B3F86; text-anchor: middle; pointer-events: none; letter-spacing: .01em; }
+.carte text.choisi { fill: #fff; }
+/* vu de loin, un pays disponible est trop petit pour se voir : un point lumineux le signale */
+.balise { cursor: pointer; }
+.balise .coeur { fill: var(--blue); stroke: #fff; stroke-width: 1.6; }
+.balise .halo { fill: var(--blue); opacity: .32; transform-box: fill-box; transform-origin: center; animation: halo 2.4s ease-out infinite; }
+.balise.choisi .coeur { fill: #fff; stroke: var(--blue); stroke-width: 2.2; }
+@keyframes halo { from { transform: scale(.5); opacity: .42; } to { transform: scale(2.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .balise .halo { animation: none; } }
+.trait { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.trait path { fill: none; stroke: var(--blue); stroke-width: 1.3; stroke-dasharray: 2 4; stroke-linecap: round; }
+.trait circle { fill: #fff; stroke: var(--blue); stroke-width: 2; }
+.zoom { position: absolute; left: 28px; top: 22px; display: grid; background: #fff; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 6px 18px rgba(16, 24, 40, .08); }
+.zoom button { width: 36px; height: 34px; border: 0; background: #fff; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.zoom button + button { border-top: 1px solid var(--line-2); }
+.zoom button:hover { background: var(--soft); }
+.zoom svg { width: 16px; height: 16px; }
+.legende { position: absolute; left: 28px; bottom: 22px; display: grid; gap: 5px; font-size: 12.5px; color: var(--meta); pointer-events: none; }
+.legende i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; background: #CFE4FF; border: 1.2px solid var(--blue); }
+.legende i.non { background: #E4E8EE; border-color: #E4E8EE; }
+.legende svg { width: 13px; height: 13px; margin: 0 6px 0 -1px; vertical-align: -2px; }
+.bulle { position: fixed; z-index: 60; pointer-events: none; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 600; padding: 5px 9px; border-radius: 7px; transform: translate(12px, 14px); display: none; white-space: nowrap; }
+.bulle span { font-weight: 400; color: #C9CED8; }
+
+/* « Partager » : le menu du Grand Quiz, avec ses pastilles */
+/* la barre du site se cale sur la première balise header de la page : cette page n'en a aucune, la barre garde donc ses marges (32 px) */
+.share { position: absolute; right: 32px; top: 20px; }
+.pill { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 17px; font-weight: 600; font-size: 14.5px; color: var(--ink); cursor: pointer; }
+.pill:hover { background: var(--soft); }
+.share-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 45; min-width: 220px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px; display: grid; gap: 2px; box-shadow: 0 16px 40px rgba(10, 10, 10, .18); text-align: left; }
+.share-menu[hidden] { display: none; }
+.share-menu a, .share-menu button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-radius: 9px; padding: 10px 12px; color: var(--ink); font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; }
+.share-menu a:hover, .share-menu button:hover { background: var(--soft); }
+.share-menu i { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-style: normal; color: #fff; }
+.share-menu i svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+.i-in { background: #0A66C2; } .i-wa { background: #25D366; } .i-x { background: #000; } .i-mail { background: #6B7280; } .i-link { background: #2B8FFF; }
+
+/* le tableau, seul, à droite de la carte */
+.fiche { position: absolute; right: 28px; top: 34px; width: 364px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 14px 40px rgba(16, 24, 40, .09); user-select: text; -webkit-user-select: text; }
+/* la prise du trait : un point posé à cheval sur le bord du tableau, à la hauteur du nom du pays */
+.fiche::before { content: ""; position: absolute; left: -6px; top: 27px; width: 11px; height: 11px; border-radius: 50%; background: var(--blue); border: 2.5px solid #fff; box-shadow: 0 0 0 1px rgba(0, 98, 204, .25); opacity: 0; transition: opacity .15s; }
+.fiche.relie::before { opacity: 1; }
+.f-tete { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.drap { width: 24px; height: 16px; border-radius: 3px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(10, 10, 10, .1); }
+.drap svg { width: 100%; height: 100%; display: block; }
+.f-nom { font-family: var(--serif); font-size: 29px; line-height: 1; color: var(--ink); letter-spacing: -0.01em; }
+.f-cible { margin-left: auto; font-size: 12.5px; color: var(--meta); text-align: right; line-height: 1.3; }
+.fiche table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.fiche th { text-align: right; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--meta); padding: 0 0 6px; }
+.fiche th:first-child, .fiche td:first-child { text-align: left; }
+.fiche td { text-align: right; padding: 6px 0; border-top: 1px solid var(--line-2); color: var(--ink); }
+.fiche td:last-child { color: var(--meta); }
+.fiche tr.tot td { font-weight: 700; border-top: 1.5px solid var(--ink); color: var(--ink); }
+.f-src { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-2); font-size: 12.5px; color: var(--meta); display: flex; gap: 7px; align-items: flex-start; line-height: 1.4; }
+.f-src svg { width: 15px; height: 15px; flex: none; margin-top: 1px; color: var(--blue); }
+
+/* ---------- les réglages : posés sur le bas de la carte, ils suivent ensuite la page ---------- */
+.barre-zone { position: sticky; top: 0; z-index: 30; height: 62px; margin-top: -84px; margin-bottom: 22px; display: flex; justify-content: center; align-items: center; pointer-events: none; transition: background .2s, height .2s; }
+/* une fois la carte passée, les réglages deviennent une bande en haut de page : ils ne cachent plus les tableaux */
+.barre-zone.colle { height: 60px; pointer-events: auto; background: rgba(255, 255, 255, .93); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+.barre-zone.colle .barre { border-color: transparent; box-shadow: none; background: transparent; padding: 0; }
+.barre-zone.colle .btn { padding: 8px 14px; }
+.barre { pointer-events: auto; display: flex; align-items: stretch; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 7px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 12px 32px rgba(16, 24, 40, .12); }
+.reg { display: grid; align-content: center; gap: 1px; padding: 0 16px; border-right: 1px solid var(--line-2); }
+.reg > span { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--meta); }
+.reg .l { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.reg .l small { font-size: 14px; font-weight: 400; color: var(--meta); }
+.reg select, .reg input { border: 0; background: transparent; font-weight: 600; color: var(--ink); padding: 1px 0; cursor: pointer; border-radius: 5px; }
+.reg select { appearance: none; -webkit-appearance: none; padding-right: 15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236B7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 1px center / 9px; }
+.reg input { width: 62px; cursor: text; border-bottom: 1.5px solid var(--line); border-radius: 0; text-align: left; }
+.reg input:focus { outline: 0; border-bottom-color: var(--blue); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn svg { width: 16px; height: 16px; }
+.btn-1 { background: var(--blue); color: #fff; }
+.btn-1:hover { background: var(--blue-deep); }
+.btn-2 { background: #fff; color: var(--ink); border-color: var(--line); }
+.btn-2:hover { border-color: #C9CED8; }
+.barre .btn { margin-left: 9px; }
+
+/* ---------- la suite de la page ---------- */
+.bloc { max-width: 1180px; margin: 0 auto; padding: 68px 28px 0; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 42px; line-height: 1.05; letter-spacing: -0.012em; color: var(--ink); }
+h2 em { font-style: italic; color: var(--blue); }
+.chapo { font-size: 17px; color: var(--slate); margin-top: 10px; max-width: 760px; }
+
+.preuves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 30px; border-top: 1px solid var(--ink); }
+.preuves div { padding: 20px 28px 4px 0; }
+.preuves div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.preuves .n { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--blue); line-height: 1; }
+.preuves h3 { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.025em; color: var(--ink); margin: 8px 0 5px; }
+.preuves p { font-size: 15.5px; line-height: 1.5; }
+
+.etat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 22px; }
+.puce { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 13px 6px 11px; font-size: 14px; font-weight: 600; color: var(--meta); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.puce::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #C4CAD4; }
+.puce[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+.puce[aria-pressed="true"]::before { background: var(--blue); border-color: var(--blue); }
+.grille { columns: 2; column-gap: 24px; margin-top: 26px; }
+.tab { break-inside: avoid; margin: 0 0 24px; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px 18px; background: #fff; }
+.tab .t-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.tab h3 { font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -0.03em; color: var(--ink); }
+.tab .outils { display: flex; align-items: center; gap: 8px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
+.seg button { border: 0; background: transparent; border-radius: 6px; padding: 3px 9px; font-size: 12.5px; font-weight: 600; color: var(--meta); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.copier { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.copier:hover { border-color: #C9CED8; }
+.tab .dit { font-size: 14px; color: var(--meta); margin-bottom: 12px; line-height: 1.45; }
+.tab table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.tab th { text-align: right; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--meta); padding: 0 0 7px 12px; vertical-align: bottom; }
+.tab th:first-child, .tab td:first-child { text-align: left; padding-left: 0; }
+.tab td { text-align: right; padding: 7px 0 7px 12px; border-top: 1px solid var(--line-2); color: var(--ink); vertical-align: top; }
+.tab td small { display: block; font-size: 12.5px; color: var(--meta); line-height: 1.35; }
+.tab td.pc { color: var(--meta); }
+.tab td + td, .tab th + th { white-space: nowrap; }
+.tab tr.total td { font-weight: 700; border-top: 1.5px solid var(--ink); }
+/* la barre de chaque pourcentage : la plus longue du tableau remplit la piste */
+.bp { display: inline-block; width: 54px; height: 6px; border-radius: 3px; background: var(--line-2); margin-right: 10px; vertical-align: 1px; overflow: hidden; }
+.bp i { display: block; height: 100%; border-radius: 3px; background: var(--blue); transition: width .25s ease; }
+/* un quota : au survol, le chiffre officiel d'où il vient */
+.q { cursor: help; border-radius: 5px; padding: 1px 4px; margin: -1px -4px; transition: background .12s; }
+.q:hover, .q:focus-visible, .q.vu { background: var(--blue-tint); color: var(--blue-text); outline: 0; }
+.calcul { position: fixed; z-index: 70; width: min(300px, calc(100vw - 24px)); pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 13px 15px 12px; font-size: 13.5px; line-height: 1.45; color: var(--slate);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 16px 40px rgba(16, 24, 40, .16); display: none; text-align: left; white-space: normal; }
+.calcul .c-qui { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--meta); }
+.calcul .c-n { font-family: var(--display); font-size: 15px; color: var(--ink); letter-spacing: -0.01em; margin: 2px 0 1px; }
+.calcul .c-n b { font-size: 24px; font-weight: 700; letter-spacing: -0.035em; margin-right: 3px; font-variant-numeric: tabular-nums; }
+.calcul .c-eq { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line-2); }
+.calcul .c-eq b { color: var(--blue-text); }
+.calcul .c-src { font-size: 12px; color: var(--meta); margin-top: 6px; display: flex; gap: 6px; }
+.calcul .c-src svg { width: 13px; height: 13px; flex: none; margin-top: 2px; color: var(--blue); }
+.petite { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #F59E0B; margin-left: 6px; vertical-align: 1px; }
+.alerte { font-size: 13px; color: var(--amber); margin-top: 10px; }
+.tab .source { font-size: 12.5px; color: var(--meta); margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--line-2); line-height: 1.45; }
+.proches { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 13.5px; color: var(--meta); }
+
+.sources { margin-top: 26px; border-top: 1px solid var(--ink); }
+.sources > div { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.s-nom { font-family: var(--display); font-weight: 700; font-size: 17.5px; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink); text-decoration: none; }
+.s-nom:hover { color: var(--blue-text); }
+.s-nom svg { width: 14px; height: 14px; margin-left: 6px; vertical-align: -1px; color: var(--blue); }
+.sources small { display: block; font-size: 13px; color: var(--meta); margin-top: 5px; line-height: 1.45; }
+.s-crit { display: flex; flex-wrap: wrap; gap: 6px; }
+.s-crit span { font-size: 13px; font-weight: 600; color: var(--slate); background: var(--soft); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 11px; }
+.s-crit small { flex-basis: 100%; }
+.methode { font-size: 14.5px; color: var(--meta); margin-top: 16px; max-width: 860px; line-height: 1.55; }
+
+.emporter { margin-top: 68px; }
+.emporter .boite { background: var(--soft); border: 1px solid var(--line-2); border-radius: 22px; padding: 40px 44px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.emporter p { font-size: 16.5px; color: var(--slate); margin-top: 8px; max-width: 560px; }
+.emporter .acts { display: flex; gap: 10px; flex: none; }
+.mzbox .boite { border: 1px solid var(--line); border-radius: 22px; padding: 36px 44px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.mzbox .mz { font-size: 22px; }
+.mzbox p { font-size: 16px; color: var(--slate); margin-top: 10px; max-width: 640px; }
+.mzbox .q1 { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.025em; line-height: 1.2; color: var(--ink); margin-top: 12px; }
+.pied { max-width: 1180px; margin: 64px auto 0; padding: 22px 28px 34px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; font-size: 13.5px; color: var(--meta); }
+.pied a { color: var(--meta); }
+.pied nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+/* ---------- la porte : l'adresse contre le fichier ---------- */
+.voile { position: fixed; inset: 0; z-index: 80; background: rgba(10, 12, 16, .5); backdrop-filter: blur(3px); display: none; place-items: center; }
+.voile.vu { display: grid; }
+.porte { width: min(440px, calc(100vw - 24px)); background: #fff; border-radius: 20px; padding: 30px 32px 24px; display: grid; gap: 13px; box-shadow: 0 30px 80px rgba(0, 0, 0, .32); }
+.porte h2 { font-size: 34px; }
+.porte .quoi { font-size: 15px; color: var(--slate); }
+.porte .quoi b { color: var(--ink); }
+.porte .seg { justify-self: start; }
+.porte .seg button { padding: 5px 14px; font-size: 14px; }
+.porte input[type=email] { width: 100%; border: 1.5px solid #DDE1E9; border-radius: 11px; padding: 12px 14px; font-size: 16px; color: var(--ink); }
+.porte input[type=email]:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-tint); }
+.porte label { display: flex; gap: 9px; align-items: center; font-size: 14px; color: var(--slate); }
+.porte .btn { padding: 13px; font-size: 16px; }
+.porte .bas { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--meta); }
+.porte .bas .err { color: #B42318; }
+.porte [hidden] { display: none !important; }
+.porte .bas button { border: 0; background: none; color: var(--meta); text-decoration: underline; cursor: pointer; padding: 0; font-size: 12.5px; }
+.toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 10px; opacity: 0; transition: .2s; pointer-events: none; z-index: 90; }
+.toast.vu { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 900px) {
+  .tete { height: auto; padding: 22px 18px 18px; }
+  .nm { font-size: 38px; gap: 9px; } h1 { font-size: 16px; }
+  .share { position: relative; right: auto; top: auto; margin-top: 12px; } .share-menu { right: auto; left: 50%; transform: translateX(-50%); }
+  .bandeau { height: auto; min-height: 0; max-height: none; background: #fff; }
+  .carte { position: relative; height: 330px; background: #F3F5F8; overflow: hidden; }
+  .trait, .legende, .fiche::before { display: none; }
+  .zoom { left: 12px; top: 12px; }
+  .fiche { position: relative; right: auto; top: auto; width: auto; margin: 14px 14px 16px; box-shadow: none; }
+  .barre-zone { position: static; height: auto; margin: 0 14px 6px; display: block; pointer-events: auto; }
+  .barre { flex-wrap: wrap; gap: 12px 0; padding: 14px 8px; box-shadow: none; }
+  .reg { flex: 1 1 50%; padding: 0 10px; border-right: 0; } .reg:nth-child(2) { flex-basis: 100%; order: 3; }
+  .barre .btn { flex: 1 1 40%; margin: 2px 5px 0; order: 4; }
+  .bloc { padding: 46px 18px 0; } h2 { font-size: 32px; } .chapo { font-size: 16px; }
+  .preuves, .sources > div { grid-template-columns: 1fr; gap: 10px; }
+  .preuves div { padding: 16px 0 6px; } .preuves div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .grille { columns: 1; } .tab { padding: 18px 16px 14px; margin-bottom: 16px; } .tab .t-h { flex-wrap: wrap; gap: 8px; }
+  .tab table { font-size: 14px; } .tab th { font-size: 10px; letter-spacing: .04em; } .bp { display: none; }
+  /* la grille des revenus a quatre colonnes de texte : sur un téléphone ses cases passent à la ligne, sinon le tableau sort de l'écran */
+  .tab[data-id="revenu"] table { font-size: 13px; } .tab[data-id="revenu"] td + td, .tab[data-id="revenu"] th + th { white-space: normal; padding-left: 8px; }
+  .emporter { margin-top: 46px; } .emporter .boite, .mzbox .boite { flex-direction: column; align-items: flex-start; padding: 26px 22px; gap: 18px; }
+  .emporter .acts { flex-wrap: wrap; } .pied { margin-top: 44px; padding: 20px 18px 30px; }
+}
+</style>
+</head>
+<body>
+
+<script src="/assets/fil-ressources.js"></script>
+
+<main>
+<section class="hero">
+  <div class="tete">
+    <p class="nm"><svg viewBox="0 0 24 24" fill="none" stroke="#007BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Quotas <em>à la carte</em></span></p>
+    <p class="by">presented by <span class="mz">mazeo<i>.</i></span></p>
+    <h1>Representative quotas for each country, calculated from official figures.</h1>
+    <div class="share"><button class="pill" id="share" type="button" aria-expanded="false">Share</button><div class="share-menu" id="share-menu" hidden></div></div>
+  </div>
+  <div class="bandeau" id="bandeau">
+    <div class="carte" id="carte"></div>
+    <svg class="trait" id="trait" aria-hidden="true"></svg>
+    <div class="zoom" role="group" aria-label="Move the map">
+      <button type="button" data-zoom="1.6" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" data-zoom="0.625" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" data-zoom="0" aria-label="Back to Europe" title="Back to Europe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4"/></svg></button>
+    </div>
+    <p class="legende"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Drag the globe to explore</span><span><i></i>Available: click the country</span><span><i class="non"></i>Not available yet</span></p>
+    <aside class="fiche" id="fiche" aria-live="polite"></aside>
+  </div>
+</section>
+
+<div class="barre-zone"><div class="barre" role="group" aria-label="Your settings">
+  <div class="reg"><span>Country</span><div class="l"><span class="drap" id="b-drap"></span><select id="pays" aria-label="Country"></select></div></div>
+  <div class="reg"><span>Target</span><div class="l"><small>aged</small><select id="amin" aria-label="Minimum age"></select><small>to</small><select id="amax" aria-label="Maximum age"></select></div></div>
+  <div class="reg"><span>Sample</span><div class="l"><input id="n" type="number" min="1" max="100000" step="1" value="1000" aria-label="Number of interviews"><small>interviews</small></div></div>
+  <a class="btn btn-2" href="#quotas">All criteria</a>
+  <button class="btn btn-1" type="button" data-porte><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>Download</button>
+</div></div>
+
+<section class="bloc">
+  <h2>Figures you can <em>check</em>.</h2>
+  <div class="preuves">
+    <div><p class="n">1</p><h3>Official figures</h3><p>Every quota comes from a public statistics office: INSEE in France, Statbel in Belgium, the FSO in Switzerland, Eurostat for Europe.</p></div>
+    <div><p class="n">2</p><h3>Zero estimates</h3><p>Every quota is a sum of published figures. If the official figure does not exist for your target, the table stays empty and the page tells you why.</p></div>
+    <div><p class="n">3</p><h3>Everything can be checked</h3><p>Every table gives its source, its date and its link. One click takes you to the official page.</p></div>
+  </div>
+</section>
+
+<section class="bloc" id="quotas">
+  <h2 id="t-quotas"></h2>
+  <p class="chapo" id="chapo"></p>
+  <div class="etat" id="puces" role="group" aria-label="Criteria shown"></div>
+  <div class="grille" id="cartes"></div>
+</section>
+
+<section class="bloc" id="sources">
+  <h2>Where <em>every figure</em> comes from.</h2>
+  <p class="chapo" id="chapo-src"></p>
+  <div class="sources" id="liste-src"></div>
+  <p class="methode"><b>Method.</b> A quota is a group's share of the target population, multiplied by the number of interviews. Rounding uses the largest-remainder method: the total always equals the number of interviews you asked for. An orange dot flags a cell of fewer than 30 interviews, too small to be analyzed on its own.</p>
+</section>
+
+<section class="bloc emporter"><div class="boite">
+  <div><h2>Take your <em>quotas</em> with you.</h2><p>An Excel or CSV file with every table, its source and its link. Ready to paste into your fieldwork brief.</p></div>
+  <div class="acts"><button class="btn btn-1" type="button" data-porte="Excel">Download as Excel</button><button class="btn btn-2" type="button" data-porte="CSV">Download as CSV</button></div>
+</div></section>
+
+<section class="bloc mzbox"><div class="boite">
+  <div><span class="mz">mazeo<i>.</i></span>
+    <p>mazeo recommends the companies that need your offer. mazeo tells you who to contact, and when. mazeo then guides you step by step, from first contact to the meeting.</p>
+    <p class="q1">Would you like to see how mazeo can speed up your business development?</p></div>
+  <a class="btn btn-1" href="/en/demo">Book a demo</a>
+</div></section>
+</main>
+<footer class="pied"><span><a class="mz" href="/en" style="font-size:15px" aria-label="mazeo, home">mazeo<i>.</i></a> &nbsp;The only prospecting tool dedicated to market research.</span>
+  <nav aria-label="Links"><a href="/en/resources">Resources</a><a href="/mentions-legales">Legal notice</a><a href="/privacy">Privacy</a><span>Base map: Natural Earth.</span></nav></footer>
+
+<div class="bulle" id="bulle"></div>
+<div class="calcul" id="calcul" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="voile" id="voile"><form class="porte" id="porte">
+  <h2 id="po-titre">Get your <em>quotas</em>.</h2>
+  <p class="quoi" id="po-quoi"></p>
+  <div class="seg" role="group" aria-label="File format"><button type="button" data-format="Excel">Excel</button><button type="button" data-format="CSV">CSV</button></div>
+  <input type="email" id="po-email" placeholder="Your work email" aria-label="Your work email" autocomplete="email">
+  <label id="po-case"><input type="checkbox" id="po-news" checked> Also send me news from mazeo, once a week at most.</label>
+  <button class="btn btn-1" type="submit" id="po-go"></button>
+  <p class="bas"><span id="po-note" role="status" aria-live="polite"></span><button type="button" id="po-non">Close</button></p>
+</form></div>
+
+<script src="/assets/quotas/monde.js?v=6b1b3d86"></script>
+<script src="/assets/quotas/donnees-en.js?v=6b1b3d86"></script>
+<script>
+const CARTE = window.MZ_MONDE, PAYS = {"FR":{"nom":"France","monnaie":"€","inst":"INSEE","quoi":"the national statistics institute","date":"2023 census","flag":"<rect width=\"10\" height=\"20\" fill=\"#0055A4\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#EF4135\"/>"},"BE":{"nom":"Belgium","monnaie":"€","inst":"Statbel","quoi":"the Belgian statistical office","date":"population on January 1, 2026","flag":"<rect width=\"10\" height=\"20\" fill=\"#000\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#FDDA24\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#EF3340\"/>"},"CH":{"nom":"Switzerland","monnaie":"CHF","inst":"FSO","quoi":"the Federal Statistical Office","date":"population on December 31, 2025","flag":"<rect width=\"30\" height=\"20\" fill=\"#DA291C\"/><rect x=\"12.5\" y=\"4\" width=\"5\" height=\"12\" fill=\"#fff\"/><rect x=\"9\" y=\"7.5\" width=\"12\" height=\"5\" fill=\"#fff\"/>"}}, D = window.MZ_QUOTAS;
+/* les critères dépendent du pays : âge, région, puis ceux que publie l'institut national, puis le revenu */
+const criteres = () => [["age","Age and sex"],["region","Region"], ...D[E.pays].crit.map(c => [c.id, c.puce]), ["revenu","Income"]];
+const AGES_MIN = [15,18,20,25,30,35,40,45,50,55,60,65];
+const AGES_MAX = [24,29,34,39,44,49,54,59,64,69,74,79,0];   // 0 = sans limite
+const E = { pays:"FR", n:1000, amin:18, amax:0, off:new Set(), decoupe:{}, tranches:"5", format:"Excel" };
+const $ = id => document.getElementById(id);
+const nb = x => Math.round(x).toLocaleString("en-US");
+const pc = x => (100*x).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const drap = k => '<svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">'+PAYS[k].flag+'</svg>';
+
+/* ================= le calcul : recopié tel quel de gabarit.html ================= */
+const haut = () => E.amax || 100;
+function somme(t, a, b) { let s = 0; for (let x = Math.max(a,15); x <= Math.min(b,100); x++) s += t[x-15]; return s; }
+function popu(a, b, sexe) { let s = 0; for (const z of D[E.pays].zones) { if (sexe !== "F") s += somme(z.M,a,b); if (sexe !== "M") s += somme(z.F,a,b); } return s; }
+function repartir(parts, n) {
+  const tot = parts.reduce((a,b)=>a+b,0), brut = parts.map(p => tot ? p/tot*n : 0), ent = brut.map(Math.floor);
+  let reste = n - ent.reduce((a,b)=>a+b,0);
+  brut.map((v,i)=>[v-ent[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,reste).forEach(([,i])=>ent[i]++);
+  return ent;
+}
+function tranchesAge() {
+  const coupes = E.tranches === "5" ? [25,35,50,65] : [25,35,45,55,65,75], h = haut();
+  const bornes = [E.amin, ...coupes.filter(c => c > E.amin && c <= h)], out = [];
+  bornes.forEach((a,i) => { const b = i < bornes.length-1 ? bornes[i+1]-1 : h;
+    out.push({a, b, nom: (i === bornes.length-1 && !E.amax) ? a+" and over" : a+"-"+b}); });
+  return out;
+}
+const nomCible = (a, b) => b ? "aged "+a+"-"+b : "aged "+a+" and over";
+const cible = () => nomCible(E.amin, E.amax);
+const debutsDe = s => Object.keys(s.c).map(Number).sort((x,y)=>x-y);
+function mesure(s) {
+  const h = haut();
+  if (s.type === "age") return { m: s.blocs.map(b => somme(b.M,E.amin,h)+somme(b.F,E.amin,h)), noms: s.blocs.map(b=>b.nom), sous: s.blocs.map(b=>b.sous||null) };
+  if (s.type === "tranches") {
+    const debuts = debutsDe(s), h1 = E.amax ? E.amax+1 : Infinity;
+    if (!debuts.includes(E.amin) || ![...debuts, s.fin || Infinity].includes(h1)) return null;
+    let acc = null; for (const x of debuts) if (x >= E.amin && x < h1) acc = (acc || s.c[x].map(()=>0)).map((v,i)=>v+s.c[x][i]);
+    return { m: acc, noms: s.noms, sous: s.sous || null };
+  }
+  if (s.type === "pct") { const p = s.p[E.amin+"-"+E.amax]; return p ? { m: p, noms: s.noms, sous: s.sous || null, tot: 100 } : null; }
+  return null;
+}
+function publie(s) {
+  if (s.publie) return s.publie;
+  const d = debutsDe(s), fin = s.fin || Infinity;
+  const t = d.map((a,i) => i < d.length-1 ? a+"-"+(d[i+1]-1) : fin === Infinity ? a+" and over" : a+"-"+(fin-1));
+  return "by age band: "+t.slice(0,-1).join(", ")+(fin === Infinity ? ", then "+t[t.length-1] : ", "+t[t.length-1]);
+}
+function proches(sources) {
+  const C = new Map(), h1 = E.amax ? E.amax+1 : 101;
+  const ajoute = (a, b1) => { const amax = b1 === Infinity ? 0 : b1-1;
+    if (!AGES_MIN.includes(a) || !AGES_MAX.includes(amax) || (amax && amax <= a+3)) return;
+    C.set(a+"-"+amax, { amin:a, amax, ecart: 2*Math.abs(a-E.amin) + Math.abs((b1 === Infinity ? 101 : b1) - h1) }); };
+  for (const s of sources) {
+    if (s.type === "tranches") { const d = debutsDe(s), b = [...d, s.fin || Infinity]; for (const a of d) for (const x of b) if (x > a) ajoute(a, x); }
+    if (s.type === "pct") for (const k of Object.keys(s.p)) { const [a, x] = k.split("-").map(Number); ajoute(a, x+1); }
+  }
+  return [...C.values()].sort((x,y) => x.ecart-y.ecart).slice(0,3);
+}
+function tableaux(tout) {
+  const P = PAYS[E.pays], d = D[E.pays], T = [], h = haut(), n = E.n, oui = id => tout || !E.off.has(id);
+  const a = l => '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>';
+  const src = (s, avecCible) => "Source: "+a(s.src)+", "+esc(s.champ)+(avecCible ? ", "+cible() : "")+"."+(s.lien ? " "+a(s.lien)+"." : "");
+
+  if (oui("age")) {
+    const tr = tranchesAge(), parts = []; tr.forEach(t => { parts.push(popu(t.a,t.b,"M"), popu(t.a,t.b,"F")); });
+    const q = repartir(parts, n), lignes = tr.map((t,i) => [t.nom, q[2*i], q[2*i+1], q[2*i]+q[2*i+1]]);
+    const tm = lignes.reduce((s,l)=>s+l[1],0), tf = lignes.reduce((s,l)=>s+l[2],0);
+    T.push({ id:"age", titre:"Age and sex", pop: tr.map((t,i) => ({1: parts[2*i], 2: parts[2*i+1], 3: parts[2*i]+parts[2*i+1]})), popTot: parts.reduce((x,y)=>x+y,0), refs:[{ src:d.pop, champ:d.champ }], entetes:["Age","Men","Women","Total","Share"],
+      lignes: lignes.map(l => [...l, pc(l[3]/n)]), total:["Total",tm,tf,n,"100.0%"], petites:[1,2],
+      choix:{ cle:"tranches", options:[["5","5 bands"],["10","10-year bands"]] },
+      dit:"Interlocked quotas: each cell is a quota. Simple quotas: keep the Total row and column.",
+      source: "Source: "+a(d.pop)+", "+esc(d.champ)+"." });
+  }
+  if (oui("region")) {
+    const cle = E.decoupe[E.pays] || d.decoupes[0][0], g = new Map();
+    for (const z of d.zones) { const k = z[cle]; const o = g.get(k) || {nom: cle === "id" ? z.nom : z.grp, k, p:0}; o.p += somme(z.M,E.amin,h)+somme(z.F,E.amin,h); g.set(k,o); }
+    const L = [...g.values()].sort((x,y)=>y.p-x.p), q = repartir(L.map(x=>x.p), n), tot = L.reduce((s,x)=>s+x.p,0);
+    const sous = d.sous && d.sous[cle], lien = d.lien && d.lien[cle];
+    T.push({ id:"region", titre:"Region", pop: L.map(x => ({1: x.p})), popTot: tot, refs:[{ src:d.pop, champ:d.champ, lien }], entetes:["Region","Interviews","Share"],
+      lignes: L.map((x,i) => [x.nom, q[i], pc(x.p/tot)]), sous: sous ? L.map(x => sous[x.k]) : null,
+      total:["Total",n,"100.0%"], petites:[1],
+      choix: d.decoupes.length > 1 ? { cle:"decoupe", options:d.decoupes, actif:cle } : null,
+      dit: (d.dit && d.dit[cle]) || "",
+      source: "Source: "+a(d.pop)+", "+esc(d.champ)+", "+cible()+"."+(lien ? " "+a(lien)+"." : "") });
+  }
+  for (const c of d.crit) {
+    if (!oui(c.id)) continue;
+    let fait = false;
+    for (const s of c.sources) {
+      const r = mesure(s); if (!r) continue;
+      const tot = r.tot || r.m.reduce((x,y)=>x+y,0), q = repartir(r.m, n);
+      let dit = s.dit || "";
+      if (s.part) dit = s.part.avant+pc(r.m.reduce((x,y)=>x+y,0)/(somme(s.part.tous.M,E.amin,h)+somme(s.part.tous.F,E.amin,h)))+s.part.apres;
+      T.push({ id:c.id, titre:c.titre, pop: r.m.map(v => ({1: v})), popTot: tot, unite: r.tot ? "pct" : (s.type === "tranches" && s.qui === "Eurostat") ? "mille" : "", refs:[{ src:s.src, champ:s.champ, lien:s.lien }], entetes:[c.entete,"Interviews","Share"], lignes: r.noms.map((nom,i) => [nom, q[i], pc(r.m[i]/tot)]), sous: r.sous,
+        total:["Total",n,"100.0%"], petites:[1], dit, source: src(s, true) });
+      fait = true; break;
+    }
+    if (fait) continue;
+    const parQui = []; for (const s of c.sources) { const der = parQui[parQui.length-1]; if (der && der.qui === s.qui) der.t.push(publie(s)); else parQui.push({qui:s.qui, t:[publie(s)]}); }
+    T.push({ id:c.id, titre:c.titre, refs: c.sources.map(s => ({ src:s.src, champ:s.champ, lien:s.lien })), actions: proches(c.sources),
+      texte: parQui.map(x => x.qui+" publishes this criterion "+x.t.join(", and ")+".").join(" ")+" Your target ("+cible()+") does not match these bands: the page calculates nothing rather than estimate.",
+      source: (c.sources.length > 1 ? "Sources: " : "Source: ")+c.sources.map(s => a(s.src)).join("; ")+"." });
+  }
+  if (oui("revenu")) {
+    const r = d.rev;
+    if (r.type === "classes") T.push({ id:"revenu", titre:"Monthly household income", refs:[{ src:r.src, champ:r.champ, lien:r.lien }], large:true, entetes:r.entetes, lignes:r.lignes, total:null, petites:[], dit:r.dit, source: src(r) });
+    else {
+      const q = r.q, f = [1,1.5,2.1], m = (v,k) => (P.monnaie === "€" ? "€" : P.monnaie+" ")+nb(Math.round(v*k/12/10)*10);
+      const lignes = []; for (let i = 0; i < 5; i++) lignes.push([["The 20% with the lowest incomes","Second group","Middle group","Fourth group","The 20% with the highest incomes"][i],
+        ...f.map(k => i === 0 ? "less than "+m(q[0],k) : i === 4 ? "more than "+m(q[3],k) : m(q[i-1],k)+" to "+m(q[i],k))]);
+      T.push({ id:"revenu", titre:"Monthly household income", refs:[{ src:r.src, champ:r.champ, lien:r.lien }], large:true, entetes:["Five equal groups of the population","Single person","Couple","Couple, 2 children"],
+        lignes, total:null, petites:[],
+        dit:"A grid to classify your respondents, not a quota: each group contains 20% of the country's population, children included, not 20% of your target. Income after taxes and social benefits, rounded to the nearest "+(P.monnaie === "€" ? "€" : P.monnaie+" ")+"10. A household counts as 1 unit for the first adult, 0.5 for each other person aged 14 or over and 0.3 for each younger child.",
+        source: src(r) });
+    }
+  }
+  return T;
+}
+
+/* ================= l'affichage ================= */
+/* Le globe. La Terre est vue de loin (vue « orthographique ») : au zoom d'ouverture on voit l'Europe comme sur une carte,
+   en dézoomant on voit la sphère entière. Chaque point du fond de carte est rangé une fois pour toutes comme un point de la sphère ;
+   tourner le globe, c'est recalculer où tombe chaque point à l'écran. */
+const RAD = Math.PI/180, ACCUEIL = { lon: 5.5, lat: 48.4, k: 1 }, SVGNS = "http://www.w3.org/2000/svg";
+const G = { ...ACCUEIL, W: 0, H: 0, R0: 1, cx: 0, cy: 0, kmin: .16, kmax: 2.4, prise: null, glisse: false, attente: false, vol: 0 };
+const surSphere = (lon, lat) => { const a = lon*RAD, b = lat*RAD, c = Math.cos(b); return [c*Math.sin(a), Math.sin(b), c*Math.cos(a)]; };
+const svgEl = (nom, attrs) => { const e = document.createElementNS(SVGNS, nom); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const TERRES = CARTE.pays.map(p => {
+  let n = 0; for (const r of p.r) n += r.length/2;
+  const V = new Float32Array(3*n), fins = []; let i = 0;
+  for (const r of p.r) { for (let j = 0; j < r.length; j += 2) { const v = surSphere(r[j], r[j+1]); V[i++] = v[0]; V[i++] = v[1]; V[i++] = v[2]; } fins.push(i/3); }
+  const c = surSphere(p.c[0], p.c[1]); let m = 1;
+  for (let j = 0; j < V.length; j += 3) m = Math.min(m, V[j]*c[0]+V[j+1]*c[1]+V[j+2]*c[2]);
+  return { id: p.id, nom: (window.MZ_NOMS || {})[p.nom] || p.nom, lon: p.c[0], lat: p.c[1], c, cap: Math.acos(Math.max(-1, m)), V, fins, dispo: p.id in PAYS, vu: true };
+});
+/* le quadrillage : un méridien et un parallèle tous les 10 degrés */
+const QUADRILLAGE = []; { const ligne = pts => QUADRILLAGE.push(pts.map(([lo, la]) => surSphere(lo, la)));
+  for (let lo = -180; lo < 180; lo += 10) { const L = []; for (let la = -80; la <= 80; la += 2) L.push([lo, la]); ligne(L); }
+  for (let la = -80; la <= 80; la += 10) { const L = []; for (let lo = -180; lo <= 180; lo += 2) L.push([lo, la]); ligne(L); } }
+const svgCarte = svgEl("svg", { role: "group", "aria-label": "Globe: choose a country, drag to rotate" });
+svgCarte.innerHTML = '<defs><radialGradient id="mer" cx="50%" cy="46%" r="50%"><stop offset="0" stop-color="#FDFEFE"/><stop offset=".72" stop-color="#F8FAFC"/><stop offset="1" stop-color="#E9EEF4"/></radialGradient></defs>';
+const elMer = svgCarte.appendChild(svgEl("circle", { class: "mer" })), elGrille = svgCarte.appendChild(svgEl("path", { class: "grille" }));
+const gTerres = svgCarte.appendChild(svgEl("g", {})), gBalises = svgCarte.appendChild(svgEl("g", {})), gNoms = svgCarte.appendChild(svgEl("g", {}));
+for (const t of [...TERRES].sort((a, b) => a.dispo - b.dispo)) {
+  t.el = gTerres.appendChild(svgEl("path", { class: "p" + (t.dispo ? " dispo" : ""), "data-id": t.id, "data-nom": t.nom }));
+  if (t.dispo) { t.el.setAttribute("tabindex", "0"); t.el.setAttribute("role", "button"); t.el.setAttribute("aria-label", t.nom);
+    t.nomEl = gNoms.appendChild(svgEl("text", { "data-id": t.id })); t.nomEl.textContent = PAYS[t.id].nom;
+    t.balise = gBalises.appendChild(svgEl("g", { class: "balise", "data-id": t.id, "data-nom": PAYS[t.id].nom })); t.balise.innerHTML = '<circle class="halo" r="7"/><circle class="coeur" r="4.5"/>'; }
+}
+$("carte").appendChild(svgCarte);
+function mesurer() { const r = svgCarte.getBoundingClientRect(); G.W = r.width; G.H = r.height; G.R0 = Math.max(G.W, 900)*1.06; G.cx = G.W/2; G.cy = G.H*.44;
+  G.kmin = G.H*.39/G.R0; G.k = Math.min(G.kmax, Math.max(G.kmin, G.k)); }
+/* où tombe un point de la sphère à l'écran ; z négatif = de l'autre côté de la Terre */
+function projeter(v) { const l0 = G.lon*RAD, p0 = G.lat*RAD, x1 = v[0]*Math.cos(l0) - v[2]*Math.sin(l0), z1 = v[0]*Math.sin(l0) + v[2]*Math.cos(l0), R = G.R0*G.k;
+  return { x: G.cx + R*x1, y: G.cy - R*(Math.cos(p0)*v[1] - Math.sin(p0)*z1), z: Math.sin(p0)*v[1] + Math.cos(p0)*z1 }; }
+function dessiner() {
+  G.attente = false;
+  const R = G.R0*G.k, l0 = G.lon*RAD, p0 = G.lat*RAD, cl = Math.cos(l0), sl = Math.sin(l0), cp = Math.cos(p0), sp = Math.sin(p0), cx = G.cx, cy = G.cy;
+  const vue = [cp*sl, sp, cp*cl], coin = Math.hypot(Math.max(cx, G.W-cx), Math.max(cy, G.H-cy)), champ = R > coin ? Math.asin(coin/R) : Math.PI/2;
+  const a1 = v => Math.round(v*10)/10;
+  elMer.setAttribute("cx", cx); elMer.setAttribute("cy", cy); elMer.setAttribute("r", R); svgCarte.classList.toggle("loin", R < coin);
+  for (const t of TERRES) {
+    /* un pays hors de l'écran ou de l'autre côté de la Terre n'est pas redessiné */
+    const ang = Math.acos(Math.max(-1, Math.min(1, t.c[0]*vue[0]+t.c[1]*vue[1]+t.c[2]*vue[2])));
+    if (ang > champ + t.cap + .02) { if (t.vu) { t.el.setAttribute("d", ""); t.vu = false; } continue; }
+    const V = t.V; let d = "", deb = 0;
+    for (const fin of t.fins) {
+      let s = "", devant = false, px = 1e9, py = 1e9, nb = 0;
+      for (let i = deb; i < fin; i++) {
+        const vx = V[3*i], vy = V[3*i+1], vz = V[3*i+2], x1 = vx*cl - vz*sl, z1 = vx*sl + vz*cl;
+        let x = x1, y = cp*vy - sp*z1;
+        if (sp*vy + cp*z1 < 0) { const n = Math.hypot(x, y) || 1e-9; x /= n; y /= n; } else devant = true;   /* derrière : ramené sur le bord du globe */
+        const X = cx + R*x, Y = cy - R*y;
+        if (Math.abs(X-px) + Math.abs(Y-py) < .6) continue;
+        s += (nb++ ? "L" : "M") + a1(X) + "," + a1(Y); px = X; py = Y;
+      }
+      if (devant && nb > 2) d += s + "Z";
+      deb = fin;
+    }
+    t.el.setAttribute("d", d); t.vu = true;
+  }
+  let g = "";
+  for (const L of QUADRILLAGE) { let trace = false;
+    for (const v of L) { const x1 = v[0]*cl - v[2]*sl, z1 = v[0]*sl + v[2]*cl;
+      if (sp*v[1] + cp*z1 < 0) { trace = false; continue; }
+      g += (trace ? "L" : "M") + a1(cx + R*x1) + "," + a1(cy - R*(cp*v[1] - sp*z1)); trace = true; } }
+  elGrille.setAttribute("d", g);
+  const noms = R > 620;
+  for (const t of TERRES) if (t.nomEl) { const e = projeter(t.c), vu = noms && e.z > .15;
+    t.nomEl.style.display = vu ? "" : "none"; if (vu) { t.nomEl.setAttribute("x", a1(e.x)); t.nomEl.setAttribute("y", a1(e.y + 4)); }
+    const loin = !noms && e.z > .15; t.balise.style.display = loin ? "" : "none"; if (loin) t.balise.setAttribute("transform", "translate("+a1(e.x)+","+a1(e.y)+")"); }
+  trait(noms);
+}
+const demander = () => { if (!G.attente) { G.attente = true; requestAnimationFrame(dessiner); } };
+/* le trait qui relie le pays choisi à son tableau : il part du pays et se branche sur le point posé au bord du tableau */
+function trait(noms) {
+  const t = TERRES.find(x => x.id === E.pays && x.dispo), f = $("fiche"), b = $("bandeau").getBoundingClientRect(), r = f.getBoundingClientRect();
+  const e = t && projeter(t.c), x2 = r.left - b.left, y2 = r.top - b.top + 32.5;
+  const ok = e && innerWidth > 900 && e.z > .15 && e.x > 20 && e.x < x2 - 40 && e.y > 20 && e.y < G.H - 20;
+  f.classList.toggle("relie", !!ok);
+  if (!ok) { $("trait").innerHTML = ""; return; }
+  const x1 = e.x, y1 = e.y - (noms ? 14 : 0), dx = x2 - x1;
+  $("trait").innerHTML = '<path d="M'+x1.toFixed(1)+','+y1.toFixed(1)+' C'+(x1+dx*.38).toFixed(1)+','+(y1-28).toFixed(1)+' '+(x2-dx*.42).toFixed(1)+','+y2+' '+x2+','+y2+'"/>'+(noms ? '<circle cx="'+x1.toFixed(1)+'" cy="'+y1.toFixed(1)+'" r="3.5"/>' : "");
+}
+/* le pays choisi passe au-dessus des autres, pour que son contour ne soit jamais recouvert */
+function choisir() {
+  for (const t of TERRES) if (t.dispo) { const c = t.id === E.pays; t.el.classList.toggle("choisi", c); t.nomEl.classList.toggle("choisi", c); t.balise.classList.toggle("choisi", c); if (c) { gTerres.appendChild(t.el); gBalises.appendChild(t.balise); } }
+  demander();
+}
+/* déplacer la vue en douceur */
+function voler(but, ms) {
+  cancelAnimationFrame(G.vol); const de = { lon: G.lon, lat: G.lat, k: G.k }, t0 = performance.now(), dl = ((but.lon - de.lon) % 360 + 540) % 360 - 180;
+  const k1 = Math.min(G.kmax, Math.max(G.kmin, but.k));
+  const pas = t => { const u = Math.min(1, (t - t0)/(ms || 650)), e = u < .5 ? 4*u*u*u : 1 - Math.pow(2 - 2*u, 3)/2;
+    G.lon = de.lon + dl*e; G.lat = de.lat + (but.lat - de.lat)*e; G.k = Math.exp(Math.log(de.k) + (Math.log(k1) - Math.log(de.k))*e); dessiner();
+    if (u < 1) G.vol = requestAnimationFrame(pas); };
+  G.vol = requestAnimationFrame(pas);
+}
+/* un pays choisi dans le menu alors qu'il n'est pas à l'écran : le globe tourne jusqu'à lui */
+function montrer(id) {
+  const t = TERRES.find(x => x.id === id && x.dispo); if (!t) return;
+  const e = projeter(t.c), droite = $("fiche").getBoundingClientRect().left - $("bandeau").getBoundingClientRect().left;
+  if (e.z > .3 && e.x > 60 && e.x < droite - 60 && e.y > 40 && e.y < G.H - 120 && G.k >= .5) return;
+  voler({ lon: t.lon, lat: t.lat + 1.5, k: 1 });
+}
+svgCarte.addEventListener("pointerdown", e => { if (e.button) return; cancelAnimationFrame(G.vol); G.prise = { x: e.clientX, y: e.clientY, lon: G.lon, lat: G.lat }; G.glisse = false; });
+addEventListener("pointermove", e => { const p = G.prise; if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y;
+  if (!G.glisse && Math.hypot(dx, dy) < 4) return;
+  G.glisse = true; svgCarte.classList.add("prise"); $("bulle").style.display = "none";
+  const R = G.R0*G.k; G.lat = Math.max(-75, Math.min(80, p.lat + dy/R/RAD)); G.lon = p.lon - dx/R/RAD/Math.max(.35, Math.cos(G.lat*RAD)); demander(); });
+const lacher = () => { if (!G.prise) return; G.prise = null; svgCarte.classList.remove("prise"); setTimeout(() => { G.glisse = false; }, 0); };
+addEventListener("pointerup", lacher); addEventListener("pointercancel", lacher);
+/* la molette seule fait défiler la page ; le pincement du pavé tactile (ou Ctrl + molette) zoome */
+svgCarte.addEventListener("wheel", e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); cancelAnimationFrame(G.vol);
+  G.k = Math.min(G.kmax, Math.max(G.kmin, G.k*Math.exp(-e.deltaY*.012))); demander(); }, { passive: false });
+svgCarte.addEventListener("dblclick", e => { if (!e.target.closest("path.dispo")) voler({ lon: G.lon, lat: G.lat, k: G.k*1.6 }, 300); });
+mesurer();
+function fiche(t) {
+  const p = PAYS[E.pays], d = D[E.pays]; window.__F = t;
+  $("fiche").innerHTML = '<div class="f-tete"><span class="drap">'+drap(E.pays)+'</span><span class="f-nom">'+p.nom+'</span><span class="f-cible">'+esc(cible())+'<br>'+nb(E.n)+' interviews</span></div>'
+    + '<table><tr><th>Age</th><th>Men</th><th>Women</th><th>Total</th></tr>'
+    + t.lignes.map((l,i) => '<tr><td>'+esc(l[0])+'</td>'+[1,2,3].map(j => '<td><span class="q" tabindex="0" data-calc="fiche|'+i+'|'+j+'">'+nb(l[j])+'</span></td>').join("")+'</tr>').join("")
+    + '<tr class="tot"><td>Total</td><td>'+nb(t.total[1])+'</td><td>'+nb(t.total[2])+'</td><td>'+nb(t.total[3])+'</td></tr></table>'
+    + '<p class="f-src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.500-4.100-1.800-7-5.200-7-9.500V6z"/><path d="M8.800 12.200l2.300 2.300 4.200-4.500"/></svg>'
+    + '<span>'+p.inst+', '+esc(p.date)+'. <a href="'+d.pop[1]+'" target="_blank" rel="noopener">Check the source</a></span></p>';
+}
+function rendre() {
+  const P = PAYS[E.pays], Tt = tableaux(true), T = Tt.filter(t => !E.off.has(t.id)); window.__T = T;
+  choisir();
+  /* le tableau posé sur la carte reste en 5 tranches, quel que soit le découpage choisi plus bas : il garde sa taille */
+  const tr0 = E.tranches; E.tranches = "5"; fiche(tableaux(true).find(t => t.id === "age")); E.tranches = tr0;
+  $("pays").value = E.pays; $("b-drap").innerHTML = drap(E.pays);
+  $("t-quotas").innerHTML = "All the quotas, <em>criterion by criterion</em>.";
+  $("chapo").innerHTML = "<b>"+esc(P.nom)+" · "+esc(cible())+" · "+nb(E.n)+" interviews.</b> Target population: "+nb(popu(E.amin,haut()))+" people ("+esc(D[E.pays].ref)+"). Hover over a quota to see the official figure.";
+  $("puces").innerHTML = criteres().map(([k,lab]) => '<button type="button" class="puce" data-crit="'+k+'" aria-pressed="'+!E.off.has(k)+'">'+esc(lab)+'</button>').join("");
+  $("cartes").innerHTML = T.map(t => {
+    if (t.texte) return '<section class="tab" data-id="'+t.id+'"><div class="t-h"><h3>'+esc(t.titre)+'</h3></div><p class="dit" style="margin:0">'+esc(t.texte)+'</p>'
+      +(t.actions && t.actions.length ? '<div class="proches"><span>Closest exact targets:</span>'+t.actions.map(x => '<button type="button" class="copier" data-amin="'+x.amin+'" data-amax="'+x.amax+'">'+esc(nomCible(x.amin,x.amax))+"</button>").join("")+"</div>" : "")
+      +(t.source ? '<p class="source">'+t.source+"</p>" : "")+"</section>";
+    let alerte = false;
+    const enPc = c => parseFloat(String(c).replace(",", ".")) || 0, maxPart = t.total ? Math.max(...t.lignes.map(l => enPc(l[l.length-1]))) : 0;
+    const corps = t.lignes.map((l,i) => "<tr>"+l.map((c,j) => { const petit = t.petites.includes(j) && typeof c === "number" && c < 30; if (petit) alerte = true;
+      const estPc = typeof c === "string" && /%$/.test(c) && j === l.length-1, calc = typeof c === "number" && t.pop && t.pop[i] && t.pop[i][j] != null;
+      const barre = estPc && maxPart ? '<i class="bp"><i style="width:'+Math.max(2, Math.round(100*enPc(c)/maxPart))+'%"></i></i>' : "";
+      return "<td"+(estPc ? ' class="pc"' : "")+">"+barre+(typeof c === "number" ? (calc ? '<span class="q" tabindex="0" data-calc="'+t.id+"|"+i+"|"+j+'">'+nb(c)+"</span>" : nb(c))+(petit ? '<i class="petite" title="Fewer than 30 interviews"></i>' : "") : esc(c))+(j === 0 && t.sous && t.sous[i] ? "<small>"+esc(t.sous[i])+"</small>" : "")+"</td>"; }).join("")+"</tr>").join("");
+    const total = t.total ? '<tr class="total">'+t.total.map(c => "<td>"+(typeof c === "number" ? nb(c) : esc(c))+"</td>").join("")+"</tr>" : "";
+    const choix = t.choix ? '<div class="seg" role="group" aria-label="Breakdown">'+t.choix.options.map(([v,lab]) => '<button type="button" data-choix="'+t.choix.cle+'" data-v="'+v+'" aria-pressed="'+((t.choix.cle === "decoupe" ? t.choix.actif : E.tranches) === v)+'">'+esc(lab)+"</button>").join("")+"</div>" : "";
+    return '<section class="tab" data-id="'+t.id+'"'+(t.large ? ' style="column-span:all"' : "")+'><div class="t-h"><h3>'+esc(t.titre)+'</h3><div class="outils">'+choix+'<button class="copier" type="button" data-copier="'+t.id+'">Copy</button></div></div>'
+      +(t.dit ? '<p class="dit">'+esc(t.dit)+"</p>" : "")
+      +"<table><thead><tr>"+t.entetes.map(e=>"<th>"+esc(e)+"</th>").join("")+"</tr></thead><tbody>"+corps+total+"</tbody></table>"
+      +(alerte ? '<p class="alerte"><i class="petite" style="margin:0 6px 0 0"></i>Fewer than 30 interviews: cell too small to be analyzed on its own.</p>' : "")
+      +'<p class="source">'+t.source+"</p></section>";
+  }).join("");
+  $("chapo-src").innerHTML = "The sources of the tables shown for <b>"+esc(P.nom)+", "+esc(cible())+"</b>. Each link opens the official page.";
+  /* une ligne par source, avec les critères qu'elle nourrit */
+  const S = new Map(), lien = (l, cl) => '<a'+(cl ? ' class="'+cl+'"' : "")+' href="'+l[1]+'" target="_blank" rel="noopener">'+(cl ? esc(l[0]).replace(/(\S+)$/, '<span style="white-space:nowrap">$1<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>') : esc(l[0]))+'</a>';   /* la flèche reste collée au dernier mot */
+  for (const t of T) for (const r of (t.refs || [])) { const o = S.get(r.src[1]+"|"+r.src[0]) || { src: r.src, champs: [], crit: [], liens: new Map() };
+    if (!o.crit.includes(t.titre)) o.crit.push(t.titre); if (r.champ && !o.champs.includes(r.champ)) o.champs.push(r.champ); if (r.lien) o.liens.set(r.lien[1], r.lien); S.set(r.src[1]+"|"+r.src[0], o); }
+  $("liste-src").innerHTML = [...S.values()].map(o => '<div><p>'+lien(o.src, "s-nom")+(o.champs.length ? '<small>Population covered: '+esc(o.champs.join("; "))+'.</small>' : "")+'</p>'
+    +'<p class="s-crit">'+o.crit.map(c => '<span>'+esc(c)+'</span>').join("")+(o.liens.size ? '<small>See also: '+[...o.liens.values()].map(l => lien(l)).join(", ")+'.</small>' : "")+'</p></div>').join("");
+  $("calcul").style.display = "none";
+}
+/* copier */
+function texteTableau(t, sep) {
+  if (t.texte) return t.titre+"\n"+t.texte+(t.source ? "\n"+t.source.replace(/<[^>]+>/g,"") : "");
+  const cell = c => typeof c === "number" ? String(c) : String(c).replace(/ | /g," ");
+  const L = [t.titre, t.entetes.join(sep), ...t.lignes.map((l,i) => l.map((c,j) => cell(c)+(j === 0 && t.sous && t.sous[i] ? " ("+t.sous[i]+")" : "")).join(sep))];
+  if (t.total) L.push(t.total.map(cell).join(sep));
+  L.push(t.source.replace(/<[^>]+>/g,"")); return L.join("\n");
+}
+function dire(m) { const t = $("toast"); t.textContent = m; t.classList.add("vu"); clearTimeout(dire.t); dire.t = setTimeout(()=>t.classList.remove("vu"), 1800); }
+async function copier(txt) {
+  try { await navigator.clipboard.writeText(txt); } catch (e) { const a = document.createElement("textarea"); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
+  dire("Copied: paste into Excel or your brief");
+}
+/* le chiffre officiel derrière un quota */
+function calcul(el) {
+  const [id, i, j] = el.dataset.calc.split("|"), t = id === "fiche" ? window.__F : (window.__T || []).find(x => x.id === id); if (!t || !t.pop || !t.pop[+i]) return "";
+  const l = t.lignes[+i], v = t.pop[+i][+j], part = v/t.popTot;
+  const p2 = x => (100*x).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2})+"%", d1 = x => x.toLocaleString("en-US", {minimumFractionDigits:1, maximumFractionDigits:1});
+  const qui = t.id === "age" ? ["", "Men", "Women", "Men and women"][+j]+" · "+l[0] : l[0];
+  const officiel = t.unite === "pct" ? '<p class="c-n"><b>'+p2(part)+'</b> of the target</p><p>Percentage published as is by the source, for '+esc(cible())+'.</p>'
+    : t.unite === "mille" ? '<p class="c-n"><b>'+d1(v)+'</b> thousand people</p><p>out of '+d1(t.popTot)+' thousand in the target ('+esc(cible())+'), i.e. '+p2(part)+'.</p>'
+    : '<p class="c-n"><b>'+nb(v)+'</b> people</p><p>out of '+nb(t.popTot)+' in the target ('+esc(cible())+'), i.e. '+p2(part)+'.</p>';
+  return '<p class="c-qui">'+esc(qui)+'</p>'+officiel
+    +'<p class="c-eq">'+p2(part)+' of '+nb(E.n)+' interviews = '+d1(part*E.n)+'. Quota: <b>'+nb(l[+j])+'</b>.</p>'
+    +'<p class="c-src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.300-2.900 7.700-7 9.500-4.100-1.800-7-5.200-7-9.500V6z"/><path d="M8.800 12.200l2.300 2.300 4.200-4.500"/></svg><span>'+esc(t.refs[0].src[0])+'</span></p>';
+}
+function montrerCalcul(el) {
+  const c = $("calcul"), h = el && calcul(el); document.querySelectorAll(".q.vu").forEach(x => x.classList.remove("vu"));
+  if (!h) { c.style.display = "none"; return; }
+  c.innerHTML = h; c.style.display = "block"; el.classList.add("vu");
+  const r = el.getBoundingClientRect(), b = c.getBoundingClientRect(), x = Math.min(innerWidth - b.width - 12, Math.max(12, r.left + r.width/2 - b.width/2));
+  const f = el.closest("#fiche");   /* sur le tableau de la carte, l'encadré se pose à gauche du tableau : il ne cache ni le pays ni les chiffres */
+  if (f && innerWidth > 900) { c.style.left = (f.getBoundingClientRect().left - b.width - 16)+"px"; c.style.top = Math.max(8, Math.min(innerHeight - b.height - 8, r.top + r.height/2 - b.height/2))+"px"; return; }
+  c.style.left = x+"px"; c.style.top = (r.top - b.height - 10 > 8 ? r.top - b.height - 10 : r.bottom + 10)+"px";
+}
+document.addEventListener("mouseover", e => { const q = e.target.closest && e.target.closest("[data-calc]"); if (q) montrerCalcul(q); else if ($("calcul").style.display === "block" && !document.activeElement.matches("[data-calc]")) montrerCalcul(null); });
+document.addEventListener("focusin", e => { if (e.target.matches && e.target.matches("[data-calc]")) montrerCalcul(e.target); });
+document.addEventListener("focusout", e => { if (e.target.matches && e.target.matches("[data-calc]")) montrerCalcul(null); });
+addEventListener("scroll", () => montrerCalcul(null), { passive: true });
+/* ================= le fichier à emporter ================= */
+const sansBalise = h => String(h).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+const sansInsecable = v => String(v == null ? "" : v).replace(/[  ]/g, " ");
+const nomFichier = ext => "quotas-" + (PAYS[E.pays].nom + "-" + cible() + "-" + E.n).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "") + "." + ext;
+function enregistrer(blob, nom) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+/* les lignes du fichier : chaque tableau affiché, sa source et ses liens. Une cellule = un texte, un nombre, ou { v, g (gras), p (pourcentage) } */
+function lignesFichier() {
+  const L = [[{ v: "Representative quotas · " + PAYS[E.pays].nom + " · " + cible() + " · " + E.n + " interviews", g: 1 }],
+    ["Target population: " + nb(popu(E.amin, haut())) + " people (" + D[E.pays].ref + ")."],
+    ["Made with Quotas à la carte, presented by mazeo: https://www.mazeo.co/en/representative-quotas"], []];
+  for (const t of window.__T) {
+    L.push([{ v: t.titre, g: 1 }]);
+    if (t.texte) L.push([t.texte]);
+    else {
+      if (t.dit) L.push([t.dit]);
+      L.push(t.entetes.map(e => ({ v: e, g: 1 })));
+      t.lignes.forEach((l, i) => L.push(l.map((c, j) => typeof c === "string" && /%$/.test(c) && j === l.length-1 ? { v: Math.round(parseFloat(c.replace(",", "."))*10)/1000, p: 1 } : j === 0 && t.sous && t.sous[i] ? c + " (" + t.sous[i] + ")" : c)));
+      if (t.total) L.push(t.total.map(c => typeof c === "string" && /%$/.test(c) ? { v: 1, p: 1, g: 1 } : { v: c, g: 1 }));
+    }
+    if (t.source) L.push([sansBalise(t.source)]);
+    const liens = new Map(); for (const r of (t.refs || [])) { liens.set(r.src[1], r.src[0]); if (r.lien) liens.set(r.lien[1], r.lien[0]); }
+    for (const [url, nom] of liens) L.push(["Link · " + nom + " : " + url]);
+    L.push([]);
+  }
+  return L;
+}
+function fichierCSV() {
+  const cell = c => { const v = c && typeof c === "object" ? (c.p ? (100*c.v).toLocaleString("en-US", {minimumFractionDigits:1, maximumFractionDigits:1}) + "%" : c.v) : c, s = sansInsecable(v); return /[,"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  return new Blob(["﻿" + lignesFichier().map(l => l.map(cell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+}
+/* Un fichier Excel est une archive de quelques fichiers de texte. On l'écrit ici, sans bibliothèque : une archive sans compression. */
+function fichierExcel() {
+  const x = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const col = j => String.fromCharCode(65 + j);
+  const feuille = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="46" customWidth="1"/><col min="2" max="8" width="20" customWidth="1"/></cols><sheetData>'
+    + lignesFichier().map((l, i) => '<row r="' + (i+1) + '">' + l.map((c, j) => { const o = c && typeof c === "object" ? c : { v: c }, r = ' r="' + col(j) + (i+1) + '"';
+        if (typeof o.v === "number") return '<c' + r + ' s="' + (o.p ? (o.g ? 5 : 4) : (o.g ? 3 : 2)) + '"><v>' + o.v + '</v></c>';
+        return '<c' + r + ' t="inlineStr"' + (o.g ? ' s="1"' : "") + '><is><t xml:space="preserve">' + x(sansInsecable(o.v)) + '</t></is></c>'; }).join("") + '</row>').join("")
+    + '</sheetData></worksheet>';
+  const F = [
+    ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ["xl/workbook.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Quotas" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ["xl/_rels/workbook.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    /* les styles : 0 texte, 1 texte gras, 2 nombre, 3 nombre gras, 4 pourcentage, 5 pourcentage gras */
+    ["xl/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.0%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="3" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+    ["xl/worksheets/sheet1.xml", feuille] ];
+  /* l'archive : chaque fichier tel quel, précédé de son en-tête, puis le sommaire */
+  const TABLE = fichierExcel.t || (fichierExcel.t = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; }));
+  const crc = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = TABLE[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const enc = new TextEncoder(), morceaux = [], sommaire = []; let pos = 0;
+  const u16 = v => [v & 255, (v >>> 8) & 255], u32 = v => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  for (const [nom, texte] of F) {
+    const n = enc.encode(nom), d = enc.encode(texte), c = crc(d);
+    const tete = new Uint8Array([0x50, 0x4B, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(n.length), ...u16(0)]);
+    sommaire.push(new Uint8Array([0x50, 0x4B, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(n.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(pos)]), n);
+    morceaux.push(tete, n, d); pos += tete.length + n.length + d.length;
+  }
+  const taille = sommaire.reduce((a, b) => a + b.length, 0);
+  morceaux.push(...sommaire, new Uint8Array([0x50, 0x4B, 5, 6, ...u16(0), ...u16(0), ...u16(F.length), ...u16(F.length), ...u32(taille), ...u32(pos), ...u16(0)]));
+  return new Blob(morceaux, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+function telecharger(format) { format === "CSV" ? enregistrer(fichierCSV(), nomFichier("csv")) : enregistrer(fichierExcel(), nomFichier("xlsx")); dire("File downloaded"); }
+
+/* ================= la porte : l'adresse contre le fichier, une seule fois par navigateur =================
+   L'adresse part à la fonction content-signup de mazeo, type « ressources » (le type qui existe aujourd'hui) :
+   le visiteur reçoit le mail « C'est noté : les prochaines ressources de mazeo », et la porte le lui dit. */
+const EMAIL_URL = "https://sumzzdcvwsvehlksrzkh.supabase.co/functions/v1/content-signup", CLE_EMAIL = "mz_quotas_email";
+const dejaDonne = () => { try { return localStorage.getItem(CLE_EMAIL) === "1"; } catch (e) { return false; } };
+const fermerPorte = () => $("voile").classList.remove("vu");
+function porte(format) {
+  if (format) E.format = format;
+  const connu = dejaDonne();
+  $("po-titre").innerHTML = connu ? "Download your <em>quotas</em>." : "Get your <em>quotas</em>.";
+  $("po-quoi").innerHTML = "<b>"+esc(PAYS[E.pays].nom)+" · "+esc(cible())+" · "+nb(E.n)+" interviews.</b> The file contains every table, its source and its link.";
+  document.querySelectorAll("#porte [data-format]").forEach(b => b.setAttribute("aria-pressed", b.dataset.format === E.format));
+  $("po-email").hidden = connu; $("po-case").hidden = connu;
+  $("po-go").textContent = "Download the " + E.format + " file"; $("po-note").className = "";
+  $("po-note").textContent = connu ? "The file downloads right away." : "The file downloads right away. An email will let you know about mazeo's next resources.";
+  $("voile").classList.add("vu"); (connu ? $("po-go") : $("po-email")).focus();
+}
+$("porte").addEventListener("submit", e => {
+  e.preventDefault();
+  const note = $("po-note"), go = $("po-go"), v = $("po-email").value.trim();
+  if (dejaDonne()) { telecharger(E.format); fermerPorte(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { note.className = "err"; note.textContent = "Enter a valid email address."; return; }
+  go.disabled = true; note.className = ""; note.textContent = "Sending…";
+  fetch(EMAIL_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "ressources", email: v, lang: "en", news: $("po-news").checked, page: location.href, salons: [] }) })
+    .then(r => { if (!r.ok) throw new Error(String(r.status)); try { localStorage.setItem(CLE_EMAIL, "1"); } catch (x) {} $("po-email").value = ""; telecharger(E.format); fermerPorte(); })
+    .catch(() => { note.className = "err"; note.textContent = "Sending failed. Please try again in a moment."; })
+    .then(() => { go.disabled = false; });
+});
+
+/* ================= « Partager » : le menu du Grand Quiz ================= */
+const PAGE_URL = "https://www.mazeo.co/en/representative-quotas", PARTAGE = "Representative quotas for each country, calculated from official figures.";
+const ICONS = {
+  "in": '<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+  wa: '<svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.9 9.88M20.47 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.94L0 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>',
+  link: '<svg viewBox="0 0 24 24"><path d="M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 1 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z"/></svg>'
+};
+{ const u = encodeURIComponent(PAGE_URL), tx = encodeURIComponent(PARTAGE + " " + PAGE_URL);
+  const liens = [["in", "LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + u], ["wa", "WhatsApp", "https://wa.me/?text=" + tx],
+    ["x", "X", "https://twitter.com/intent/tweet?text=" + encodeURIComponent(PARTAGE) + "&url=" + u], ["mail", "Email", "mailto:?subject=" + encodeURIComponent("Quotas à la carte: representative quotas, country by country") + "&body=" + tx]];
+  $("share-menu").innerHTML = liens.map(l => '<a href="'+l[2]+'" target="_blank" rel="noopener"><i class="i-'+l[0]+'">'+ICONS[l[0]]+'</i>'+l[1]+'</a>').join("") + '<button type="button" id="copy"><i class="i-link">'+ICONS.link+'</i><span>Copy link</span></button>';
+  $("copy").onclick = e => { const lab = e.currentTarget.lastChild; try { navigator.clipboard.writeText(PAGE_URL).then(() => { lab.textContent = "Link copied"; }, () => { lab.textContent = PAGE_URL; }); } catch (x) { lab.textContent = PAGE_URL; } };
+  $("share").onclick = e => { e.stopPropagation(); const m = $("share-menu"); m.hidden = !m.hidden; $("share").setAttribute("aria-expanded", String(!m.hidden)); };
+  document.addEventListener("click", e => { if (!e.target.closest(".share")) { $("share-menu").hidden = true; $("share").setAttribute("aria-expanded", "false"); } }); }
+
+/* ================= la mise en place ================= */
+$("pays").innerHTML = Object.entries(PAYS).map(([k,p]) => '<option value="'+k+'">'+p.nom+'</option>').join("");
+$("amin").innerHTML = AGES_MIN.map(a => '<option value="'+a+'"'+(a === E.amin ? " selected" : "")+">"+a+"</option>").join("");
+function optionsMax() { $("amax").innerHTML = AGES_MAX.filter(a => !a || a > E.amin+3).map(a => '<option value="'+a+'"'+(a === E.amax ? " selected" : "")+">"+(a ? a : "no limit")+"</option>").join(""); E.amax = +$("amax").value; }
+optionsMax();
+$("pays").addEventListener("change", e => { E.pays = e.target.value; rendre(); montrer(E.pays); });
+$("n").addEventListener("input", e => { const v = Math.floor(+e.target.value); if (v >= 1 && v <= 100000) { E.n = v; rendre(); } });
+$("amin").addEventListener("change", e => { E.amin = +e.target.value; optionsMax(); rendre(); });
+$("amax").addEventListener("change", e => { E.amax = +e.target.value; rendre(); });
+document.addEventListener("click", e => {
+  const c = e.target.closest ? e.target : null; if (!c) return;
+  const pa = c.closest("path.dispo, .balise"); if (pa) { if (!G.glisse) { E.pays = pa.dataset.id; rendre(); } return; }
+  const zo = c.closest("[data-zoom]"); if (zo) { +zo.dataset.zoom ? voler({ lon: G.lon, lat: G.lat, k: G.k*zo.dataset.zoom }, 280) : voler(ACCUEIL); return; }
+  const cr = c.closest("[data-crit]"); if (cr) { E.off.has(cr.dataset.crit) ? E.off.delete(cr.dataset.crit) : E.off.add(cr.dataset.crit); rendre(); return; }
+  const pr = c.closest("[data-amin]"); if (pr) { E.amin = +pr.dataset.amin; E.amax = +pr.dataset.amax; $("amin").value = E.amin; optionsMax(); rendre(); return; }
+  const ch = c.closest("[data-choix]"); if (ch) { if (ch.dataset.choix === "decoupe") E.decoupe[E.pays] = ch.dataset.v; else E.tranches = ch.dataset.v; rendre(); return; }
+  const k = c.closest("[data-copier]"); if (k) { copier(texteTableau(window.__T.find(t => t.id === k.dataset.copier), "\t")); return; }
+  const po = c.closest("[data-porte]"); if (po) { po.dataset.porte && dejaDonne() ? telecharger(po.dataset.porte) : porte(po.dataset.porte); return; }
+  const fo = c.closest("[data-format]"); if (fo) { porte(fo.dataset.format); return; }
+  if (c === $("voile") || c === $("po-non")) fermerPorte();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") fermerPorte();
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("path.dispo")) { e.preventDefault(); E.pays = e.target.dataset.id; rendre(); } });
+document.addEventListener("mousemove", e => { const p = e.target.closest && e.target.closest("#carte path.p, #carte .balise"), b = $("bulle"), loin = G.R0*G.k <= 620;
+  if (!p || G.prise || (p.dataset.id in PAYS && !loin)) { b.style.display = "none"; return; }   /* de près, un pays disponible porte déjà son nom sur la carte */
+  b.innerHTML = esc(p.dataset.id in PAYS ? PAYS[p.dataset.id].nom : p.dataset.nom) + (p.dataset.id in PAYS ? "" : " <span>· not available yet</span>"); b.style.display = "block"; b.style.left = e.clientX+"px"; b.style.top = e.clientY+"px"; });
+const zone = document.querySelector(".barre-zone"); const coller = () => zone.classList.toggle("colle", innerWidth > 900 && zone.getBoundingClientRect().top <= 0);
+addEventListener("scroll", coller, { passive: true }); addEventListener("resize", () => { mesurer(); demander(); coller(); }); document.fonts && document.fonts.ready.then(demander);
+rendre();
+</script>
+</body>
+</html>
