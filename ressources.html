@@ -324,7 +324,7 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 .g-onglets button.on .nb { background: var(--ink); color: #fff; }
 .g-maj { margin-left: auto; padding-bottom: 13px; font-size: 13.5px; color: var(--meta); white-space: nowrap; }
 .galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 274px; gap: 22px; padding-top: 34px; padding-bottom: 104px;
-  grid-template-areas: "aca aca vil vil" "aca aca pit qui" "film film sal sal" "film film da bou" "shop shop shop shop"; }
+  grid-template-areas: "aca aca vil vil" "aca aca pit qui" "film film sal sal" "film film da bou" "quo quo shop shop"; }
 .t-growth-academy { grid-area: aca; } .t-village { grid-area: vil; } .t-pitch { grid-area: pit; } .t-quiz { grid-area: qui; }
 .t-film { grid-area: film; } .t-rencontres { grid-area: sal; } .t-dernier-appel { grid-area: da; } .t-bourse { grid-area: bou; }
 .tuile { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; color: var(--ink); transition: transform .2s, box-shadow .2s; }
@@ -389,6 +389,12 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 .galerie.filtre .t-growth-academy .t-leg { flex: 1; justify-content: center; border-top: 0; padding: 30px 40px 30px 36px; }
 .galerie.filtre .t-growth-academy .visual { height: auto; min-height: 280px; }
 .galerie.filtre .t-growth-academy .t-cta { margin-top: 18px; padding-top: 0; }
+/* Quotas à la carte (11/12/2026) : le nom posé sur la carte, à gauche de l'insight shop. */
+.t-quotas { grid-area: quo; }
+.visual.qo { background: #F3F5F8; }
+.visual.qo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* à côté des quotas, l'insight shop n'a plus que deux colonnes : deux produits entiers, pas un troisième coupé */
+@media (min-width: 1101px) { .galerie:not(.filtre) .t-shop .sh-p img:nth-last-child(n+3) { display: none; } }
 /* insight shop (07/12/2026) : une bande verte en bas de la mosaïque, famille « Faire vivre le secteur ». */
 .t-shop { grid-area: shop; }
 .visual.sh { display: flex; align-items: center; gap: 28px; padding: 0 30px; background: #00EF8B; border-bottom: 0; }
@@ -406,7 +412,7 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 @keyframes g-entre { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .galerie.filtre .tuile { animation: none; } .tuile, .tuile:hover { transform: none; transition: none; } }
 @media (max-width: 1100px) {
-  .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "aca aca" "aca aca" "vil vil" "pit qui" "film film" "film film" "sal sal" "da bou" "shop shop"; }
+  .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "aca aca" "aca aca" "vil vil" "pit qui" "film film" "film film" "sal sal" "da bou" "quo quo" "shop shop"; }
   .galerie.filtre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
@@ -452,12 +458,12 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
     <h1>Le hub des études de marché</h1>
     <p class="g-sous">mazeo a cartographié tout le secteur des études. Ce hub réunit ce que nous faisons pour le secteur. De quoi mieux prospecter, connaître le secteur, trouver des opportunités. Et le faire vivre.</p>
     <div class="g-onglets" role="group" aria-label="Familles de ressources">
-      <button type="button" class="on" data-f="tout" aria-pressed="true">Tout <span class="nb">9</span></button>
+      <button type="button" class="on" data-f="tout" aria-pressed="true">Tout <span class="nb">10</span></button>
       <button type="button" data-f="prospecter" aria-pressed="false">Mieux prospecter <span class="nb">1</span></button>
       <button type="button" data-f="secteur" aria-pressed="false">Connaître le secteur <span class="nb">4</span></button>
       <button type="button" data-f="opportunites" aria-pressed="false">Trouver des opportunités <span class="nb">3</span></button>
-      <button type="button" data-f="vivre" aria-pressed="false">Faire vivre le secteur <span class="nb">1</span></button>
-      <span class="g-maj">Mises à jour le 7 décembre 2026</span>
+      <button type="button" data-f="vivre" aria-pressed="false">Faire vivre le secteur <span class="nb">2</span></button>
+      <span class="g-maj">Mises à jour le 11 décembre 2026</span>
     </div>
   </section>
 
@@ -519,6 +525,10 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
             <p class="sub">Qui recrute dans le market research</p>
           </div>
       <div class="t-leg"><span class="t-fam">Trouver des opportunités</span><b>La Bourse de l'emploi insight</b><p class="t-court">Les offres d'emploi du market research et de l'insight en France, vérifiées chaque jour.</p><p class="t-long">Les annonces de recrutement du market research et de l'insight en France, chez les instituts et les annonceurs. Relevées sur tous les job boards français, vérifiées chaque jour.</p><ul class="facts t-faits"><li>Vérifiées chaque jour</li><li>France</li><li>Un email par mois</li></ul><span class="t-cta">Voir les annonces <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="t-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+    <a class="tuile t-quotas" data-f="vivre" href="/quotas-representatifs">
+      <div class="visual qo"><img src="/assets/quotas/tuile.jpg" width="1280" height="400" alt="Quotas à la carte, présenté par mazeo" loading="lazy"></div>
+      <div class="t-leg"><span class="t-fam">Faire vivre le secteur</span><b>Quotas à la carte</b><p class="t-court">Les quotas représentatifs de chaque pays, calculés sur les chiffres officiels.</p><p class="t-long">Les quotas d'un échantillon représentatif en France, en Belgique et en Suisse&nbsp;: âge, sexe, région et plus. Calculés sur les chiffres officiels, chaque source en lien.</p><ul class="facts t-faits"><li>3 pays</li><li>Chiffres officiels</li><li>Excel et CSV</li></ul><span class="t-cta">Voir les quotas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="t-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
     <a class="tuile t-shop" data-f="vivre" href="/insight-shop">
       <div class="visual sh" aria-hidden="true">
