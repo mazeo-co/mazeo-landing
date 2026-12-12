@@ -99,6 +99,12 @@ h1 { font-family: var(--font); font-weight: 400; font-size: 17.5px; line-height:
 .zoom button + button { border-top: 1px solid var(--line-2); }
 .zoom button:hover { background: var(--soft); }
 .zoom svg { width: 16px; height: 16px; }
+.vues { position: absolute; left: 76px; top: 22px; display: flex; gap: 6px; }
+.vues button { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 6px 18px rgba(16, 24, 40, .08); }
+.vues button:hover { background: var(--soft); }
+.vues button span { font-size: 12.5px; font-weight: 700; color: var(--blue); background: #E8F2FF; border-radius: 999px; padding: 1px 7px; }
+.vues button.actif { background: var(--ink); border-color: var(--ink); color: #fff; }
+.vues button.actif span { background: rgba(255, 255, 255, .16); color: #fff; }
 .legende { position: absolute; left: 28px; bottom: 22px; display: grid; gap: 5px; font-size: 12.5px; color: var(--meta); pointer-events: none; }
 .legende i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; background: #CFE4FF; border: 1.2px solid var(--blue); }
 .legende i.non { background: #E4E8EE; border-color: #E4E8EE; }
@@ -284,6 +290,7 @@ h2 em { font-style: italic; color: var(--blue); }
   .carte { position: relative; height: 330px; background: #F3F5F8; overflow: hidden; }
   .trait, .legende, .fiche::before { display: none; }
   .zoom { left: 12px; top: 12px; }
+  .vues { left: 12px; right: 12px; top: auto; bottom: 12px; justify-content: center; gap: 5px; } .vues button { height: 32px; padding: 0 10px; font-size: 12.5px; flex: none; } .vues button span { display: none; }
   .fiche { position: relative; right: auto; top: auto; width: auto; margin: 14px 14px 16px; box-shadow: none; }
   .barre-zone { position: static; height: auto; margin: 0 14px 6px; display: block; pointer-events: auto; }
   .barre { flex-wrap: wrap; gap: 12px 0; padding: 14px 8px; box-shadow: none; }
@@ -321,6 +328,11 @@ h2 em { font-style: italic; color: var(--blue); }
       <button type="button" data-zoom="1.6" aria-label="Zoomer" title="Zoomer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       <button type="button" data-zoom="0.625" aria-label="Dézoomer" title="Dézoomer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
       <button type="button" data-zoom="0" aria-label="Revenir à l'Europe" title="Revenir à l'Europe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4"/></svg></button>
+    </div>
+    <div class="vues" id="vues" role="group" aria-label="Aller à un continent">
+      <button type="button" data-vue="eu" class="actif">Europe <span></span></button>
+      <button type="button" data-vue="an">Amérique du Nord <span></span></button>
+      <button type="button" data-vue="as">Amérique du Sud <span></span></button>
     </div>
     <p class="legende"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Faites glisser le globe pour explorer</span><span><i></i>Disponible : cliquez sur le pays</span><span><i class="non"></i>Pas encore disponible : <button type="button" class="leg-dem" data-demande="">le demander</button></span></p>
     <aside class="fiche" id="fiche" aria-live="polite"></aside>
@@ -636,6 +648,13 @@ function choisir() {
   for (const t of TERRES) if (t.dispo) { const c = t.id === E.pays; t.el.classList.toggle("choisi", c); t.nomEl.classList.toggle("choisi", c); t.balise.classList.toggle("choisi", c); if (c) { gTerres.appendChild(t.el); gBalises.appendChild(t.balise); } }
   demander();
 }
+/* les trois continents couverts : un bouton par continent fait tourner le globe, avec le nombre de pays disponibles */
+const VUES = { eu: ACCUEIL, an: { lon: -98, lat: 44, k: .3 }, as: { lon: -62, lat: -21, k: .25 } };
+const continent = t => t.lon > -30 ? "eu" : t.lat > 13 ? "an" : "as";
+function vueActive(v) { for (const b of document.querySelectorAll("[data-vue]")) b.classList.toggle("actif", b.dataset.vue === v); }
+function compterVues() { const n = { eu: new Set(), an: new Set(), as: new Set() };
+  for (const t of TERRES) if (t.dispo) n[continent(t)].add(t.id);
+  for (const b of document.querySelectorAll("[data-vue]")) b.querySelector("span").textContent = n[b.dataset.vue].size; }
 /* déplacer la vue en douceur */
 function voler(but, ms) {
   cancelAnimationFrame(G.vol); const de = { lon: G.lon, lat: G.lat, k: G.k }, t0 = performance.now(), dl = ((but.lon - de.lon) % 360 + 540) % 360 - 180;
@@ -649,13 +668,14 @@ function voler(but, ms) {
 function montrer(id) {
   const t = TERRES.find(x => x.id === id && x.dispo); if (!t) return;
   const e = projeter(t.c), droite = $("fiche").getBoundingClientRect().left - $("bandeau").getBoundingClientRect().left;
+  vueActive(continent(t));
   if (e.z > .3 && e.x > 60 && e.x < droite - 60 && e.y > 40 && e.y < G.H - 120 && G.k >= .5) return;
   voler({ lon: t.lon, lat: t.lat + 1.5, k: 1 });
 }
 svgCarte.addEventListener("pointerdown", e => { if (e.button) return; cancelAnimationFrame(G.vol); G.prise = { x: e.clientX, y: e.clientY, lon: G.lon, lat: G.lat }; G.glisse = false; });
 addEventListener("pointermove", e => { const p = G.prise; if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y;
   if (!G.glisse && Math.hypot(dx, dy) < 4) return;
-  G.glisse = true; svgCarte.classList.add("prise"); $("bulle").style.display = "none";
+  G.glisse = true; vueActive(""); svgCarte.classList.add("prise"); $("bulle").style.display = "none";
   const R = G.R0*G.k; G.lat = Math.max(-75, Math.min(80, p.lat + dy/R/RAD)); G.lon = p.lon - dx/R/RAD/Math.max(.35, Math.cos(G.lat*RAD)); demander(); });
 const lacher = () => { if (!G.prise) return; G.prise = null; svgCarte.classList.remove("prise"); setTimeout(() => { G.glisse = false; }, 0); };
 addEventListener("pointerup", lacher); addEventListener("pointercancel", lacher);
@@ -895,7 +915,8 @@ document.addEventListener("click", e => {
   const gris = c.closest("#carte path.p"); if (gris && !G.glisse && DEMANDABLES.some(x => x[0] === gris.dataset.id)) { demande(gris.dataset.id); return; }
   const dm = c.closest("[data-demande]"); if (dm) { demande(dm.dataset.demande); return; }
   if (c === $("voile-d") || c === $("de-non")) { $("voile-d").classList.remove("vu"); return; }
-  const zo = c.closest("[data-zoom]"); if (zo) { +zo.dataset.zoom ? voler({ lon: G.lon, lat: G.lat, k: G.k*zo.dataset.zoom }, 280) : voler(ACCUEIL); return; }
+  const vu = c.closest("[data-vue]"); if (vu) { vueActive(vu.dataset.vue); voler(VUES[vu.dataset.vue], 900); return; }
+  const zo = c.closest("[data-zoom]"); if (zo) { +zo.dataset.zoom ? voler({ lon: G.lon, lat: G.lat, k: G.k*zo.dataset.zoom }, 280) : (vueActive("eu"), voler(ACCUEIL)); return; }
   const cr = c.closest("[data-crit]"); if (cr) { E.off.has(cr.dataset.crit) ? E.off.delete(cr.dataset.crit) : E.off.add(cr.dataset.crit); rendre(); return; }
   const pr = c.closest("[data-amin]"); if (pr) { E.amin = +pr.dataset.amin; E.amax = +pr.dataset.amax; $("amin").value = E.amin; optionsMax(); rendre(); return; }
   const ch = c.closest("[data-choix]"); if (ch) { if (ch.dataset.choix === "decoupe") E.decoupe[E.pays] = ch.dataset.v; else if (ch.dataset.choix.startsWith("alt:")) E.alt[ch.dataset.choix.slice(4)] = ch.dataset.v; else E.tranches = ch.dataset.v; rendre(); return; }
@@ -917,7 +938,7 @@ addEventListener("scroll", coller, { passive: true }); addEventListener("resize"
   const q = repartir(parts, 1000), tot = parts.reduce((x, y) => x + y, 0);
   $("ex-p").textContent = pc((parts[0] + parts[1]) / tot); $("ex-q").textContent = String(q[0] + q[1]);
 }
-rendre();
+rendre(); compterVues();
 </script>
 </body>
 </html>
