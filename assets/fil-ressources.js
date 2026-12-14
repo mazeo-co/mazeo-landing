@@ -44,6 +44,8 @@
       nom: ['Dernier appel', 'Dernier appel'] },
     { re: /^\/bourse-emploi$|^\/en\/insight-jobs$/, fam: ['opportunites', 'opportunities'],
       nom: ["La Bourse de l'emploi insight", 'The insight job board'] },
+    // NatRep (d'abord « Quotas à la carte », renommé le 11/12/2026) : le même nom dans les deux langues
+    { re: /^\/quotas-representatifs$|^\/en\/representative-quotas$/, fam: ['vivre', 'life'], nom: ['NatRep', 'NatRep'] },
     // la boutique : pas de famille, elle n'est pas dans le sommaire des ressources
     { re: /^\/(en\/)?insight-shop$/, fam: ['vivre', 'life'], nom: ['insight shop', 'insight shop'] }
   ];
