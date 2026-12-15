@@ -191,11 +191,23 @@ h2 em { font-style: italic; color: var(--blue); }
 .puce::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #C4CAD4; }
 .puce[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
 .puce[aria-pressed="true"]::before { background: var(--blue); border-color: var(--blue); }
+/* les quotas croisés : deux critères à la fois, au choix */
+.croiser { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 9px; margin-top: 16px; font-size: 14px; color: var(--meta); }
+.croiser b { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--meta); margin-right: 3px; }
+.croiser select { appearance: none; -webkit-appearance: none; border: 1px solid var(--ink); border-radius: 999px; padding: 6px 30px 6px 13px; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236B7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 9px; }
+.croiser select:disabled { border-color: var(--line); color: var(--meta); cursor: default; opacity: 1; }
+.croiser small { flex-basis: 100%; font-size: 13px; line-height: 1.45; }
+.glisse { overflow-x: auto; }
+/* un tableau croisé choisi par le visiteur : les outils passent sous un titre long, et le point orange a sa gouttière pour que les chiffres restent alignés */
+.tab.cx .t-h { flex-wrap: wrap; } .tab.cx .outils { margin-left: auto; } .tab.cx .seg button { white-space: nowrap; }
+.tab.cx td.c, .tab.cx th.c { position: relative; padding-right: 13px; }
+.tab.cx td.c .petite { position: absolute; right: 0; top: 15px; margin: 0; }
 .grille { columns: 2; column-gap: 24px; margin-top: 26px; }
 .tab { break-inside: avoid; margin: 0 0 24px; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px 18px; background: #fff; }
 .tab .t-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .tab h3 { font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -0.03em; color: var(--ink); }
-.tab .outils { display: flex; align-items: center; gap: 8px; }
+.tab .outils { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
 .seg button { border: 0; background: transparent; border-radius: 6px; padding: 3px 9px; font-size: 12.5px; font-weight: 600; color: var(--meta); cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
@@ -365,6 +377,7 @@ h2 em { font-style: italic; color: var(--blue); }
   <h2 id="t-quotas"></h2>
   <p class="chapo" id="chapo"></p>
   <div class="etat" id="puces" role="group" aria-label="Critères affichés"></div>
+  <div class="croiser" role="group" aria-label="Quotas croisés"><b>Quotas croisés</b><span>Croiser</span><select id="cx-a" aria-label="Premier critère croisé"></select><span>avec</span><select id="cx-b" aria-label="Second critère croisé"></select><small id="cx-note"></small></div>
   <div class="grille" id="cartes"></div>
 </section>
 
@@ -373,7 +386,7 @@ h2 em { font-style: italic; color: var(--blue); }
   <div class="local" id="local-src"></div>
   <p class="chapo" id="chapo-src"></p>
   <div class="sources" id="liste-src"></div>
-  <p class="methode"><b>Méthode.</b> Un quota est la part d'un groupe dans la population de la cible, multipliée par le nombre d'interviews. Les arrondis se font aux plus forts restes : le total tombe toujours sur le nombre d'interviews demandé. Un point orange signale une case de moins de 30 interviews, trop petite pour être analysée seule.</p>
+  <p class="methode"><b>Méthode.</b> Un quota est la part d'un groupe dans la population de la cible, multipliée par le nombre d'interviews. Les arrondis se font aux plus forts restes : le total tombe toujours sur le nombre d'interviews demandé. Dans un tableau croisé, une case est la part du groupe dans sa colonne, multipliée par le quota de la colonne ; les cases sont arrondies pour que chaque ligne et chaque colonne retombe sur son quota simple. Un point orange signale une case de moins de 30 interviews, trop petite pour être analysée seule.</p>
 </section>
 
 <section class="bloc" id="methode">
@@ -383,7 +396,7 @@ h2 em { font-style: italic; color: var(--blue); }
     <div><h3>Le principe</h3><p>La méthode des quotas impose à l'échantillon la même répartition que cette population, sur des variables de contrôle.</p></div>
     <div><h3>Les variables de contrôle</h3><p>Elles dépendent du marché et de l'étude. En France, les instituts retiennent le plus souvent le sexe, l'âge, la catégorie socioprofessionnelle, la région et la taille d'agglomération. D'autres pays et d'autres études en retiennent d'autres : la région linguistique en Suisse, le niveau d'études ou la taille du foyer selon le sujet.</p></div>
     <div><h3>Le quota</h3><p>C'est l'effectif à atteindre dans une catégorie. Les 18-24 ans représentent <span id="ex-p">10,3 %</span> des 18 ans et plus en France métropolitaine : sur 1 000 interviews, le quota est de <span id="ex-q">103</span>.</p></div>
-    <div><h3>Simples ou croisés</h3><p>Les quotas sont simples quand chaque variable est contrôlée séparément. Ils sont croisés quand deux variables sont contrôlées ensemble, le sexe et l'âge par exemple.</p></div>
+    <div><h3>Simples ou croisés</h3><p>Les quotas sont simples quand chaque variable est contrôlée séparément. Ils sont croisés quand deux variables sont contrôlées ensemble, le sexe et l'âge par exemple. Cette page croise deux critères à la fois, à choisir au-dessus des tableaux.</p></div>
     <div><h3>Le redressement</h3><p>Des quotas tenus limitent le redressement, c'est-à-dire la pondération appliquée aux réponses après le terrain. Moins l'échantillon s'écarte de la structure cible, plus les résultats sont précis.</p></div>
     <div><h3>La structure de référence</h3><p>C'est celle de la statistique publique : l'office de statistique de chaque pays, comme l'Insee en France ou Destatis en Allemagne. Chaque tableau cite sa source.</p></div>
   </div>
@@ -443,7 +456,7 @@ function aller(id, puis) {
 }
 const AGES_MIN = [15,18,20,25,30,35,40,45,50,55,60,65];
 const AGES_MAX = [24,29,34,39,44,49,54,59,64,69,74,79,0];   // 0 = sans limite
-const E = { pays:"FR", n:1000, amin:18, amax:0, off:new Set(), decoupe:{}, alt:{}, tranches:"5", format:"Excel" };
+const E = { pays:"FR", n:1000, amin:18, amax:0, off:new Set(), decoupe:{}, alt:{}, tranches:"5", format:"Excel", croix:{ a:"age", b:"sexe" } };
 const $ = id => document.getElementById(id);
 const nb = x => Math.round(x).toLocaleString("fr-FR");
 const pc = x => (100*x).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
@@ -499,24 +512,87 @@ function proches(sources) {
   }
   return [...C.values()].sort((x,y) => x.ecart-y.ecart).slice(0,3);
 }
+/* ================= les quotas croisés : deux critères à la fois, jamais trois =================
+   E.croix.a : l'âge, la région, ou un critère que sa source détaille par sexe et par âge. E.croix.b : le sexe ou l'âge.
+   Le critère croisé prend la place de son tableau simple ; l'âge ou le sexe qui n'entre pas dans le croisement reste un quota simple. */
+const MOTS = { age:"Âge", sexe:"Sexe", ages:"Tous âges", itw:"Interviews", part:"Part", etSexe:" et sexe", etAge:" et âge", vide:"Ce croisement n'est pas possible pour cette cible : la source n'a pas de chiffre dans chaque colonne. Le tableau reste simple." }, QUI = ["", "Hommes", "Femmes", "Hommes et femmes"];
+function actif(c) {   /* la source d'un critère qui répond à la cible, et sa vue (la CSP en trois groupes) : mêmes chiffres, regroupés */
+  for (const s0 of c.sources) { const vue = s0.alt ? (E.alt[c.id] || s0.alt.options[0][0]) : null, s = vue && s0.alt.vues[vue] ? {...s0, ...s0.alt.vues[vue]} : s0, r = mesure(s); if (r) return { s0, s, vue, r }; }
+  return null;
+}
+function croisables() { const d = D[E.pays];
+  return criteres().filter(([k]) => k === "age" || k === "region" || d.crit.some(c => c.id === k && (actif(c) || { s:{} }).s.type === "age")).map(([k, lab]) => [k, k === "age" ? MOTS.age : lab]); }
+function croix() { const a = E.croix.a !== "age" && croisables().some(x => x[0] === E.croix.a) ? E.croix.a : "age"; return { a, b: a !== "age" && E.croix.b === "age" ? "age" : "sexe" }; }
+/* la note d'un tableau croisé : ce qu'est une case, combien il y en a, et la plus petite */
+function noteCroise(q, nom) { let m = 0; q.forEach((x, i) => { if (x < q[m]) m = i; }); const vides = q.filter(x => !x).length;
+  return "Quotas croisés : chaque case est un quota. Ici, "+q.length+" cases"+(vides ? ", dont "+vides+" à zéro" : " ; la plus petite : "+nb(q[m])+(q[m] < 2 ? " interview" : " interviews")+" ("+nom(m)+")")+". Quotas simples : gardez la ligne et la colonne Total."; }
+/* l'arrondi d'un tableau croisé. Chaque case prend l'entier du dessous ou du dessus, chaque ligne retombe sur R, chaque colonne sur C.
+   Parmi les arrondis possibles, celui qui monte les plus forts restes : un flot de coût minimal, des lignes vers les colonnes. Rend null s'il n'en existe aucun. */
+function arrondir(x, R, C) {
+  const r = x.length, k = C.length, som = t => t.reduce((a, b) => a+b, 0), bas = x.map(l => l.map(v => Math.floor(v+1e-9))), S = r+k, P = r+k+1, G = Array.from({ length: r+k+2 }, () => []);
+  const arc = (u, v, cap, cout) => { G[u].push({ v, cap, cout, inv: G[v].length }); G[v].push({ v: u, cap: 0, cout: -cout, inv: G[u].length-1 }); };
+  let besoin = 0, offre = 0;
+  for (let i = 0; i < r; i++) { const d = R[i] - som(bas[i]); if (d < 0) return null; besoin += d; arc(S, i, d, 0);
+    for (let j = 0; j < k; j++) { const f = x[i][j] - bas[i][j]; if (f > 1e-9) arc(i, r+j, 1, -f); } }
+  for (let j = 0; j < k; j++) { const d = C[j] - som(bas.map(l => l[j])); if (d < 0) return null; offre += d; arc(r+j, P, d, 0); }
+  if (offre !== besoin) return null;
+  for (; besoin > 0; besoin--) {
+    const dist = G.map(() => Infinity), par = G.map(() => null); dist[S] = 0;
+    for (let tour = 0, bouge = true; bouge && tour < G.length; tour++) { bouge = false;
+      G.forEach((A, u) => { if (dist[u] < Infinity) for (const e of A) if (e.cap > 0 && dist[u]+e.cout < dist[e.v]-1e-12) { dist[e.v] = dist[u]+e.cout; par[e.v] = [u, e]; bouge = true; } }); }
+    if (dist[P] === Infinity) return null;
+    for (let v = P; v !== S; v = par[v][0]) { const e = par[v][1]; e.cap--; G[v][e.inv].cap++; }
+  }
+  return bas.map((l, i) => { const o = l.slice(); for (const e of G[i]) if (e.v >= r && e.v < r+k && e.cout < 0 && !e.cap) o[e.v-r]++; return o; });
+}
+/* un tableau croisé. L : les lignes, chacune { nom, blocs }, où chaque bloc porte M et F par âge exact. En colonnes : le sexe, ou les tranches d'âge.
+   R : le quota simple de chaque ligne. C : le quota simple de chaque colonne, celui du tableau Âge et sexe.
+   Une case = la part du groupe dans sa colonne (une somme de chiffres publiés) x le quota de la colonne. Chaque colonne retombe toujours sur son quota ;
+   chaque ligne aussi, sauf si la source du critère ne compte pas la même population que le tableau Âge et sexe : la note du tableau le dit alors. */
+function croiser(L, b, entete, R, C) {
+  const h = haut(), tr = tranchesAge(), som = t => t.reduce((x, y) => x+y, 0);
+  const v = (l, a, z, sx) => som(l.blocs.map(x => (sx !== "F" ? somme(x.M,a,z) : 0) + (sx !== "M" ? somme(x.F,a,z) : 0)));
+  const cols = b === "sexe" ? [[QUI[1], l => v(l,E.amin,h,"M")], [QUI[2], l => v(l,E.amin,h,"F")]] : tr.map(t => [t.nom, l => v(l,t.a,t.b)]);
+  const k = cols.length, m = L.map(l => cols.map(c => c[1](l))), cp = cols.map((c, j) => som(m.map(r => r[j]))), tot = som(cp);
+  if (cp.some((p, j) => !p && C[j])) return null;
+  const x = m.map(r => r.map((p, j) => cp[j] ? p/cp[j]*C[j] : 0));
+  let q = arrondir(x, R, C); const tenu = !!q;
+  if (!q) q = arrondir(x, repartir(x.map(som), E.n), C) || L.map((l, i) => cols.map((c, j) => repartir(m.map(r => r[j]), C[j])[i]));
+  const tl = q.map(som), ecart = Math.max(...tl.map((s, i) => Math.abs(s-R[i])));
+  return { cx: true, large: b === "age", popTot: tot, pop: m.map(r => { const o = tenu ? { [k+1]: som(r) } : {}; r.forEach((p, j) => { o[j+1] = p; }); return o; }), col: cols.map((c, j) => ({ nom: c[0], pop: cp[j], q: C[j], cible: b === "sexe" ? " ("+cible()+")" : "" })),
+    entetes: [entete, ...cols.map(c => c[0]), "Total", MOTS.part], lignes: L.map((l, i) => [l.nom, ...q[i], tl[i], tenu ? pc(som(m[i])/tot) : pc(tl[i]/E.n)]),
+    total: ["Total", ...C, E.n, "100,0 %"], petites: cols.map((c, j) => j+1), quiCol: ["", ...cols.map(c => c[0]), b === "sexe" ? QUI[3] : MOTS.ages],
+    croise: noteCroise(q.flat(), i => cols[i%k][0]+" · "+L[Math.floor(i/k)].nom)
+      + (ecart ? " Les totaux des lignes s'écartent ici des quotas simples, de "+nb(ecart)+(ecart < 2 ? " interview" : " interviews")+" au plus : la source de ce critère ne compte pas exactement la même population que le tableau Âge et sexe." : "") };
+}
 function tableaux(tout) {
-  const P = PAYS[E.pays], d = D[E.pays], T = [], h = haut(), n = E.n, oui = id => tout || !E.off.has(id);
+  const P = PAYS[E.pays], d = D[E.pays], T = [], h = haut(), n = E.n, oui = id => tout || !E.off.has(id), X = croix();
+  const TR = { cle:"tranches", options:[["5","5 tranches"],["10","Par 10 ans"]] }, titreX = t => t+(X.b === "sexe" ? MOTS.etSexe : MOTS.etAge);
   const a = l => '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>';
   const src = (s, avecCible) => "Source : "+a(s.src)+", "+esc(s.champ)+(avecCible ? ", "+cible() : "")+"."+(s.lien ? " "+a(s.lien)+"." : "");
 
-  if (oui("age")) {
-    const tr = tranchesAge(), parts = []; tr.forEach(t => { parts.push(popu(t.a,t.b,"M"), popu(t.a,t.b,"F")); });
-    const q = repartir(parts, n), lignes = tr.map((t,i) => [t.nom, q[2*i], q[2*i+1], q[2*i]+q[2*i+1]]);
-    const tm = lignes.reduce((s,l)=>s+l[1],0), tf = lignes.reduce((s,l)=>s+l[2],0);
-    T.push({ id:"age", titre:"Âge et sexe", pop: tr.map((t,i) => ({1: parts[2*i], 2: parts[2*i+1], 3: parts[2*i]+parts[2*i+1]})), popTot: parts.reduce((x,y)=>x+y,0), refs:[{ src:d.pop, champ:d.champ }], entetes:["Âge","Hommes","Femmes","Total","Part"],
+  /* le tableau Âge et sexe, toujours calculé : ses totaux sont les quotas simples d'âge et de sexe, sur lesquels retombe tout autre croisement */
+  const tr = tranchesAge(), parts = []; tr.forEach(t => { parts.push(popu(t.a,t.b,"M"), popu(t.a,t.b,"F")); });
+  const q = repartir(parts, n), lignes = tr.map((t,i) => [t.nom, q[2*i], q[2*i+1], q[2*i]+q[2*i+1]]);
+  const tm = lignes.reduce((s,l)=>s+l[1],0), tf = lignes.reduce((s,l)=>s+l[2],0), popTot = parts.reduce((x,y)=>x+y,0);
+  const SIMPLE = { age: tr.map((t,i) => [t.nom, lignes[i][3], parts[2*i]+parts[2*i+1]]), sexe: [[QUI[1], tm, parts.filter((p,i) => !(i%2)).reduce((x,y)=>x+y,0)], [QUI[2], tf, parts.filter((p,i) => i%2).reduce((x,y)=>x+y,0)]] };
+  const croise = (t, L) => { const c = croiser(L, X.b, t.entetes[0], t.lignes.map(l => l[1]), SIMPLE[X.b].map(l => l[1]));
+    if (c) Object.assign(t, c, { titre: titreX(t.titre), choix: [t.choix, X.b === "age" ? TR : null].filter(Boolean) }); else t.dit = (t.dit ? t.dit+" " : "")+MOTS.vide; };
+  if (oui("age") && X.a !== "age") {   /* un autre croisement est choisi : celui de l'âge et du sexe qui n'y entre pas reste un quota simple */
+    const moi = X.b === "sexe" ? "age" : "sexe", S = SIMPLE[moi];
+    T.push({ id:"age", titre:MOTS[moi], pop: S.map(l => ({1: l[2]})), popTot, refs:[{ src:d.pop, champ:d.champ }], entetes:[MOTS[moi], MOTS.itw, MOTS.part],
+      lignes: S.map(l => [l[0], l[1], pc(l[1]/n)]), total:["Total",n,"100,0 %"], petites:[1], choix: moi === "age" ? TR : null,
+      source: "Source : "+a(d.pop)+", "+esc(d.champ)+"." });
+  }
+  if (oui("age") && X.a === "age") {
+    T.push({ id:"age", titre:"Âge et sexe", pop: tr.map((t,i) => ({1: parts[2*i], 2: parts[2*i+1], 3: parts[2*i]+parts[2*i+1]})), popTot, refs:[{ src:d.pop, champ:d.champ }], entetes:["Âge","Hommes","Femmes","Total","Part"],
       lignes: lignes.map(l => [...l, pc(l[3]/n)]), total:["Total",tm,tf,n,"100,0 %"], petites:[1,2],
-      choix:{ cle:"tranches", options:[["5","5 tranches"],["10","Par 10 ans"]] },
-      dit:"Quotas croisés : chaque case est un quota. Quotas simples : gardez la ligne et la colonne Total.",
+      choix: TR, quiCol: QUI, croise: noteCroise(q, i => QUI[1+i%2]+" · "+tr[i>>1].nom),
       source: "Source : "+a(d.pop)+", "+esc(d.champ)+"." });
   }
   if (oui("region") && d.zones.length > 1) {
     const cle = E.decoupe[E.pays] || d.decoupes[0][0], g = new Map();
-    for (const z of d.zones) { const k = z[cle]; const o = g.get(k) || {nom: cle === "id" ? z.nom : z[cle], k, p:0}; o.p += somme(z.M,E.amin,h)+somme(z.F,E.amin,h); g.set(k,o); }
+    for (const z of d.zones) { const k = z[cle]; const o = g.get(k) || {nom: cle === "id" ? z.nom : z[cle], k, p:0, blocs:[]}; o.p += somme(z.M,E.amin,h)+somme(z.F,E.amin,h); o.blocs.push(z); g.set(k,o); }
     const L = [...g.values()].sort((x,y)=>y.p-x.p), q = repartir(L.map(x=>x.p), n), tot = L.reduce((s,x)=>s+x.p,0);
     const sous = d.sous && d.sous[cle], lien = d.lien && d.lien[cle];
     T.push({ id:"region", titre:"Région", pop: L.map(x => ({1: x.p})), popTot: tot, refs:[{ src:d.pop, champ:d.champ, lien }], entetes:["Région","Interviews","Part"],
@@ -525,23 +601,21 @@ function tableaux(tout) {
       choix: d.decoupes.length > 1 ? { cle:"decoupe", options:d.decoupes, actif:cle } : null,
       dit: (d.dit && d.dit[cle]) || "",
       source: "Source : "+a(d.pop)+", "+esc(d.champ)+", "+cible()+"."+(lien ? " "+a(lien)+"." : "") });
+    if (X.a === "region") croise(T[T.length-1], L);
   }
   for (const c of d.crit) {
     if (!oui(c.id)) continue;
-    let fait = false;
-    for (const s0 of c.sources) {
-      /* un critère peut avoir une seconde vue (la CSP en trois groupes) : mêmes chiffres, regroupés */
-      const vue = s0.alt ? (E.alt[c.id] || s0.alt.options[0][0]) : null, s = vue && s0.alt.vues[vue] ? {...s0, ...s0.alt.vues[vue]} : s0;
-      const r = mesure(s); if (!r) continue;
+    const x = actif(c);
+    if (x) { const { s0, s, vue, r } = x;
       const tot = r.tot || r.m.reduce((x,y)=>x+y,0), q = repartir(r.m, n);
       let dit = s.dit || "";
       if (s.part) dit = s.part.avant+pc(r.m.reduce((x,y)=>x+y,0)/(somme(s.part.tous.M,E.amin,h)+somme(s.part.tous.F,E.amin,h)))+s.part.apres;
       T.push({ id:c.id, titre:c.titre, pop: r.m.map(v => ({1: v})), popTot: tot, unite: r.tot ? "pct" : (s.type === "tranches" && s.qui === "Eurostat") ? "mille" : "", refs:[{ src:s.src, champ:s.champ, lien:s.lien }], entetes:[c.entete,"Interviews","Part"], lignes: r.noms.map((nom,i) => [nom, q[i], pc(r.m[i]/tot)]), sous: r.sous,
         total:["Total",n,"100,0 %"], petites:[1], dit, source: src(s, true),
         choix: s0.alt ? { cle:"alt:"+c.id, options:s0.alt.options, actif:vue } : null });
-      fait = true; break;
+      if (X.a === c.id) croise(T[T.length-1], s.blocs.map(b => ({ nom:b.nom, blocs:[b] })));
+      continue;
     }
-    if (fait) continue;
     const parQui = []; for (const s of c.sources) { const der = parQui[parQui.length-1]; if (der && der.qui === s.qui) der.t.push(publie(s)); else parQui.push({qui:s.qui, t:[publie(s)]}); }
     T.push({ id:c.id, titre:c.titre, refs: c.sources.map(s => ({ src:s.src, champ:s.champ, lien:s.lien })), actions: proches(c.sources),
       texte: parQui.map(x => x.qui+" publie ce critère "+x.t.join(", et ")+".").join(" ")+" Votre cible ("+cible()+") ne tombe pas sur ces tranches : la page ne calcule rien plutôt que d'estimer.",
@@ -560,6 +634,7 @@ function tableaux(tout) {
         source: src(r) });
     }
   }
+  if (X.a !== "age") { const i = T.findIndex(t => t.id === X.a); if (i > 0) T.unshift(T.splice(i, 1)[0]); }   /* le tableau croisé vient en tête */
   return T;
 }
 
@@ -702,26 +777,30 @@ function rendre() {
   const P = PAYS[E.pays], Tt = tableaux(true), T = Tt.filter(t => !E.off.has(t.id)); window.__T = T;
   choisir();
   /* le tableau posé sur la carte reste en 5 tranches, quel que soit le découpage choisi plus bas : il garde sa taille */
-  const tr0 = E.tranches; E.tranches = "5"; fiche(tableaux(true).find(t => t.id === "age")); E.tranches = tr0;
+  const tr0 = E.tranches, cx0 = E.croix; E.tranches = "5"; E.croix = { a:"age", b:"sexe" }; fiche(tableaux(true).find(t => t.id === "age")); E.tranches = tr0; E.croix = cx0;
   $("pays").value = E.pays; $("b-drap").innerHTML = drap(E.pays);
   $("t-quotas").innerHTML = "Tous les quotas, <em>critère par critère</em>.";
   $("chapo").innerHTML = "<b>"+esc(P.nom)+" · "+esc(cible())+" · "+nb(E.n)+" interviews.</b> Population de la cible : "+nb(popu(E.amin,haut()))+" personnes ("+esc(D[E.pays].ref)+"). Passez la souris sur un quota : le chiffre officiel s'affiche.";
   $("puces").innerHTML = criteres().map(([k,lab]) => '<button type="button" class="puce" data-crit="'+k+'" aria-pressed="'+!E.off.has(k)+'">'+esc(lab)+'</button>').join("");
+  { const X = croix(), A = croisables(), B = [["sexe", MOTS.sexe], ...(X.a === "age" ? [] : [["age", MOTS.age]])], op = (o, v) => o.map(([k, lab]) => '<option value="'+k+'"'+(k === v ? " selected" : "")+">"+esc(lab)+"</option>").join("");
+    $("cx-a").innerHTML = op(A, X.a); $("cx-b").innerHTML = op(B, X.b); $("cx-a").disabled = A.length < 2; $("cx-b").disabled = B.length < 2;
+    $("cx-note").textContent = A.length < 2 ? "Pour ce pays, la page ne dispose que du croisement de l'âge et du sexe."
+      : "Deux critères à la fois."+(A.length < criteres().length - (D[E.pays].rev ? 1 : 0) ? " Si un critère manque dans la liste, sa source ne le détaille pas par sexe et par âge : la page ne le croise pas plutôt que d'estimer." : ""); }
   $("cartes").innerHTML = T.map(t => {
     if (t.texte) return '<section class="tab" data-id="'+t.id+'"><div class="t-h"><h3>'+esc(t.titre)+'</h3></div><p class="dit" style="margin:0">'+esc(t.texte)+'</p>'
       +(t.actions && t.actions.length ? '<div class="proches"><span>Cibles exactes les plus proches :</span>'+t.actions.map(x => '<button type="button" class="copier" data-amin="'+x.amin+'" data-amax="'+x.amax+'">'+esc(nomCible(x.amin,x.amax))+"</button>").join("")+"</div>" : "")
       +(t.source ? '<p class="source">'+t.source+"</p>" : "")+"</section>";
-    let alerte = false;
+    let alerte = false; const gout = j => t.cx && t.petites.includes(j) ? ' class="c"' : "";
     const enPc = c => parseFloat(String(c).replace(",", ".")) || 0, maxPart = t.total ? Math.max(...t.lignes.map(l => enPc(l[l.length-1]))) : 0;
     const corps = t.lignes.map((l,i) => "<tr>"+l.map((c,j) => { const petit = t.petites.includes(j) && typeof c === "number" && c < 30; if (petit) alerte = true;
       const estPc = typeof c === "string" && /%$/.test(c) && j === l.length-1, calc = typeof c === "number" && t.pop && t.pop[i] && t.pop[i][j] != null;
       const barre = estPc && maxPart ? '<i class="bp"><i style="width:'+Math.max(2, Math.round(100*enPc(c)/maxPart))+'%"></i></i>' : "";
-      return "<td"+(estPc ? ' class="pc"' : "")+">"+barre+(typeof c === "number" ? (calc ? '<span class="q" tabindex="0" data-calc="'+t.id+"|"+i+"|"+j+'">'+nb(c)+"</span>" : nb(c))+(petit ? '<i class="petite" title="Moins de 30 interviews"></i>' : "") : esc(c))+(j === 0 && t.sous && t.sous[i] ? "<small>"+esc(t.sous[i])+"</small>" : "")+"</td>"; }).join("")+"</tr>").join("");
-    const total = t.total ? '<tr class="total">'+t.total.map(c => "<td>"+(typeof c === "number" ? nb(c) : esc(c))+"</td>").join("")+"</tr>" : "";
-    const choix = t.choix ? '<div class="seg" role="group" aria-label="Découpage">'+t.choix.options.map(([v,lab]) => '<button type="button" data-choix="'+t.choix.cle+'" data-v="'+v+'" aria-pressed="'+((t.choix.actif !== undefined ? t.choix.actif : E.tranches) === v)+'">'+esc(lab)+"</button>").join("")+"</div>" : "";
-    return '<section class="tab" data-id="'+t.id+'"'+(t.large ? ' style="column-span:all"' : "")+'><div class="t-h"><h3>'+esc(t.titre)+'</h3><div class="outils">'+choix+'<button class="copier" type="button" data-copier="'+t.id+'">Copier</button></div></div>'
-      +(t.dit ? '<p class="dit">'+esc(t.dit)+"</p>" : "")
-      +"<table><thead><tr>"+t.entetes.map(e=>"<th>"+esc(e)+"</th>").join("")+"</tr></thead><tbody>"+corps+total+"</tbody></table>"
+      return "<td"+(estPc ? ' class="pc"' : gout(j))+">"+barre+(typeof c === "number" ? (calc ? '<span class="q" tabindex="0" data-calc="'+t.id+"|"+i+"|"+j+'">'+nb(c)+"</span>" : nb(c))+(petit ? '<i class="petite" title="Moins de 30 interviews"></i>' : "") : esc(c))+(j === 0 && t.sous && t.sous[i] ? "<small>"+esc(t.sous[i])+"</small>" : "")+"</td>"; }).join("")+"</tr>").join("");
+    const total = t.total ? '<tr class="total">'+t.total.map((c,j) => "<td"+gout(j)+">"+(typeof c === "number" ? nb(c) : esc(c))+"</td>").join("")+"</tr>" : "";
+    const choix = [].concat(t.choix || []).map(ch => '<div class="seg" role="group" aria-label="Découpage">'+ch.options.map(([v,lab]) => '<button type="button" data-choix="'+ch.cle+'" data-v="'+v+'" aria-pressed="'+((ch.actif !== undefined ? ch.actif : E.tranches) === v)+'">'+esc(lab)+"</button>").join("")+"</div>").join("");
+    return '<section class="tab'+(t.cx ? " cx" : "")+'" data-id="'+t.id+'"'+(t.large ? ' style="column-span:all"' : "")+'><div class="t-h"><h3>'+esc(t.titre)+'</h3><div class="outils">'+choix+'<button class="copier" type="button" data-copier="'+t.id+'">Copier</button></div></div>'
+      +(t.croise ? '<p class="dit">'+esc(t.croise)+"</p>" : "")+(t.dit ? '<p class="dit">'+esc(t.dit)+"</p>" : "")
+      +(t.croise && t.large ? '<div class="glisse">' : "")+"<table><thead><tr>"+t.entetes.map((e,j)=>"<th"+gout(j)+">"+esc(e)+"</th>").join("")+"</tr></thead><tbody>"+corps+total+"</tbody></table>"+(t.croise && t.large ? "</div>" : "")
       +(alerte ? '<p class="alerte"><i class="petite" style="margin:0 6px 0 0"></i>Moins de 30 interviews : case trop petite pour être analysée seule.</p>' : "")
       +'<p class="source">'+t.source+"</p></section>";
   }).join("");
@@ -778,12 +857,13 @@ function calcul(el) {
   const [id, i, j] = el.dataset.calc.split("|"), t = id === "fiche" ? window.__F : (window.__T || []).find(x => x.id === id); if (!t || !t.pop || !t.pop[+i]) return "";
   const l = t.lignes[+i], v = t.pop[+i][+j], part = v/t.popTot;
   const p2 = x => (100*x).toLocaleString("fr-FR", {minimumFractionDigits:2, maximumFractionDigits:2})+" %", d1 = x => x.toLocaleString("fr-FR", {minimumFractionDigits:1, maximumFractionDigits:1});
-  const qui = t.id === "age" ? ["", "Hommes", "Femmes", "Hommes et femmes"][+j]+" · "+l[0] : l[0];
+  const qui = t.quiCol ? t.quiCol[+j]+" · "+l[0] : l[0];
   const officiel = t.unite === "pct" ? '<p class="c-n"><b>'+p2(part)+'</b> de la cible</p><p>Pourcentage publié tel quel par la source, pour '+esc(cible())+'.</p>'
     : t.unite === "mille" ? '<p class="c-n"><b>'+d1(v)+'</b> milliers de personnes</p><p>sur '+d1(t.popTot)+' milliers dans la cible ('+esc(cible())+'), soit '+p2(part)+'.</p>'
     : '<p class="c-n"><b>'+nb(v)+'</b> personnes</p><p>sur '+nb(t.popTot)+' dans la cible ('+esc(cible())+'), soit '+p2(part)+'.</p>';
-  return '<p class="c-qui">'+esc(qui)+'</p>'+officiel
-    +'<p class="c-eq">'+p2(part)+' de '+nb(E.n)+' interviews = '+d1(part*E.n)+'. Quota : <b>'+nb(l[+j])+'</b>.</p>'
+  const c = t.col && t.col[+j-1];   /* une case d'un tableau croisé : sa part dans la colonne, multipliée par le quota de la colonne */
+  return '<p class="c-qui">'+esc(qui)+'</p>'+(c ? '<p class="c-n"><b>'+nb(v)+'</b> personnes</p><p>sur '+nb(c.pop)+' dans la colonne '+esc(c.nom+c.cible)+', soit '+p2(v/c.pop)+'.</p>' : officiel)
+    +'<p class="c-eq">'+(c ? p2(v/c.pop)+' du quota de la colonne, '+nb(c.q)+' interviews = '+d1(v/c.pop*c.q) : p2(part)+' de '+nb(E.n)+' interviews = '+d1(part*E.n))+'. Quota : <b>'+nb(l[+j])+'</b>.</p>'
     +'<p class="c-src"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.300-2.900 7.700-7 9.500-4.100-1.800-7-5.200-7-9.500V6z"/><path d="M8.800 12.200l2.300 2.300 4.200-4.500"/></svg><span>'+esc(t.refs[0].src[0])+'</span></p>';
 }
 function montrerCalcul(el) {
@@ -813,6 +893,7 @@ function lignesFichier() {
     L.push([{ v: t.titre, g: 1 }]);
     if (t.texte) L.push([t.texte]);
     else {
+      if (t.croise) L.push([t.croise]);
       if (t.dit) L.push([t.dit]);
       L.push(t.entetes.map(e => ({ v: e, g: 1 })));
       t.lignes.forEach((l, i) => L.push(l.map((c, j) => typeof c === "string" && /%$/.test(c) && j === l.length-1 ? { v: Math.round(parseFloat(c.replace(",", "."))*10)/1000, p: 1 } : j === 0 && t.sous && t.sous[i] ? c + " (" + t.sous[i] + ")" : c)));
@@ -833,7 +914,7 @@ function fichierCSV() {
 function fichierExcel() {
   const x = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const col = j => String.fromCharCode(65 + j);
-  const feuille = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="46" customWidth="1"/><col min="2" max="8" width="20" customWidth="1"/></cols><sheetData>'
+  const feuille = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="46" customWidth="1"/><col min="2" max="12" width="20" customWidth="1"/></cols><sheetData>'
     + lignesFichier().map((l, i) => '<row r="' + (i+1) + '">' + l.map((c, j) => { const o = c && typeof c === "object" ? c : { v: c }, r = ' r="' + col(j) + (i+1) + '"';
         if (typeof o.v === "number") return '<c' + r + ' s="' + (o.p ? (o.g ? 5 : 4) : (o.g ? 3 : 2)) + '"><v>' + o.v + '</v></c>';
         return '<c' + r + ' t="inlineStr"' + (o.g ? ' s="1"' : "") + '><is><t xml:space="preserve">' + x(sansInsecable(o.v)) + '</t></is></c>'; }).join("") + '</row>').join("")
@@ -939,6 +1020,8 @@ $("pays").addEventListener("change", e => aller(e.target.value, () => montrer(E.
 $("n").addEventListener("input", e => { const v = Math.floor(+e.target.value); if (v >= 1 && v <= 100000) { E.n = v; rendre(); } });
 $("amin").addEventListener("change", e => { E.amin = +e.target.value; optionsMax(); rendre(); });
 $("amax").addEventListener("change", e => { E.amax = +e.target.value; rendre(); });
+$("cx-a").addEventListener("change", e => { E.croix.a = e.target.value; E.off.delete(E.croix.a); rendre(); });
+$("cx-b").addEventListener("change", e => { E.croix.b = e.target.value; rendre(); });
 document.addEventListener("click", e => {
   const c = e.target.closest ? e.target : null; if (!c) return;
   const pa = c.closest("path.dispo, .balise"); if (pa) { if (!G.glisse) aller(pa.dataset.id); return; }
@@ -947,7 +1030,7 @@ document.addEventListener("click", e => {
   if (c === $("voile-d") || c === $("de-non")) { $("voile-d").classList.remove("vu"); return; }
   const vu = c.closest("[data-vue]"); if (vu) { vueActive(vu.dataset.vue); voler(VUES[vu.dataset.vue], 900); return; }
   const zo = c.closest("[data-zoom]"); if (zo) { +zo.dataset.zoom ? voler({ lon: G.lon, lat: G.lat, k: G.k*zo.dataset.zoom }, 280) : (vueActive("eu"), voler(ACCUEIL)); return; }
-  const cr = c.closest("[data-crit]"); if (cr) { E.off.has(cr.dataset.crit) ? E.off.delete(cr.dataset.crit) : E.off.add(cr.dataset.crit); rendre(); return; }
+  const cr = c.closest("[data-crit]"); if (cr) { E.off.has(cr.dataset.crit) ? E.off.delete(cr.dataset.crit) : E.off.add(cr.dataset.crit); if (E.off.has(E.croix.a)) E.croix.a = "age"; rendre(); return; }
   const pr = c.closest("[data-amin]"); if (pr) { E.amin = +pr.dataset.amin; E.amax = +pr.dataset.amax; $("amin").value = E.amin; optionsMax(); rendre(); return; }
   const ch = c.closest("[data-choix]"); if (ch) { if (ch.dataset.choix === "decoupe") E.decoupe[E.pays] = ch.dataset.v; else if (ch.dataset.choix.startsWith("alt:")) E.alt[ch.dataset.choix.slice(4)] = ch.dataset.v; else E.tranches = ch.dataset.v; rendre(); return; }
   const k = c.closest("[data-copier]"); if (k) { copier(texteTableau(window.__T.find(t => t.id === k.dataset.copier), "\t")); return; }
