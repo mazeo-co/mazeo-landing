@@ -522,7 +522,11 @@ function actif(c) {   /* la source d'un critère qui répond à la cible, et sa 
 }
 function croisables() { const d = D[E.pays];
   return criteres().filter(([k]) => k === "age" || k === "region" || d.crit.some(c => c.id === k && (actif(c) || { s:{} }).s.type === "age")).map(([k, lab]) => [k, k === "age" ? MOTS.age : lab]); }
-function croix() { const a = E.croix.a !== "age" && croisables().some(x => x[0] === E.croix.a) ? E.croix.a : "age"; return { a, b: a !== "age" && E.croix.b === "age" ? "age" : "sexe" }; }
+/* un critère se croise avec l'âge seulement si sa source compte la population du tableau Âge et sexe, âge par âge et sexe par sexe (à une personne près : l'arrondi du chiffre publié).
+   Sinon ses lignes ne retomberaient pas toujours sur leur quota simple : il se croise avec le sexe, pas avec l'âge. La région découpe le tableau Âge et sexe lui-même. */
+function avecAge(id) { if (id === "region") return true; const d = D[E.pays], c = d.crit.find(c => c.id === id), r = c && actif(c); if (!r || r.s.type !== "age") return false;
+  return ["M","F"].every(sx => d.zones[0][sx].every((_, i) => Math.abs(r.s.blocs.reduce((t, b) => t+b[sx][i], 0) - d.zones.reduce((t, z) => t+z[sx][i], 0)) <= 1)); }
+function croix() { const a = E.croix.a !== "age" && croisables().some(x => x[0] === E.croix.a) ? E.croix.a : "age"; return { a, b: a !== "age" && E.croix.b === "age" && avecAge(a) ? "age" : "sexe" }; }
 /* la note d'un tableau croisé : ce qu'est une case, combien il y en a, et la plus petite */
 function noteCroise(q, nom) { let m = 0; q.forEach((x, i) => { if (x < q[m]) m = i; }); const vides = q.filter(x => !x).length;
   return "Quotas croisés : chaque case est un quota. Ici, "+q.length+" cases"+(vides ? ", dont "+vides+" à zéro" : " ; la plus petite : "+nb(q[m])+(q[m] < 2 ? " interview" : " interviews")+" ("+nom(m)+")")+". Quotas simples : gardez la ligne et la colonne Total."; }
@@ -782,10 +786,11 @@ function rendre() {
   $("t-quotas").innerHTML = "Tous les quotas, <em>critère par critère</em>.";
   $("chapo").innerHTML = "<b>"+esc(P.nom)+" · "+esc(cible())+" · "+nb(E.n)+" interviews.</b> Population de la cible : "+nb(popu(E.amin,haut()))+" personnes ("+esc(D[E.pays].ref)+"). Passez la souris sur un quota : le chiffre officiel s'affiche.";
   $("puces").innerHTML = criteres().map(([k,lab]) => '<button type="button" class="puce" data-crit="'+k+'" aria-pressed="'+!E.off.has(k)+'">'+esc(lab)+'</button>').join("");
-  { const X = croix(), A = croisables(), B = [["sexe", MOTS.sexe], ...(X.a === "age" ? [] : [["age", MOTS.age]])], op = (o, v) => o.map(([k, lab]) => '<option value="'+k+'"'+(k === v ? " selected" : "")+">"+esc(lab)+"</option>").join("");
+  { const X = croix(), A = croisables(), seul = X.a !== "age" && !avecAge(X.a), B = [["sexe", MOTS.sexe], ...(X.a === "age" || seul ? [] : [["age", MOTS.age]])], op = (o, v) => o.map(([k, lab]) => '<option value="'+k+'"'+(k === v ? " selected" : "")+">"+esc(lab)+"</option>").join("");
     $("cx-a").innerHTML = op(A, X.a); $("cx-b").innerHTML = op(B, X.b); $("cx-a").disabled = A.length < 2; $("cx-b").disabled = B.length < 2;
     $("cx-note").textContent = A.length < 2 ? "Pour ce pays, la page ne dispose que du croisement de l'âge et du sexe."
-      : "Deux critères à la fois."+(A.length < criteres().length - (D[E.pays].rev ? 1 : 0) ? " Si un critère manque dans la liste, sa source ne le détaille pas par sexe et par âge : la page ne le croise pas plutôt que d'estimer." : ""); }
+      : "Deux critères à la fois."+(A.length < criteres().length - (D[E.pays].rev ? 1 : 0) ? " Si un critère manque dans la liste, sa source ne le détaille pas par sexe et par âge : la page ne le croise pas plutôt que d'estimer." : "")
+        + (seul ? " Ce critère se croise avec le sexe, pas avec l'âge : sa source ne compte pas exactement la même population que le tableau Âge et sexe." : ""); }
   $("cartes").innerHTML = T.map(t => {
     if (t.texte) return '<section class="tab" data-id="'+t.id+'"><div class="t-h"><h3>'+esc(t.titre)+'</h3></div><p class="dit" style="margin:0">'+esc(t.texte)+'</p>'
       +(t.actions && t.actions.length ? '<div class="proches"><span>Cibles exactes les plus proches :</span>'+t.actions.map(x => '<button type="button" class="copier" data-amin="'+x.amin+'" data-amax="'+x.amax+'">'+esc(nomCible(x.amin,x.amax))+"</button>").join("")+"</div>" : "")
