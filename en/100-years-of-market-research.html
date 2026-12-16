@@ -346,11 +346,17 @@ const FILMS = {
   "chapitre-3": { titre: "Chapter 3 · 1939 · The why", duree: "4 min 33", affiche: "/assets/100-ans/en/ch3.jpg", youtube: "J6A5a1TE1c8" }
 };
 const $ = id => document.getElementById(id);
+const URL_PAGE = "https://www.mazeo.co/en/100-years-of-market-research";
+/* Lien d'un épisode : la même page, qui s'ouvre avec cet épisode dans le lecteur (?episode=chapitre-2). */
+const lienEpisode = cle => cle === "introduction" ? URL_PAGE : URL_PAGE + "?episode=" + cle;
+let EPISODE = "introduction", majPartage = () => {};
 (function () {
   let courant = "introduction";
   const ecran = $("ecran");
   function poser(cle) {
-    const f = FILMS[cle]; courant = cle;
+    const f = FILMS[cle]; courant = cle; EPISODE = cle;
+    try { history.replaceState(null, "", cle === "introduction" ? location.pathname : location.pathname + "?episode=" + cle); } catch (x) {}
+    majPartage();
     ecran.querySelectorAll("video,iframe").forEach(n => n.remove());
     $("affiche").src = f.affiche; $("affiche").hidden = false; $("jouer").hidden = false;
     $("jouer").setAttribute("aria-label", "Play: " + f.titre);
@@ -369,6 +375,8 @@ const $ = id => document.getElementById(id);
     $("affiche").hidden = true; $("jouer").hidden = true; ecran.appendChild(n);
   }
   $("jouer").addEventListener("click", lire);
+  const demande = new URLSearchParams(location.search).get("episode") || location.hash.slice(1);
+  if (demande && FILMS[demande] && demande !== "introduction") poser(demande);
   document.querySelectorAll("[data-film]").forEach(a => a.addEventListener("click", () => { poser(a.dataset.film); setTimeout(lire, 400); }));
 })();
 
@@ -380,14 +388,17 @@ const ICONS = {
   mail: '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>',
   link: '<svg viewBox="0 0 24 24"><path d="M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 1 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z"/></svg>'
 };
-const URL_PAGE = "https://www.mazeo.co/en/100-years-of-market-research";
 (function () {
   const phrase = "100 years of market research: they tried everything to find out what you think. A film presented by mazeo.";
-  const u = encodeURIComponent(URL_PAGE), tx = encodeURIComponent(phrase + " " + URL_PAGE);
-  const links = [["in", "LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + u], ["wa", "WhatsApp", "https://wa.me/?text=" + tx],
-    ["x", "X", "https://twitter.com/intent/tweet?text=" + encodeURIComponent(phrase) + "&url=" + u], ["mail", "Email", "mailto:?subject=" + encodeURIComponent("100 years of market research, a film presented by mazeo") + "&body=" + tx]];
-  $("share-menu").innerHTML = links.map(l => `<a href="${l[2]}" target="_blank" rel="noopener"><i class="i-${l[0]}">${ICONS[l[0]]}</i>${l[1]}</a>`).join("") + `<button type="button" id="copy"><i class="i-link">${ICONS.link}</i><span>Copy link</span></button>`;
-  $("copy").onclick = e => { const lab = e.currentTarget.lastChild; try { navigator.clipboard.writeText(URL_PAGE).then(() => { lab.textContent = "Link copied"; }, () => { lab.textContent = URL_PAGE; }); } catch (x) { lab.textContent = URL_PAGE; } };
+  majPartage = function () {
+    const lien = lienEpisode(EPISODE), titre = EPISODE === "introduction" ? "" : FILMS[EPISODE].titre + " · ";
+    const u = encodeURIComponent(lien), tx = encodeURIComponent(titre + phrase + " " + lien);
+    const links = [["in", "LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + u], ["wa", "WhatsApp", "https://wa.me/?text=" + tx],
+    ["x", "X", "https://twitter.com/intent/tweet?text=" + encodeURIComponent(titre + phrase) + "&url=" + u], ["mail", "Email", "mailto:?subject=" + encodeURIComponent("100 years of market research, a film presented by mazeo") + "&body=" + tx]];
+    $("share-menu").innerHTML = links.map(l => `<a href="${l[2]}" target="_blank" rel="noopener"><i class="i-${l[0]}">${ICONS[l[0]]}</i>${l[1]}</a>`).join("") + `<button type="button" id="copy"><i class="i-link">${ICONS.link}</i><span>Copy link</span></button>`;
+    $("copy").onclick = e => { const lab = e.currentTarget.lastChild; try { navigator.clipboard.writeText(lien).then(() => { lab.textContent = "Link copied"; }, () => { lab.textContent = lien; }); } catch (x) { lab.textContent = lien; } };
+  };
+  majPartage();
   const btn = $("share"), menu = $("share-menu");
   btn.onclick = e => { e.stopPropagation(); const open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
   document.addEventListener("click", e => { if (!e.target.closest(".share")) { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
