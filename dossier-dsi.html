@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Le dossier pour votre DSI — mazeo</title>
+<meta name="description" content="Pour le service informatique qui évalue mazeo : ce que vous approuvez, ce que mazeo fait de la boîte mail, où vont les données, et ce que nous n’avons pas.">
+<meta property="og:image" content="https://www.mazeo.co/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Hanken Grotesk', -apple-system, sans-serif; color: #0A0A0A; line-height: 1.7; background: #fff; -webkit-font-smoothing: antialiased; }
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid #E5E7EB; }
+  .nav-inner { max-width: 800px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .nav-logo { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 800; color: #0A0A0A; text-decoration: none; letter-spacing: -0.5px; }
+  .nav-logo span { color: #00EF8B; }
+  .nav-back { font-size: 14px; font-weight: 600; color: #374151; text-decoration: none; }
+  .nav-back:hover { color: #0A0A0A; }
+  .content { max-width: 800px; margin: 0 auto; padding: 72px 24px 80px; }
+  h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; margin-bottom: 10px; }
+  .updated { font-size: 14px; color: #9CA3AF; margin-bottom: 40px; }
+  .updated:has(+ .updated) { margin-bottom: 4px; }
+  h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 21px; font-weight: 700; letter-spacing: -0.4px; margin-top: 40px; margin-bottom: 12px; }
+  p, li { font-size: 16px; color: #374151; }
+  p { margin-bottom: 16px; }
+  ul { margin: 0 0 16px 22px; }
+  li { margin-bottom: 6px; }
+  a { color: #007BFF; }
+  .lead { font-size: 18px; color: #4B5563; }
+  .box { background: #F3F5F9; border-radius: 12px; padding: 22px 26px 14px; margin: 0 0 8px; }
+  .box h2 { margin-top: 0; font-size: 17px; }
+  .box li { margin-bottom: 8px; }
+  footer { padding: 40px 24px; border-top: 1px solid #E5E7EB; text-align: center; font-size: 13px; color: #9CA3AF; }
+  footer a { color: #6B7280; text-decoration: none; margin: 0 8px; }
+  html[lang="en"] [data-lang="fr"], html[lang="fr"] [data-lang="en"] { display: none; }
+  footer .lang-switch { font-weight: 600; }
+
+  h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -0.2px; margin: 28px 0 10px; }
+  h2 { scroll-margin-top: 80px; }
+  .updated a { color: #9CA3AF; }
+  nav.toc { position: static; z-index: auto; border: 0; background: none; backdrop-filter: none; margin: 20px 0 0; }
+  .toc ul { list-style: none; margin: 0; }
+  .toc li { margin-bottom: 4px; font-size: 15px; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 13.5px; background: #F3F5F9; border-radius: 4px; padding: 2px 5px; overflow-wrap: anywhere; }
+  .content a { overflow-wrap: anywhere; }
+  .tab { margin: 0 0 20px; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; font-size: 14.5px; line-height: 1.55; color: #374151; border-top: 1px solid #E5E7EB; }
+  th { background: #F9FAFB; font-weight: 600; color: #0A0A0A; border-top: 0; }
+  td:first-child { font-weight: 600; color: #0A0A0A; }
+  details { border-top: 1px solid #E5E7EB; }
+  details:last-of-type { border-bottom: 1px solid #E5E7EB; }
+  summary { cursor: pointer; padding: 13px 4px; font-size: 16px; font-weight: 600; color: #0A0A0A; }
+  details > div { padding: 0 4px 8px 22px; }
+  details p, details li { font-size: 15px; }
+  summary:focus-visible { outline: 2px solid #007BFF; outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .content { padding: 40px 18px 60px; } h1 { font-size: 31px; }
+    .tab { border: 0; border-radius: 0; } table, tbody, tr, td { display: block; } thead { display: none; }
+    tr { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 10px; padding: 8px 0; }
+    td { border: 0; padding: 5px 14px; } td::before { content: attr(data-l); display: block; font-size: 12px; font-weight: 600; color: #6B7280; }
+  }
+  @media print {
+    nav, footer, .toc, .print-link { display: none; } .content { max-width: none; padding: 0; }
+    body { font-size: 11px; line-height: 1.5; } p, li, details p, details li { font-size: 11px; } p { margin-bottom: 8px; }
+    .lead { font-size: 12.5px; } h1 { font-size: 26px; } h2 { font-size: 16px; margin-top: 22px; break-after: avoid; } h3 { font-size: 13px; margin-top: 16px; break-after: avoid; }
+    th, td { font-size: 10px; padding: 6px 8px; } tr, .box { break-inside: avoid; }
+    summary { font-size: 11.5px; padding: 7px 0 3px; list-style: none; break-after: avoid; } details > div { padding: 0 0 4px; } code { font-size: 10px; } .box li { margin-bottom: 4px; }
+  }
+</style>
+<script>
+  /* Langue : ?lang=en|fr, sinon le choix mémorisé par l'accueil, sinon le français.
+     Plus de choix selon le navigateur (26/10) : Google, réglé en anglais, aurait lu ces pages en anglais. */
+  (function () {
+    var q = /[?&]lang=(en|fr)\b/i.exec(location.search), s = null; try { s = localStorage.getItem("mazeo_lang"); } catch (e) {}
+    var b = "fr";
+    var l = q ? q[1].toLowerCase() : (s === "en" || s === "fr" ? s : b);
+    if (q) { try { localStorage.setItem("mazeo_lang", l); } catch (e) {} }
+    document.documentElement.lang = l;
+  })();
+</script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">mazeo<span>.</span></a>
+    <a href="/" class="nav-back" data-en="← Back to home">← Retour à l’accueil</a>
+  </div>
+</nav>
+<div class="content">
+<div data-lang="fr">
+<h1>Le dossier pour votre DSI</h1>
+<p class="updated">Mis à jour le 16 décembre 2026 · <a href="#" class="print-link">Imprimer ou enregistrer en PDF</a></p>
+<p class="lead">Ce dossier s’adresse au service informatique d’une entreprise dont un collaborateur veut connecter sa boîte mail à mazeo (app.mazeo.co), un outil de prospection commerciale. Il dit ce que vous approuvez, ce que mazeo fait de la boîte, où vont les données, et ce que nous n’avons pas.</p>
+<div class="box"><h2 id="l-essentiel">L’essentiel</h2>
+<ul>
+<li><strong>Ce que vous approuvez.</strong> Une application Microsoft ou Google qui n’agit que pour les personnes qui connectent elles-mêmes leur boîte. Votre approbation, à elle seule, n’en ouvre aucune. Une fois une boîte connectée, l’autorisation la couvre tout entière : c’est mazeo, côté serveur, qui limite ce qu’il garde.</li>
+<li><strong>Ce que vous gardez en main.</strong> Vous pouvez réserver mazeo à quelques personnes et couper l’accès à tout moment, de votre côté (partie 1).</li>
+<li><strong>Ce que mazeo garde.</strong> Les échanges avec les personnes que l’utilisateur prospecte. Les autres emails passent par nos serveurs le temps d’un tri, puis sont écartés : mazeo n’en garde ni l’objet, ni le texte, ni les pièces jointes (partie 2).</li>
+<li><strong>Où vont les données.</strong> La base est en Irlande. La connexion aux messageries est hébergée en France, avec des relais réseau dont certains sont hors d’Europe (question 3). Le texte des échanges avec les personnes prospectées est envoyé à Anthropic, aux États-Unis, qui n’entraîne pas ses modèles dessus.</li>
+<li><strong>Ce que nous n’avons pas.</strong> mazeo n’a ni certification en propre, ni test d’intrusion réalisé par un prestataire extérieur, ni double authentification propre pour les comptes ouverts avec un mot de passe (partie 3).</li>
+</ul></div>
+<nav class="toc" aria-label="Sommaire"><ul><li><a href="#1-ce-que-vous-approuvez-et-comment-le-reserver-a-quelques-personnes">1. Ce que vous approuvez, et comment le réserver à quelques personnes</a></li><li><a href="#2-ce-que-mazeo-fait-de-la-boite">2. Ce que mazeo fait de la boîte</a></li><li><a href="#3-nos-reponses-aux-criteres-d-une-evaluation-fournisseur">3. Nos réponses aux critères d’une évaluation fournisseur</a></li><li><a href="#4-nos-reponses-aux-24-questions-habituelles">4. Nos réponses aux 24 questions habituelles</a></li><li><a href="#5-les-pieces-que-nous-vous-transmettons">5. Les pièces que nous vous transmettons</a></li></ul></nav>
+
+<h2 id="1-ce-que-vous-approuvez-et-comment-le-reserver-a-quelques-personnes">1. Ce que vous approuvez, et comment le réserver à quelques personnes</h2>
+<h3>Microsoft 365</h3>
+<p>L’application s’appelle « mazeo », et Microsoft en a vérifié l’éditeur. Son identifiant (Application ID) : <code>9cb92d06-024c-4c25-bd3a-eef23433a51a</code>. Les six autorisations sont toutes déléguées ; aucune n’est une autorisation d’application.</p>
+<div class="tab"><table><thead><tr><th>Autorisation</th><th>Ce que Microsoft affiche</th><th>Ce que mazeo en fait</th></tr></thead><tbody>
+<tr><td data-l="Autorisation">User.Read</td><td data-l="Ce que Microsoft affiche">Sign you in and read your profile</td><td data-l="Ce que mazeo en fait">Savoir quelle boîte est connectée (nom, adresse).</td></tr>
+<tr><td data-l="Autorisation">Mail.ReadWrite</td><td data-l="Ce que Microsoft affiche">Read and write access to your mail</td><td data-l="Ce que mazeo en fait">Recevoir les réponses des personnes prospectées. mazeo ne supprime et ne déplace aucun email.</td></tr>
+<tr><td data-l="Autorisation">Mail.Send</td><td data-l="Ce que Microsoft affiche">Send mail as you</td><td data-l="Ce que mazeo en fait">Envoyer, depuis l’adresse de l’utilisateur, les emails qu’il a relus, et les invitations et rappels de ses rendez-vous.</td></tr>
+<tr><td data-l="Autorisation">Calendars.ReadWrite</td><td data-l="Ce que Microsoft affiche">Have full access to your calendars</td><td data-l="Ce que mazeo en fait">Lire les heures occupées, et créer, déplacer ou annuler les rendez-vous que ses contacts réservent sur sa page. Des autres rendez-vous, mazeo n’utilise ni ne garde le titre ou le contenu (question 13).</td></tr>
+<tr><td data-l="Autorisation">Contacts.Read</td><td data-l="Ce que Microsoft affiche">Read your contacts</td><td data-l="Ce que mazeo en fait">Rien aujourd’hui : mazeo ne lit pas le carnet d’adresses. Elle est demandée d’avance, car une autorisation ajoutée plus tard obligerait toutes les boîtes à se reconnecter.</td></tr>
+<tr><td data-l="Autorisation">offline_access</td><td data-l="Ce que Microsoft affiche">Maintain access to data you have given it access to</td><td data-l="Ce que mazeo en fait">Garder la connexion sans redemander le mot de passe, jusqu’à la déconnexion de la boîte.</td></tr>
+</tbody></table></div>
+<p><strong>Pour approuver.</strong> Si votre collaborateur a déjà essayé de connecter sa boîte, sa demande vous attend dans le centre d’administration Microsoft Entra (entra.microsoft.com) &gt; Applications d’entreprise &gt; Demandes de consentement administrateur. Vous pouvez aussi approuver directement par ce lien :</p>
+<p><a href="https://login.microsoftonline.com/organizations/adminconsent?client_id=9cb92d06-024c-4c25-bd3a-eef23433a51a">https://login.microsoftonline.com/organizations/adminconsent?client_id=9cb92d06-024c-4c25-bd3a-eef23433a51a</a></p>
+<p>Aucune page de mazeo ne s’affiche après votre accord : il est enregistré chez Microsoft et se vérifie dans Applications d’entreprise &gt; mazeo &gt; Autorisations.</p>
+<p><strong>Pour réserver mazeo à quelques personnes.</strong> Faites-le juste après l’approbation : sans ce réglage, chaque compte de votre entreprise peut connecter sa propre boîte. Dans Applications d’entreprise &gt; mazeo &gt; Propriétés, mettez « Affectation requise » (Assignment required) sur Oui. Puis, dans Utilisateurs et groupes, ajoutez les personnes concernées : aucun autre compte de votre entreprise ne peut alors y connecter sa boîte. Deux précisions de Microsoft : il faut au moins le rôle Administrateur d’application cloud, et affecter un groupe entier demande une licence Entra ID P1 ou P2 (les groupes imbriqués ne comptent pas). Sans cette licence, ajoutez les personnes une par une.</p>
+<p><strong>Pour couper.</strong> Désactivez ou supprimez l’application mazeo dans Applications d’entreprise.</p>
+<h3>Google Workspace</h3>
+<p>L’application s’appelle « UNIPILE » : c’est celle de notre prestataire de connexion, et c’est le nom que Google affiche. Son identifiant client OAuth (Client ID) : <code>363584050897-m2f7bso75bpbis7cnqbhe4uqfjh20fju.apps.googleusercontent.com</code>. Elle demande six autorisations, qui ne valent que pour la boîte de la personne qui se connecte, après son propre accord. D’autres services reliés par ce prestataire peuvent utiliser la même application : l’approuver ne connecte aucune boîte, mais c’est une raison de plus de la réserver aux personnes concernées.</p>
+<div class="tab"><table><thead><tr><th>Autorisation</th><th>Ce que mazeo en fait</th></tr></thead><tbody>
+<tr><td data-l="Autorisation">gmail.readonly</td><td data-l="Ce que mazeo en fait">Recevoir les réponses des personnes prospectées et relever les en-têtes des échanges passés.</td></tr>
+<tr><td data-l="Autorisation">gmail.send</td><td data-l="Ce que mazeo en fait">Envoyer, depuis l’adresse de l’utilisateur, les emails qu’il a relus, et les invitations et rappels de ses rendez-vous.</td></tr>
+<tr><td data-l="Autorisation">gmail.modify</td><td data-l="Ce que mazeo en fait">Rien de plus : mazeo ne supprime, ne déplace ni ne modifie aucun email.</td></tr>
+<tr><td data-l="Autorisation">gmail.labels</td><td data-l="Ce que mazeo en fait">Rien : mazeo ne crée ni ne modifie aucun libellé.</td></tr>
+<tr><td data-l="Autorisation">calendar</td><td data-l="Ce que mazeo en fait">Lire les heures occupées de l’agenda.</td></tr>
+<tr><td data-l="Autorisation">calendar.events</td><td data-l="Ce que mazeo en fait">Créer, déplacer ou annuler les rendez-vous que ses contacts réservent sur sa page.</td></tr>
+</tbody></table></div>
+<p><strong>Pour approuver.</strong> Dans la console d’administration (admin.google.com), avec le droit « Paramètres du service » : Sécurité &gt; Contrôle des accès et des données &gt; Commandes des API &gt; Gérer l’accès des applications. Ajoutez l’application par son identifiant client, choisissez les utilisateurs concernés, puis l’accès « Approuvée ». Google indique que la modification peut prendre jusqu’à 24 heures, généralement moins.</p>
+<p><strong>Pour réserver mazeo à quelques personnes.</strong> Google applique ce réglage par unité organisationnelle, pas par groupe : placez les personnes concernées dans une unité, et n’approuvez l’application que pour elle.</p>
+<p><strong>Pour couper.</strong> Passez l’application à l’accès « Bloquée ». L’utilisateur peut aussi retirer l’accès depuis son compte Google.</p>
+<h3>Couper n’efface pas : comment effacer</h3>
+<p>Couper chez Microsoft ou Google arrête la lecture et l’envoi. Ce que mazeo a déjà enregistré y reste. Pour l’effacer, par exemple au départ d’un collaborateur, il y a trois moyens :</p>
+<ul>
+<li>l’utilisateur déconnecte sa boîte dans mazeo (Réglages) ;</li>
+<li>un administrateur de votre équipe dans mazeo retire l’utilisateur de l’équipe ;</li>
+<li>vous nous écrivez, et nous le faisons.</li>
+</ul>
+<p>Les délais et ce qui reste sont à la question 19.</p>
+<h3>La connexion à mazeo lui-même</h3>
+<p>Vos collaborateurs peuvent ouvrir mazeo avec leur compte Microsoft ou Google plutôt qu’avec un mot de passe. Vos règles de connexion, double authentification comprise, protègent alors aussi l’accès à mazeo. Côté Microsoft, ce bouton utilise une seconde application, qui ne demande que l’identité de la personne (openid, profile, email), identifiant <code>741fce4c-bce0-472d-8420-0f34e268adf5</code>. Elle n’ouvre aucune boîte. Si vos utilisateurs ne peuvent pas accepter eux-mêmes une application, approuvez-la et réservez-la de la même façon que la première. Vous ne pouvez pas rendre ce mode de connexion obligatoire : le mot de passe reste possible.</p>
+<h2 id="2-ce-que-mazeo-fait-de-la-boite">2. Ce que mazeo fait de la boîte</h2>
+<ul>
+<li><strong>Il envoie ce que l’utilisateur a relu</strong>, depuis son adresse, avec une copie cachée vers son CRM s’il en a donné l’adresse. Une seule exception pour les emails : quand un contact réserve lui-même un rendez-vous, l’invitation part sans nouveau clic, puis jusqu’à deux rappels, la veille et une heure avant. L’utilisateur peut couper les rappels.</li>
+<li><strong>Il garde les échanges avec les personnes prospectées</strong> : objet, texte et dates, jamais les pièces jointes reçues. Tout autre email passe par nos serveurs le temps d’être comparé à la liste de ces personnes, puis il est écarté : mazeo n’en garde que l’adresse du correspondant, la première et la dernière date, et le nombre d’emails.</li>
+<li><strong>Il relève les en-têtes des 24 derniers mois à la connexion</strong> (les mêmes informations, jamais l’objet ni le contenu), pour signaler à l’utilisateur avec qui il a déjà échangé.</li>
+<li><strong>Il relit l’historique d’une personne quand l’utilisateur commence à la prospecter</strong> : les échanges des 365 derniers jours avec elle seule, dont il garde au plus les six derniers.</li>
+<li><strong>Il cesse de lire dès que l’utilisateur arrête de prospecter une personne</strong> (client gagné, perdu ou retiré).</li>
+<li><strong>Il retire le texte des messages reçus au bout de 365 jours.</strong> Les messages écrits par l’utilisateur restent tant que son compte existe, ou jusqu’à ce qu’il déconnecte sa boîte. Le détail, et ce qui reste dans le suivi commercial, est à la question 19.</li>
+<li><strong>Il conserve une copie anonymisée des échanges</strong> pour améliorer les messages qu’il propose. Votre entreprise peut la refuser (question 16).</li>
+<li><strong>Seul l’utilisateur lit ses échanges dans mazeo.</strong> Les administrateurs de son équipe (les collaborateurs qui gèrent les membres et les réglages dans mazeo, et non votre service informatique) n’y ont pas accès, et l’équipe mazeo ne les ouvre qu’à sa demande ou si la loi l’exige.</li>
+<li><strong>Il ne suit pas l’ouverture des emails et ne détient aucun mot de passe de messagerie.</strong></li>
+</ul>
+<p><strong>Et LinkedIn ?</strong> L’utilisateur peut aussi connecter son compte LinkedIn. C’est facultatif, séparé de la boîte mail, et vous n’avez rien à approuver pour cela. mazeo y traite ses conversations, ses invitations et la liste de ses relations, et consulte par ce compte le profil public des personnes qu’il prospecte. Aucun message ne part sans son clic ; seules des invitations sans texte peuvent partir automatiquement, s’il active ce mode. Le détail est sur notre page <a href="https://www.mazeo.co/securite">Sécurité et confidentialité</a>, section 1.</p>
+<h2 id="3-nos-reponses-aux-criteres-d-une-evaluation-fournisseur">3. Nos réponses aux critères d’une évaluation fournisseur</h2>
+<div class="tab"><table><thead><tr><th>Critère</th><th>Ce que nous pouvons vous montrer</th><th>Ce que nous n’avons pas</th></tr></thead><tbody>
+<tr><td data-l="Critère">Maturité de l’entreprise</td><td data-l="Ce que nous pouvons vous montrer">MAZEO, société par actions simplifiée, RCS Paris 102 028 396. Responsabilité civile professionnelle chez Allianz, 1 M€ par an, avec une garantie cyberattaque ; les plafonds par type de dommage figurent sur l’attestation.</td><td data-l="Ce que nous n’avons pas">De l’ancienneté : mazeo est une jeune entreprise, tenue par ses deux fondateurs.</td></tr>
+<tr><td data-l="Critère">Authentification</td><td data-l="Ce que nous pouvons vous montrer">La boîte se connecte sur l’écran de Microsoft ou de Google : votre double authentification et vos règles d’accès s’y appliquent. Vos collaborateurs peuvent aussi ouvrir mazeo avec ce même compte.</td><td data-l="Ce que nous n’avons pas">Une double authentification propre à mazeo pour les comptes avec mot de passe, et le moyen d’imposer la connexion Microsoft ou Google.</td></tr>
+<tr><td data-l="Critère">Limitation des autorisations</td><td data-l="Ce que nous pouvons vous montrer">Des autorisations déléguées seulement, réservables à quelques personnes, révocables chez vous. Le tri des emails se fait côté serveur, à l’arrivée, et des essais automatisés le vérifient à chaque livraison.</td><td data-l="Ce que nous n’avons pas">Des autorisations aussi étroites que notre usage : Microsoft et Google ne les découpent pas plus finement, et Contacts.Read est demandée sans être utilisée.</td></tr>
+<tr><td data-l="Critère">Confidentialité</td><td data-l="Ce que nous pouvons vous montrer">Un accord de traitement des données (DPA) au nom de votre entreprise, la notification de toute violation sous 48 heures, aucun modèle d’IA entraîné sur vos données (questions 16 et 17), une copie anonymisée que vous pouvez refuser.</td><td data-l="Ce que nous n’avons pas">Un délégué à la protection des données désigné : nous avons un référent. Et un traitement entièrement européen : Anthropic, Resend et Vercel sont aux États-Unis, et des relais réseau d’Unipile sont hors d’Europe.</td></tr>
+<tr><td data-l="Critère">Garanties indépendantes</td><td data-l="Ce que nous pouvons vous montrer">Le rapport SOC 2 Type II et le test d’intrusion d’Unipile, qui détient l’accès aux boîtes. Les certifications de Supabase, de Vercel et d’Anthropic. Un droit d’audit, une fois par an ou après une violation de données, par vous ou par un auditeur indépendant, à vos frais et avec trente jours de préavis (article 12 du DPA).</td><td data-l="Ce que nous n’avons pas">Une certification en propre, et un test d’intrusion de mazeo par un prestataire extérieur.</td></tr>
+</tbody></table></div>
+<h2 id="4-nos-reponses-aux-24-questions-habituelles">4. Nos réponses aux 24 questions habituelles</h2>
+<h3>RGPD et contrat</h3>
+<details><summary>1. Proposez-vous un accord de traitement des données (DPA) ?</summary><div>
+<p>Oui. Il est publié sur <a href="https://www.mazeo.co/dpa">mazeo.co/dpa</a> et s’applique dès l’ouverture d’un compte. Nous l’établissons au nom de votre entreprise sur demande ; Romain Barbet, président, le signe pour MAZEO.</p>
+</div></details>
+<details><summary>2. Avez-vous un délégué à la protection des données (DPO) ?</summary><div>
+<p>Non. Le référent est Paul-Henri Blaiset, directeur général : <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>. C’est aussi le contact indiqué dans le DPA.</p>
+</div></details>
+<details><summary>3. Quels sont vos sous-traitants, et où sont-ils ?</summary><div>
+<p>Pour les données que vous nous confiez (annexe 1 du DPA) :</p>
+<ul>
+<li><strong>Supabase</strong> : base de données et traitements serveur, Union européenne (Irlande).</li>
+<li><strong>Unipile</strong> : connexion aux boîtes mail, à l’agenda et à LinkedIn, France (hébergement Scaleway). Pour une boîte Microsoft, il ne conserve que les en-têtes des emails ; pour une boîte Google, rien. Si un compte LinkedIn est connecté, il en conserve les conversations jusqu’à sa déconnexion. Ses relais réseau aux États-Unis, en Israël et à Singapour acheminent les connexions sans conserver de contenu, et son support passe par Intercom (États-Unis).</li>
+<li><strong>Anthropic</strong> : intelligence artificielle, États-Unis.</li>
+<li><strong>Resend</strong> : emails de service, États-Unis. Il envoie aussi le rappel d’un rendez-vous quand la boîte de l’utilisateur ne peut pas le faire.</li>
+<li><strong>Vercel</strong> : hébergement des fichiers de l’application, États-Unis et réseau mondial. Aucune donnée de vos échanges n’y est stockée, seulement des journaux d’accès techniques.</li>
+<li><strong>Sentry</strong> : suivi des erreurs, Union européenne, sans identité ni contenu de message.</li>
+</ul>
+<p>Pour les comptes des utilisateurs et la base de professionnels, dont mazeo est lui-même responsable, s’ajoutent Stripe (paiement, Irlande, avec sa maison mère aux États-Unis), Crisp (chat d’assistance, France), PostHog (mesure d’usage, société américaine, données hébergées dans l’Union européenne) et un prestataire de coordonnées professionnelles (question 23). Le détail est dans la <a href="https://www.mazeo.co/privacy">politique de confidentialité</a>, section 7.</p>
+<p>Avant tout ajout ou remplacement, le DPA prévoit l’information des administrateurs de votre équipe dans mazeo et un droit d’opposition (article 6). Pour que votre service informatique ou votre DPO soit prévenu aussi, donnez-nous son adresse à la signature du DPA.</p>
+</div></details>
+<details><summary>4. Des données sortent-elles de l’Union européenne ?</summary><div>
+<p>Oui, surtout vers les États-Unis :</p>
+<ul>
+<li><strong>vers Anthropic</strong> : le texte des échanges avec les personnes que l’utilisateur prospecte, et ce qui sert à rédiger un message (question 18) ;</li>
+<li><strong>vers Resend</strong> : le contenu des notifications (nom et photo du contact, classe de sa réponse, résumé de deux phrases, jamais le texte du message) et, si la boîte de l’utilisateur ne peut pas envoyer un rappel de rendez-vous, le nom, l’entreprise et l’adresse du contact, la date et le lien de visio ;</li>
+<li><strong>vers Vercel</strong> : des journaux d’accès techniques ;</li>
+<li><strong>par Unipile</strong> : des relais réseau aux États-Unis, en Israël et à Singapour, qui acheminent les connexions sans conserver de contenu, et un support par Intercom (États-Unis).</li>
+</ul>
+<p>Les transferts vers les États-Unis sont encadrés par la décision d’adéquation de la Commission européenne ou par ses clauses contractuelles types (article 13 du DPA). Pour Anthropic, ce sont les clauses contractuelles types, intégrées à son accord de traitement des données. Les relais réseau d’Unipile sont encadrés par l’accord de traitement d’Unipile.</p>
+</div></details>
+<details><summary>5. Comment gérez-vous une violation de données ?</summary><div>
+<p>Nous prévenons les administrateurs de votre équipe dans mazeo sans retard injustifié, et au plus tard 48 heures après en avoir pris connaissance (article 8 du DPA), ainsi que l’adresse de votre service informatique ou de votre DPO si vous nous l’avez donnée. La notification décrit la nature de la violation, les personnes et les données concernées, les conséquences probables, les mesures prises et un point de contact. Pour détecter un incident, nous nous appuyons sur le suivi des erreurs, les journaux de la base et de l’hébergement, et la trace de chaque affichage de coordonnées, utilisateur par utilisateur.</p>
+</div></details>
+<h3>Hébergement et sécurité</h3>
+<details><summary>6. Où sont les données, et comment l’application est-elle construite ?</summary><div>
+<ul>
+<li>L’application est une page web servie par Vercel. Elle s’exécute dans le navigateur et lit la base avec le compte de l’utilisateur connecté.</li>
+<li>La base de données (PostgreSQL), l’authentification et les fonctions serveur tournent chez Supabase, en Irlande. La base applique elle-même le cloisonnement, ligne par ligne : un utilisateur ne peut pas lire les échanges d’un autre.</li>
+<li>Unipile (France) détient, chiffrées, les autorisations d’accès aux messageries. mazeo ne conserve qu’un identifiant de compte, un nom d’affichage et un statut.</li>
+<li>L’intelligence artificielle n’est appelée que par les fonctions serveur, jamais depuis le navigateur.</li>
+</ul>
+</div></details>
+<details><summary>7. Faites-vous réaliser des audits et des tests d’intrusion ?</summary><div>
+<p>Pas encore de test d’intrusion de mazeo par un prestataire extérieur. En place : des contrôles automatiques à chaque mise en production, dont la recherche de secrets dans le code, une relecture (au plus tard dans les 24 heures pour un correctif urgent), des essais automatisés des règles d’accès, et des revues de sécurité du code, la dernière en novembre 2026.</p>
+<p>Pour la partie la plus sensible, la connexion aux messageries, Unipile est audité SOC 2 Type II par un cabinet indépendant (rapport du 20 octobre 2026, sur le critère Sécurité) et fait réaliser chaque année un test d’intrusion par un prestataire extérieur. Nous vous transmettons les deux rapports.</p>
+</div></details>
+<details><summary>8. Êtes-vous certifiés ?</summary><div>
+<p>Non, mazeo n’a pas de certification en propre ; nos mesures sont engagées par contrat (annexe 3 du DPA). Nos prestataires le sont : Supabase (ISO 27001, SOC 2 Type II), Vercel (ISO 27001, SOC 2 Type II), Anthropic (ISO 27001, ISO 42001, SOC 2 Type II), Unipile (SOC 2 Type II). Les paiements passent par Stripe (PCI-DSS niveau 1).</p>
+</div></details>
+<details><summary>9. Les données sont-elles chiffrées ?</summary><div>
+<p>Oui. En transit : HTTPS (TLS) sur toutes les connexions. Au repos : Supabase chiffre la base et ses sauvegardes en AES-256. Unipile conserve chiffrées les autorisations d’accès aux messageries. Les mots de passe des utilisateurs sont hachés par le service d’authentification : mazeo ne peut pas les lire.</p>
+</div></details>
+<details><summary>10. Qui, chez mazeo, accède aux données ?</summary><div>
+<p>Aujourd’hui, les deux fondateurs et personne d’autre ; le DPA limite cet accès aux membres de l’équipe qui en ont besoin. Les outils d’administration (hébergement, base, dépôt de code) sont protégés par une double authentification. Ils n’ouvrent les échanges d’un client qu’à sa demande, pour résoudre un problème qu’il a signalé, ou si la loi l’exige (article 4 du DPA). Dans votre équipe, les administrateurs n’ont accès ni aux messages ni aux comptes connectés de leurs collègues. L’annexe 3 du DPA réserve le cas où votre entreprise l’aurait prévu dans ses réglages : aucun réglage de ce type n’existe aujourd’hui.</p>
+</div></details>
+<h3>Autorisations Microsoft Graph</h3>
+<details><summary>11. Pourquoi demander Contacts.Read ?</summary><div>
+<p>Elle n’est pas utilisée : mazeo ne lit ni n’écrit rien dans le carnet d’adresses. Elle est demandée d’avance, parce qu’une autorisation ajoutée plus tard obligerait chaque utilisateur à reconnecter sa boîte et chaque entreprise à approuver de nouveau.</p>
+</div></details>
+<details><summary>12. Comptez-vous vous en servir ?</summary><div>
+<p>Elle est demandée en prévision de fonctions à venir ; aucune n’est en service, et aucune n’a de date. Notre page Sécurité et notre politique de confidentialité seront mises à jour avant toute utilisation.</p>
+</div></details>
+<details><summary>13. Comment limitez-vous l’usage de Mail.ReadWrite et de Calendars.ReadWrite ?</summary><div>
+<ul>
+<li><strong>Des autorisations déléguées seulement.</strong> Elles n’agissent que pour la personne qui connecte sa propre boîte.</li>
+<li><strong>Un tri côté serveur, à l’arrivée de chaque message.</strong> Seuls sont gardés les échanges avec les personnes que l’utilisateur prospecte. Des autres, ni texte, ni objet, ni pièce jointe : seulement l’adresse du correspondant, la première et la dernière date, et le nombre d’emails.</li>
+<li><strong>Un historique limité.</strong> À la connexion, mazeo relève les en-têtes des 24 derniers mois, sans les indésirables, la corbeille ni les brouillons.</li>
+<li><strong>Une règle unique et testée.</strong> Elle décide quelles personnes sont suivies, et des essais automatisés la vérifient à chaque livraison sur tous les chemins par lesquels un message peut entrer.</li>
+<li><strong>Une écriture limitée à l’envoi.</strong> mazeo ne supprime ni ne déplace aucun email.</li>
+<li><strong>L’agenda.</strong> mazeo calcule les heures occupées sans les conserver. Il n’y écrit que les rendez-vous réservés sur la page de l’utilisateur, pour les créer, les déplacer ou les annuler. Si la détection des rendez-vous est active sur le compte, il compare aussi les invités des rendez-vous à venir aux personnes prospectées, et ne garde que la date et l’identifiant du rendez-vous trouvé.</li>
+</ul>
+</div></details>
+<details><summary>14. Peut-on restreindre l’accès à un groupe d’utilisateurs ?</summary><div>
+<p>Oui, par le réglage « Affectation requise » décrit à la partie 1. Chaque utilisateur autorisé doit en plus connecter lui-même sa boîte.</p>
+</div></details>
+<h3>Intelligence artificielle</h3>
+<details><summary>15. Quels fournisseurs d’IA utilisez-vous ?</summary><div>
+<p>Un seul : Anthropic (modèles Claude), par son API, appelée depuis nos fonctions serveur.</p>
+</div></details>
+<details><summary>16. Nos données servent-elles à entraîner des modèles ?</summary><div>
+<p>Non. Les conditions commerciales d’Anthropic lui interdisent d’entraîner ses modèles sur les contenus envoyés par son API. Unipile nous a confirmé par écrit qu’aucune donnée traitée pour notre compte n’entraîne de modèle d’IA. mazeo n’entraîne pas de modèle. Deux points à connaître :</p>
+<ul>
+<li><strong>La copie anonymisée (article 9 du DPA).</strong> mazeo garde une copie anonymisée de chaque échange, répondu ou non, pour améliorer les messages qu’il propose. Elle est faite trente jours après la fin de l’échange, ou juste avant l’effacement de son texte si celui-ci vient plus tôt (déconnexion, suppression du compte, fin du contrat). Elle ne porte aucune clé vers son origine : ni utilisateur, ni équipe, ni contact, ni entreprise. Tant que l’échange d’origine reste dans mazeo, un rapprochement par comparaison des textes resterait techniquement possible : mazeo s’interdit de le faire. Pour refuser cette copie, un administrateur de votre équipe dans mazeo décoche la case dans Réglages ▸ Envois. Le refus ne vaut que pour ce qui n’est pas encore copié : pour que rien ne le soit, faites-le dès l’ouverture du compte.</li>
+<li><strong>La protection des personnes contactées (article 9 bis du DPA).</strong> Pour qu’une même personne ne soit pas trop sollicitée ni ne reçoive de plusieurs clients des messages trop semblables, mazeo rapproche, côté serveur, le fait qu’elle est suivie, la date de ses derniers messages et les actualités qui lui ont déjà été citées. Rien de vos échanges n’est montré à un autre client.</li>
+</ul>
+<p>Pour ces deux opérations, mazeo agit pour son propre compte, avec l’autorisation écrite que lui donne le DPA.</p>
+</div></details>
+<details><summary>17. Est-ce un engagement contractuel ?</summary><div>
+<p>Oui pour Anthropic, le seul fournisseur d’IA : l’annexe 1 du DPA le dit (« pas d’entraînement de modèles sur ces contenus »), et ses conditions commerciales l’interdisent. Pour Unipile et pour mazeo, ce sont des déclarations écrites : la sienne, et la réponse 16 de ce dossier. Anthropic supprime les contenus reçus par son API sous 30 jours, sauf obligation légale ou contenu signalé comme contraire à sa politique d’usage.</p>
+</div></details>
+<details><summary>18. Quelles données passent par l’IA ?</summary><div>
+<p>Trois cas, et aucun autre email n’est transmis à l’IA :</p>
+<ul>
+<li><strong>Quand une personne prospectée répond</strong>, la conversation est envoyée à Anthropic, qui la résume, la classe, met à jour l’étape du suivi et propose une réponse. Les derniers emails relus quand l’utilisateur commence à prospecter une personne peuvent suivre le même chemin.</li>
+<li><strong>Quand mazeo prépare un message</strong>, il envoie la description de votre offre, les informations professionnelles publiques du destinataire, la conversation en cours et les notes de suivi que l’utilisateur a écrites sur cette étape. L’utilisateur relit le brouillon et décide de l’envoyer.</li>
+<li><strong>Pour la copie anonymisée</strong>, une première passe automatique retire adresses, numéros, liens, signatures et noms connus. Anthropic retire ensuite ce qui pourrait encore identifier quelqu’un, et un contrôle final refuse tout texte où subsiste un identifiant connu.</li>
+</ul>
+</div></details>
+<h3>Conservation et suppression</h3>
+<details><summary>19. Combien de temps gardez-vous les données ?</summary><div>
+<p>Les durées sont à l’annexe 2 du DPA :</p>
+<ul>
+<li><strong>Texte des messages reçus et résumé de l’IA</strong> : au plus 365 jours après leur réception. L’objet des emails et les courtes phrases recopiées dans l’historique de la fiche, dont le résumé d’une réponse, restent avec le suivi commercial.</li>
+<li><strong>Messages écrits par l’utilisateur</strong> : tant que son compte existe, ou jusqu’à la déconnexion de sa dernière boîte. Le texte envoyé pour une étape du suivi reste, lui, avec le suivi commercial.</li>
+<li><strong>Emails et en-têtes après la déconnexion de la dernière boîte</strong> : supprimés aujourd’hui en moins de dix minutes ; le DPA nous engage sur 24 heures au plus.</li>
+<li><strong>Suivi commercial (listes, étapes, notes, textes envoyés pour une étape)</strong> : tant que le compte existe, ou jusqu’à votre demande d’effacement.</li>
+<li><strong>Rendez-vous réservés ou détectés</strong> : au plus 12 mois après leur date. Les heures de l’agenda ne sont jamais conservées.</li>
+<li><strong>Journaux techniques, sans contenu</strong> : 30 jours.</li>
+<li><strong>Copie anonymisée</strong> : sans limite de durée.</li>
+</ul>
+</div></details>
+<details><summary>20. Que deviennent les données à la fin du contrat ?</summary><div>
+<ul>
+<li><strong>Le jour même</strong>, les boîtes mail et les comptes LinkedIn connectés sont fermés chez Unipile, et les envois en attente sont annulés.</li>
+<li><strong>Pendant 30 jours</strong>, vous pouvez demander une copie des données confiées, dans un format courant.</li>
+<li><strong>Au plus tard 30 jours après la fin</strong>, mazeo supprime toutes les données confiées et n’en garde qu’une trace sans contenu (le nombre de lignes effacées).</li>
+<li><strong>Restent</strong> la facturation (obligation légale), la copie anonymisée, faite au plus tard juste avant l’effacement si vous ne l’avez pas refusée, et les informations professionnelles publiques de notre base commune (articles 9 à 11 du DPA).</li>
+</ul>
+</div></details>
+<details><summary>21. Et les sauvegardes ?</summary><div>
+<p>Supabase sauvegarde la base chaque jour. Les sauvegardes sont chiffrées et conservées 7 jours : une donnée supprimée en disparaît donc au plus tard 7 jours après.</p>
+</div></details>
+<h3>Données de prospection</h3>
+<details><summary>22. D’où viennent les données sur les personnes prospectées ?</summary><div>
+<p>mazeo constitue une base des entreprises et des professionnels du secteur des études en France, à partir de sources publiques : profils professionnels publics, sites des entreprises, registre du commerce, offres d’emploi, appels d’offres, réseaux sociaux professionnels. Les emails et téléphones professionnels viennent d’un prestataire spécialisé, interrogé seulement pour les personnes qu’un utilisateur choisit. mazeo est responsable de ce traitement, sur le fondement de l’intérêt légitime. Aucun message, aucun nom de personne et aucune adresse venant de vos échanges ou de vos fichiers ne rejoint cette base. Peuvent seulement y entrer le nom et le site d’une entreprise qu’elle ne contient pas, des intitulés de poste regroupés et, si un compte LinkedIn est connecté, l’identifiant, le titre, le poste et la photo publics d’un profil qu’elle contient déjà (article 10 du DPA).</p>
+</div></details>
+<details><summary>23. Comment contrôlez-vous le prestataire de coordonnées ?</summary><div>
+<p>Nous l’examinons avant usage (lieu, documentation de sécurité, accord de traitement des données). Il n’est interrogé que pour les personnes qu’un utilisateur choisit, et chaque affichage de coordonnées est tracé, utilisateur par utilisateur. Seules des données professionnelles sont traitées.</p>
+</div></details>
+<details><summary>24. Comment une personne exerce-t-elle ses droits ?</summary><div>
+<p>Elle écrit à l’adresse de notre politique de confidentialité (<a href="mailto:romain.barbet@mazeo.co">romain.barbet@mazeo.co</a>) ou à notre référent (question 2) ; nous répondons sous un mois, et une personne qui s’oppose est supprimée de la base. Pour les données que vous nous confiez, c’est votre entreprise qui est responsable du traitement : nous vous transmettons sans délai toute demande reçue et nous vous assistons (article 7 du DPA).</p>
+</div></details>
+<h3>Deux questions qui reviennent aussi</h3>
+<details><summary>Que se passe-t-il en cas de panne grave ?</summary><div>
+<p>Nous n’avons pas de plan de reprise écrit. En pratique, l’application se remet en ligne en moins d’une heure depuis notre dépôt de code, et la base se restaure en quelques heures depuis la sauvegarde de la veille : au pire, 24 heures de données sont perdues.</p>
+</div></details>
+<details><summary>Tenez-vous un registre des traitements, et nous aidez-vous pour une analyse d’impact ?</summary><div>
+<p>Oui pour le registre, dont l’extrait qui vous concerne est disponible sur demande. Pour une analyse d’impact que vous menez, nous vous fournissons les informations nécessaires (article 7 du DPA).</p>
+</div></details>
+<h2 id="5-les-pieces-que-nous-vous-transmettons">5. Les pièces que nous vous transmettons</h2>
+<p>Quatre documents ne sont pas publics, ou sont établis à votre nom. Ils accompagnent ce dossier ou vous sont envoyés sur simple demande à <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>.</p>
+<div class="tab"><table><thead><tr><th>Pièce</th><th>Ce qu’elle prouve</th><th>Diffusion</th></tr></thead><tbody>
+<tr><td data-l="Pièce">Accord de traitement des données (DPA), au nom de votre entreprise</td><td data-l="Ce qu’elle prouve">Nos engagements : confidentialité, incidents sous 48 heures, audit, suppression</td><td data-l="Diffusion">À signer par les deux parties</td></tr>
+<tr><td data-l="Pièce">Rapport SOC 2 Type II d’Unipile</td><td data-l="Ce qu’elle prouve">L’audit indépendant du prestataire qui détient l’accès aux boîtes</td><td data-l="Diffusion">Confidentiel, réservé à votre évaluation</td></tr>
+<tr><td data-l="Pièce">Rapport de test d’intrusion d’Unipile</td><td data-l="Ce qu’elle prouve">Le test annuel de ce même prestataire, par un tiers</td><td data-l="Diffusion">Réservé à votre service informatique</td></tr>
+<tr><td data-l="Pièce">Attestation de responsabilité civile professionnelle (Allianz)</td><td data-l="Ce qu’elle prouve">La couverture de mazeo, cyberattaque comprise, avec ses plafonds</td><td data-l="Diffusion">Confidentiel</td></tr>
+</tbody></table></div>
+<p><strong>Pour aller plus loin</strong> : <a href="https://www.mazeo.co/securite">Sécurité et confidentialité</a>, <a href="https://www.mazeo.co/dpa">accord de traitement des données</a>, <a href="https://www.mazeo.co/privacy">politique de confidentialité</a>.</p>
+<p>Une question qui n’est pas ici ? Écrivez à <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a> : nous répondons par écrit, ou lors d’un appel de 20 minutes avec votre équipe informatique.</p>
+</div>
+<div data-lang="en">
+<h1>The pack for your IT department</h1>
+<p class="updated">Updated on December 16, 2026 · <a href="#" class="print-link">Print or save as PDF</a></p>
+<p class="lead">This pack is for the IT department of a company where an employee wants to connect their mailbox to mazeo (app.mazeo.co), a sales prospecting tool. It explains what you approve, what mazeo does with the mailbox, where the data goes, and what we do not have.</p>
+<div class="box"><h2 id="the-essentials">The essentials</h2>
+<ul>
+<li><strong>What you approve.</strong> A Microsoft or Google application that acts only for the people who connect their own mailbox. Your approval alone opens no mailbox. Once a mailbox is connected, the permission covers all of it: it is mazeo, on the server side, that limits what it keeps.</li>
+<li><strong>What stays in your hands.</strong> You can restrict mazeo to a few people and cut off access at any time, on your side (part 1).</li>
+<li><strong>What mazeo keeps.</strong> The exchanges with the people the user is prospecting. Other emails pass through our servers just long enough to be sorted, then are discarded: mazeo keeps neither their subject, nor their text, nor their attachments (part 2).</li>
+<li><strong>Where the data goes.</strong> The database is in Ireland. The mailbox connection is hosted in France, with network relays, some of them outside Europe (question 3). The text of exchanges with prospects is sent to Anthropic, in the United States, which does not train its models on it.</li>
+<li><strong>What we do not have.</strong> mazeo has no certification of its own, no penetration test carried out by an outside firm, and no two-factor authentication of its own for accounts opened with a password (part 3).</li>
+</ul></div>
+<nav class="toc" aria-label="Contents"><ul><li><a href="#1-what-you-approve-and-how-to-restrict-it-to-a-few-people">1. What you approve, and how to restrict it to a few people</a></li><li><a href="#2-what-mazeo-does-with-the-mailbox">2. What mazeo does with the mailbox</a></li><li><a href="#3-our-answers-to-the-criteria-of-a-vendor-assessment">3. Our answers to the criteria of a vendor assessment</a></li><li><a href="#4-our-answers-to-the-24-usual-questions">4. Our answers to the 24 usual questions</a></li><li><a href="#5-the-documents-we-send-you">5. The documents we send you</a></li></ul></nav>
+
+<h2 id="1-what-you-approve-and-how-to-restrict-it-to-a-few-people">1. What you approve, and how to restrict it to a few people</h2>
+<h3>Microsoft 365</h3>
+<p>The application is called "mazeo", and Microsoft has verified its publisher. Its Application ID: <code>9cb92d06-024c-4c25-bd3a-eef23433a51a</code>. All six permissions are delegated; none is an application permission.</p>
+<div class="tab"><table><thead><tr><th>Permission</th><th>What Microsoft displays</th><th>What mazeo does with it</th></tr></thead><tbody>
+<tr><td data-l="Permission">User.Read</td><td data-l="What Microsoft displays">Sign you in and read your profile</td><td data-l="What mazeo does with it">Know which mailbox is connected (name, address).</td></tr>
+<tr><td data-l="Permission">Mail.ReadWrite</td><td data-l="What Microsoft displays">Read and write access to your mail</td><td data-l="What mazeo does with it">Receive replies from prospects. mazeo deletes and moves no email.</td></tr>
+<tr><td data-l="Permission">Mail.Send</td><td data-l="What Microsoft displays">Send mail as you</td><td data-l="What mazeo does with it">Send, from the user's address, the emails they have reviewed, and the invitations and reminders for their meetings.</td></tr>
+<tr><td data-l="Permission">Calendars.ReadWrite</td><td data-l="What Microsoft displays">Have full access to your calendars</td><td data-l="What mazeo does with it">Read busy times, and create, move or cancel the meetings that contacts book on the user's page. For other meetings, mazeo neither uses nor keeps the title or content (question 13).</td></tr>
+<tr><td data-l="Permission">Contacts.Read</td><td data-l="What Microsoft displays">Read your contacts</td><td data-l="What mazeo does with it">Nothing today: mazeo does not read the address book. It is requested in advance, because a permission added later would force every mailbox to reconnect.</td></tr>
+<tr><td data-l="Permission">offline_access</td><td data-l="What Microsoft displays">Maintain access to data you have given it access to</td><td data-l="What mazeo does with it">Stay connected without asking for the password again, until the mailbox is disconnected.</td></tr>
+</tbody></table></div>
+<p><strong>To approve.</strong> If your employee has already tried to connect their mailbox, their request is waiting in the Microsoft Entra admin center (entra.microsoft.com) &gt; Enterprise applications &gt; Admin consent requests. You can also approve directly through this link:</p>
+<p><a href="https://login.microsoftonline.com/organizations/adminconsent?client_id=9cb92d06-024c-4c25-bd3a-eef23433a51a">https://login.microsoftonline.com/organizations/adminconsent?client_id=9cb92d06-024c-4c25-bd3a-eef23433a51a</a></p>
+<p>No mazeo page appears after you consent: the consent is recorded at Microsoft and can be checked in Enterprise applications &gt; mazeo &gt; Permissions.</p>
+<p><strong>To restrict mazeo to a few people.</strong> Do it right after approving: without this setting, every account in your company can connect its own mailbox. In Enterprise applications &gt; mazeo &gt; Properties, set "Assignment required" to Yes. Then, in Users and groups, add the people concerned: no other account in your company can then connect its mailbox. Two points from Microsoft: you need at least the Cloud Application Administrator role, and assigning a whole group requires a Microsoft Entra ID P1 or P2 license (nested groups are not supported). Without that license, add people one by one.</p>
+<p><strong>To cut off access.</strong> Disable or delete the mazeo application in Enterprise applications.</p>
+<h3>Google Workspace</h3>
+<p>The application is called "UNIPILE": it belongs to our connection provider, and that is the name Google displays. Its OAuth Client ID: <code>363584050897-m2f7bso75bpbis7cnqbhe4uqfjh20fju.apps.googleusercontent.com</code>. It requests six permissions, which apply only to the mailbox of the person who connects, after their own consent. Other services linked through this provider may use the same application: approving it connects no mailbox, but it is one more reason to restrict it to the people concerned.</p>
+<div class="tab"><table><thead><tr><th>Permission</th><th>What mazeo does with it</th></tr></thead><tbody>
+<tr><td data-l="Permission">gmail.readonly</td><td data-l="What mazeo does with it">Receive replies from prospects and read the headers of past exchanges.</td></tr>
+<tr><td data-l="Permission">gmail.send</td><td data-l="What mazeo does with it">Send, from the user's address, the emails they have reviewed, and the invitations and reminders for their meetings.</td></tr>
+<tr><td data-l="Permission">gmail.modify</td><td data-l="What mazeo does with it">Nothing more: mazeo deletes, moves and modifies no email.</td></tr>
+<tr><td data-l="Permission">gmail.labels</td><td data-l="What mazeo does with it">Nothing: mazeo creates and modifies no label.</td></tr>
+<tr><td data-l="Permission">calendar</td><td data-l="What mazeo does with it">Read the calendar's busy times.</td></tr>
+<tr><td data-l="Permission">calendar.events</td><td data-l="What mazeo does with it">Create, move or cancel the meetings that contacts book on the user's page.</td></tr>
+</tbody></table></div>
+<p><strong>To approve.</strong> In the Admin console (admin.google.com), with the Service Settings administrator privilege: Security &gt; Access and data control &gt; API controls &gt; Manage App Access. Add the application by its client ID, choose the users concerned, then the "Trusted" access. Google says the change can take up to 24 hours, but typically happens more quickly.</p>
+<p><strong>To restrict mazeo to a few people.</strong> Google applies this setting by organizational unit, not by group: place the people concerned in one unit, and approve the application for that unit only.</p>
+<p><strong>To cut off access.</strong> Set the application to "Blocked". The user can also remove access from their Google account.</p>
+<h3>Cutting off access does not erase: how to erase</h3>
+<p>Cutting off access at Microsoft or Google stops reading and sending. What mazeo has already recorded stays there. To erase it, for example when an employee leaves, there are three ways:</p>
+<ul>
+<li>the user disconnects their mailbox in mazeo (Settings);</li>
+<li>an administrator of your team in mazeo removes the user from the team;</li>
+<li>you write to us, and we do it.</li>
+</ul>
+<p>Timeframes, and what remains, are in question 19.</p>
+<h3>Signing in to mazeo itself</h3>
+<p>Your employees can open mazeo with their Microsoft or Google account instead of a password. Your sign-in rules, two-factor authentication included, then also protect access to mazeo. On the Microsoft side, this button uses a second application, which requests only the person's identity (openid, profile, email), ID <code>741fce4c-bce0-472d-8420-0f34e268adf5</code>. It opens no mailbox. If your users cannot consent to an application themselves, approve and restrict it the same way as the first one. You cannot make this sign-in method mandatory: the password remains possible.</p>
+<h2 id="2-what-mazeo-does-with-the-mailbox">2. What mazeo does with the mailbox</h2>
+<ul>
+<li><strong>It sends what the user has reviewed</strong>, from their address, with a blind copy to their CRM if they have given its address. One exception for emails: when a contact books a meeting themselves, the invitation goes out without another click, followed by up to two reminders, the day before and one hour before. The user can turn the reminders off.</li>
+<li><strong>It keeps the exchanges with prospects</strong>: subject, text and dates, never the attachments received. Any other email passes through our servers just long enough to be compared with the list of these people, then it is discarded: mazeo keeps only the correspondent's address, the first and last dates, and the number of emails.</li>
+<li><strong>It reads the headers of the last 24 months at connection</strong> (the same information, never the subject or content), to show the user who they have already been in touch with.</li>
+<li><strong>It re-reads a person's history when the user starts prospecting them</strong>: the exchanges of the last 365 days with that person only, of which it keeps at most the last six.</li>
+<li><strong>It stops reading as soon as the user stops prospecting a person</strong> (deal won, lost or removed).</li>
+<li><strong>It removes the text of received messages after 365 days.</strong> Messages written by the user stay as long as their account exists, or until they disconnect their mailbox. The detail, and what remains in the sales follow-up, is in question 19.</li>
+<li><strong>It keeps an anonymised copy of the exchanges</strong> to improve the messages it suggests. Your company can opt out (question 16).</li>
+<li><strong>Only the user reads their exchanges in mazeo.</strong> The administrators of their team (the colleagues who manage members and settings in mazeo, not your IT department) have no access to them, and the mazeo team opens them only at the user's request or if the law requires it.</li>
+<li><strong>It does not track email opens and holds no mailbox password.</strong></li>
+</ul>
+<p><strong>What about LinkedIn?</strong> The user can also connect their LinkedIn account. It is optional, separate from the mailbox, and you have nothing to approve for it. mazeo processes their conversations, their invitations and their list of connections, and uses this account to view the public profile of the people they prospect. No message goes out without their click; only invitations without a note can go out automatically, if they turn this mode on. The detail is on our <a href="https://www.mazeo.co/securite?lang=en">Security and privacy</a> page, section 1.</p>
+<h2 id="3-our-answers-to-the-criteria-of-a-vendor-assessment">3. Our answers to the criteria of a vendor assessment</h2>
+<div class="tab"><table><thead><tr><th>Criterion</th><th>What we can show you</th><th>What we do not have</th></tr></thead><tbody>
+<tr><td data-l="Criterion">Company maturity</td><td data-l="What we can show you">MAZEO, a French simplified joint-stock company (société par actions simplifiée), Paris Trade and Companies Register (RCS) 102 028 396. Professional liability insurance with Allianz, €1M per year, with cyberattack coverage; the limits per type of damage are on the certificate.</td><td data-l="What we do not have">A long track record: mazeo is a young company, run by its two founders.</td></tr>
+<tr><td data-l="Criterion">Authentication</td><td data-l="What we can show you">The mailbox connects on the Microsoft or Google screen: your two-factor authentication and access rules apply there. Your employees can also open mazeo with that same account.</td><td data-l="What we do not have">Two-factor authentication of mazeo's own for password accounts, and a way to make Microsoft or Google sign-in mandatory.</td></tr>
+<tr><td data-l="Criterion">Least privilege</td><td data-l="What we can show you">Delegated permissions only, restrictable to a few people, revocable on your side. Emails are sorted on the server, on arrival, and automated tests check this at every release.</td><td data-l="What we do not have">Permissions as narrow as our use: Microsoft and Google do not split them more finely, and Contacts.Read is requested without being used.</td></tr>
+<tr><td data-l="Criterion">Confidentiality</td><td data-l="What we can show you">A data processing agreement (DPA) in your company's name, notification of any breach within 48 hours, no AI model trained on your data (questions 16 and 17), an anonymised copy you can opt out of.</td><td data-l="What we do not have">An appointed data protection officer: we have a designated contact. And fully European processing: Anthropic, Resend and Vercel are in the United States, and some of Unipile's network relays are outside Europe.</td></tr>
+<tr><td data-l="Criterion">Independent assurance</td><td data-l="What we can show you">The SOC 2 Type II report and the penetration test of Unipile, which holds access to the mailboxes. The certifications of Supabase, Vercel and Anthropic. An audit right, once a year or after a data breach, by you or an independent auditor, at your expense and with thirty days' notice (article 12 of the DPA).</td><td data-l="What we do not have">A certification of our own, and a penetration test of mazeo by an outside firm.</td></tr>
+</tbody></table></div>
+<h2 id="4-our-answers-to-the-24-usual-questions">4. Our answers to the 24 usual questions</h2>
+<h3>GDPR and contract</h3>
+<details><summary>1. Do you offer a data processing agreement (DPA)?</summary><div>
+<p>Yes. It is published at <a href="https://www.mazeo.co/dpa?lang=en">mazeo.co/dpa</a> and applies as soon as an account is opened. We draw it up in your company's name on request; Romain Barbet, president, signs it for MAZEO.</p>
+</div></details>
+<details><summary>2. Do you have a data protection officer (DPO)?</summary><div>
+<p>No. The designated contact is Paul-Henri Blaiset, managing director: <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>. He is also the contact named in the DPA.</p>
+</div></details>
+<details><summary>3. Who are your subprocessors, and where are they?</summary><div>
+<p>For the data you entrust to us (annex 1 of the DPA):</p>
+<ul>
+<li><strong>Supabase</strong>: database and server processing, European Union (Ireland).</li>
+<li><strong>Unipile</strong>: connection to mailboxes, calendars and LinkedIn, France (hosted by Scaleway). For a Microsoft mailbox, it keeps only the email headers; for a Google mailbox, nothing. If a LinkedIn account is connected, it keeps its conversations until it is disconnected. Its network relays in the United States, Israel and Singapore route connections without storing any content, and its support runs through Intercom (United States).</li>
+<li><strong>Anthropic</strong>: artificial intelligence, United States.</li>
+<li><strong>Resend</strong>: service emails, United States. It also sends a meeting reminder when the user's mailbox cannot.</li>
+<li><strong>Vercel</strong>: hosting of the application's files, United States and global network. None of your exchange data is stored there, only technical access logs.</li>
+<li><strong>Sentry</strong>: error tracking, European Union, with no identity and no message content.</li>
+</ul>
+<p>For user accounts and the database of professionals, for which mazeo is itself the controller, there are also Stripe (payment, Ireland, with its parent company in the United States), Crisp (support chat, France), PostHog (usage analytics, an American company, data hosted in the European Union) and a provider of professional contact details (question 23). The detail is in the <a href="https://www.mazeo.co/privacy?lang=en">privacy policy</a>, section 7.</p>
+<p>Before any addition or replacement, the DPA provides for informing the administrators of your team in mazeo, and a right to object (article 6). For your IT department or your DPO to be notified as well, give us their address when the DPA is signed.</p>
+</div></details>
+<details><summary>4. Does any data leave the European Union?</summary><div>
+<p>Yes, mainly to the United States:</p>
+<ul>
+<li><strong>to Anthropic</strong>: the text of exchanges with the people the user prospects, and what is used to draft a message (question 18);</li>
+<li><strong>to Resend</strong>: the content of notifications (the contact's name and photo, the category of their reply, a two-sentence summary, never the text of the message) and, if the user's mailbox cannot send a meeting reminder, the contact's name, company and address, the date and the video call link;</li>
+<li><strong>to Vercel</strong>: technical access logs;</li>
+<li><strong>through Unipile</strong>: network relays in the United States, Israel and Singapore, which route connections without storing any content, and support through Intercom (United States).</li>
+</ul>
+<p>Transfers to the United States are covered by the European Commission's adequacy decision or by its standard contractual clauses (article 13 of the DPA). For Anthropic, these are the standard contractual clauses, built into its data processing agreement. Unipile's network relays are covered by Unipile's data processing agreement.</p>
+</div></details>
+<details><summary>5. How do you handle a data breach?</summary><div>
+<p>We notify the administrators of your team in mazeo without undue delay, and no later than 48 hours after becoming aware of it (article 8 of the DPA), as well as the address of your IT department or your DPO if you have given it to us. The notification describes the nature of the breach, the people and data concerned, the likely consequences, the measures taken and a point of contact. To detect an incident, we rely on error tracking, the database and hosting logs, and the record of every display of contact details, user by user.</p>
+</div></details>
+<h3>Hosting and security</h3>
+<details><summary>6. Where is the data, and how is the application built?</summary><div>
+<ul>
+<li>The application is a web page served by Vercel. It runs in the browser and reads the database with the signed-in user's account.</li>
+<li>The database (PostgreSQL), authentication and server functions run at Supabase, in Ireland. The database itself enforces isolation, row by row: one user cannot read another's exchanges.</li>
+<li>Unipile (France) holds the mailbox access authorizations, encrypted. mazeo keeps only an account ID, a display name and a status.</li>
+<li>Artificial intelligence is called only by the server functions, never from the browser.</li>
+</ul>
+</div></details>
+<details><summary>7. Do you have audits and penetration tests carried out?</summary><div>
+<p>No penetration test of mazeo by an outside firm yet. In place: automatic checks at every production release, including a search for secrets in the code, a review (within 24 hours at the latest for an urgent fix), automated tests of the access rules, and security reviews of the code, the most recent in November 2026.</p>
+<p>For the most sensitive part, the mailbox connection, Unipile is audited SOC 2 Type II by an independent firm (report dated October 20, 2026, on the Security criterion) and has a penetration test carried out every year by an outside firm. We send you both reports.</p>
+</div></details>
+<details><summary>8. Are you certified?</summary><div>
+<p>No, mazeo has no certification of its own; our measures are committed to by contract (annex 3 of the DPA). Our providers are certified: Supabase (ISO 27001, SOC 2 Type II), Vercel (ISO 27001, SOC 2 Type II), Anthropic (ISO 27001, ISO 42001, SOC 2 Type II), Unipile (SOC 2 Type II). Payments go through Stripe (PCI-DSS level 1).</p>
+</div></details>
+<details><summary>9. Is the data encrypted?</summary><div>
+<p>Yes. In transit: HTTPS (TLS) on all connections. At rest: Supabase encrypts the database and its backups with AES-256. Unipile keeps the mailbox access authorizations encrypted. Users' passwords are hashed by the authentication service: mazeo cannot read them.</p>
+</div></details>
+<details><summary>10. Who at mazeo has access to the data?</summary><div>
+<p>Today, the two founders and no one else; the DPA limits this access to the team members who need it. The administration tools (hosting, database, code repository) are protected by two-factor authentication. The founders open a customer's exchanges only at the customer's request, to solve a problem they have reported, or if the law requires it (article 4 of the DPA). Within your team, administrators have access neither to their colleagues' messages nor to their connected accounts. Annex 3 of the DPA reserves the case where your company has provided for it in its settings: no such setting exists today.</p>
+</div></details>
+<h3>Microsoft Graph permissions</h3>
+<details><summary>11. Why request Contacts.Read?</summary><div>
+<p>It is not used: mazeo reads and writes nothing in the address book. It is requested in advance, because a permission added later would force every user to reconnect their mailbox and every company to approve again.</p>
+</div></details>
+<details><summary>12. Do you plan to use it?</summary><div>
+<p>It is requested with future features in mind; none is in service, and none has a date. Our Security page and our privacy policy will be updated before any use.</p>
+</div></details>
+<details><summary>13. How do you limit the use of Mail.ReadWrite and Calendars.ReadWrite?</summary><div>
+<ul>
+<li><strong>Delegated permissions only.</strong> They act only for the person who connects their own mailbox.</li>
+<li><strong>Server-side sorting, as each message arrives.</strong> Only exchanges with the people the user prospects are kept. For the others, no text, no subject, no attachment: only the correspondent's address, the first and last dates, and the number of emails.</li>
+<li><strong>A limited history.</strong> At connection, mazeo reads the headers of the last 24 months, excluding junk, trash and drafts.</li>
+<li><strong>A single, tested rule.</strong> It decides which people are followed, and automated tests check it at every release on every path through which a message can come in.</li>
+<li><strong>Writing limited to sending.</strong> mazeo deletes and moves no email.</li>
+<li><strong>The calendar.</strong> mazeo works out busy times without keeping them. It writes only the meetings booked on the user's page, to create, move or cancel them. If meeting detection is turned on for the account, it also compares the attendees of upcoming meetings with the people being prospected, and keeps only the date and the ID of a meeting it finds.</li>
+</ul>
+</div></details>
+<details><summary>14. Can access be restricted to a group of users?</summary><div>
+<p>Yes, with the "Assignment required" setting described in part 1. Each authorized user must also connect their own mailbox.</p>
+</div></details>
+<h3>Artificial intelligence</h3>
+<details><summary>15. Which AI providers do you use?</summary><div>
+<p>Only one: Anthropic (Claude models), through its API, called from our server functions.</p>
+</div></details>
+<details><summary>16. Is our data used to train models?</summary><div>
+<p>No. Anthropic's commercial terms forbid it from training its models on content sent through its API. Unipile has confirmed to us in writing that no data processed on our behalf trains an AI model. mazeo does not train a model. Two points to know:</p>
+<ul>
+<li><strong>The anonymised copy (article 9 of the DPA).</strong> mazeo keeps an anonymised copy of each exchange, answered or not, to improve the messages it suggests. It is made thirty days after the end of the exchange, or just before its text is erased if that comes sooner (disconnection, account deletion, end of the contract). It carries no key back to its origin: no user, team, contact or company. As long as the original exchange remains in mazeo, matching by comparing texts would remain technically possible: mazeo forbids itself from doing so. To opt out of this copy, an administrator of your team in mazeo unticks the box in Settings ▸ Sending. The opt-out applies only to what has not yet been copied: for nothing to be copied, do it as soon as the account is opened.</li>
+<li><strong>Protection of contacted people (article 9 bis of the DPA).</strong> So that the same person is not contacted too often, nor receives overly similar messages from several customers, mazeo cross-checks, on the server side, the fact that this person is being followed, the date of their latest messages, and the news items already mentioned to them. Nothing from your exchanges is shown to another customer.</li>
+</ul>
+<p>For these two operations, mazeo acts on its own account, with the written authorization the DPA gives it.</p>
+</div></details>
+<details><summary>17. Is this a contractual commitment?</summary><div>
+<p>Yes for Anthropic, the only AI provider: annex 1 of the DPA says so ("no training of models on this content"), and its commercial terms forbid it. For Unipile and for mazeo, these are written statements: Unipile's, and answer 16 of this pack. Anthropic deletes content received through its API within 30 days, unless required by law or flagged as violating its usage policy.</p>
+</div></details>
+<details><summary>18. What data goes through AI?</summary><div>
+<p>Three cases, and no other email is sent to AI:</p>
+<ul>
+<li><strong>When a prospect replies</strong>, the conversation is sent to Anthropic, which summarizes it, categorizes it, updates the follow-up stage and suggests a reply. The latest emails re-read when the user starts prospecting a person can take the same path.</li>
+<li><strong>When mazeo prepares a message</strong>, it sends the description of your offer, the recipient's public professional information, the ongoing conversation and the follow-up notes the user has written for this stage. The user reviews the draft and decides whether to send it.</li>
+<li><strong>For the anonymised copy</strong>, a first automatic pass removes addresses, numbers, links, signatures and known names. Anthropic then removes anything that could still identify someone, and a final check rejects any text where a known identifier remains.</li>
+</ul>
+</div></details>
+<h3>Retention and deletion</h3>
+<details><summary>19. How long do you keep the data?</summary><div>
+<p>The periods are in annex 2 of the DPA:</p>
+<ul>
+<li><strong>Text of received messages and the AI summary</strong>: at most 365 days after receipt. The subject of emails and the short sentences copied into the record's history, including the summary of a reply, stay with the sales follow-up.</li>
+<li><strong>Messages written by the user</strong>: as long as their account exists, or until their last mailbox is disconnected. The text sent for a follow-up stage, however, stays with the sales follow-up.</li>
+<li><strong>Emails and headers after the last mailbox is disconnected</strong>: deleted today in under ten minutes; the DPA commits us to 24 hours at most.</li>
+<li><strong>Sales follow-up (lists, stages, notes, texts sent for a stage)</strong>: as long as the account exists, or until you request erasure.</li>
+<li><strong>Meetings booked or detected</strong>: at most 12 months after their date. Calendar times are never kept.</li>
+<li><strong>Technical logs, without content</strong>: 30 days.</li>
+<li><strong>Anonymised copy</strong>: with no time limit.</li>
+</ul>
+</div></details>
+<details><summary>20. What happens to the data at the end of the contract?</summary><div>
+<ul>
+<li><strong>The same day</strong>, the connected mailboxes and LinkedIn accounts are closed at Unipile, and pending sends are cancelled.</li>
+<li><strong>For 30 days</strong>, you can request a copy of the data entrusted to us, in a common format.</li>
+<li><strong>No later than 30 days after the end</strong>, mazeo deletes all the data entrusted to it and keeps only a trace without content (the number of rows deleted).</li>
+<li><strong>What remains</strong>: billing (a legal obligation), the anonymised copy, made at the latest just before erasure if you have not opted out, and the public professional information in our shared database (articles 9 to 11 of the DPA).</li>
+</ul>
+</div></details>
+<details><summary>21. What about backups?</summary><div>
+<p>Supabase backs up the database every day. Backups are encrypted and kept for 7 days: deleted data therefore disappears from them no later than 7 days afterwards.</p>
+</div></details>
+<h3>Prospecting data</h3>
+<details><summary>22. Where does the data about prospects come from?</summary><div>
+<p>mazeo builds a database of companies and professionals in the market research sector in France, from public sources: public professional profiles, company websites, the trade register, job postings, public tenders, professional social networks. Professional emails and phone numbers come from a specialized provider, queried only for the people a user chooses. mazeo is the controller of this processing, on the basis of legitimate interest. No message, no person's name and no address from your exchanges or your files joins this database. The only things that can enter it are the name and website of a company it does not contain, grouped job titles and, if a LinkedIn account is connected, the public ID, headline, position and photo of a profile it already contains (article 10 of the DPA).</p>
+</div></details>
+<details><summary>23. How do you vet the contact details provider?</summary><div>
+<p>We review it before use (location, security documentation, data processing agreement). It is queried only for the people a user chooses, and every display of contact details is recorded, user by user. Only professional data is processed.</p>
+</div></details>
+<details><summary>24. How does a person exercise their rights?</summary><div>
+<p>They write to the address in our privacy policy (<a href="mailto:romain.barbet@mazeo.co">romain.barbet@mazeo.co</a>) or to our designated contact (question 2); we reply within one month, and a person who objects is removed from the database. For the data you entrust to us, your company is the controller: we forward any request we receive to you without delay and assist you (article 7 of the DPA).</p>
+</div></details>
+<h3>Two other questions that often come up</h3>
+<details><summary>What happens in the event of a major outage?</summary><div>
+<p>We do not have a written recovery plan. In practice, the application can be put back online in under an hour from our code repository, and the database can be restored in a few hours from the previous day's backup: at worst, 24 hours of data are lost.</p>
+</div></details>
+<details><summary>Do you keep a record of processing activities, and will you help us with an impact assessment?</summary><div>
+<p>Yes for the record, and the extract that concerns you is available on request. For an impact assessment you carry out, we provide the information you need (article 7 of the DPA).</p>
+</div></details>
+<h2 id="5-the-documents-we-send-you">5. The documents we send you</h2>
+<p>Four documents are not public, or are drawn up in your name. They come with this pack or are sent to you on request at <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>.</p>
+<div class="tab"><table><thead><tr><th>Document</th><th>What it proves</th><th>Distribution</th></tr></thead><tbody>
+<tr><td data-l="Document">Data processing agreement (DPA), in your company's name</td><td data-l="What it proves">Our commitments: confidentiality, incidents within 48 hours, audit, deletion</td><td data-l="Distribution">To be signed by both parties</td></tr>
+<tr><td data-l="Document">Unipile's SOC 2 Type II report</td><td data-l="What it proves">The independent audit of the provider that holds access to the mailboxes</td><td data-l="Distribution">Confidential, for your assessment only</td></tr>
+<tr><td data-l="Document">Unipile's penetration test report</td><td data-l="What it proves">The yearly test of the same provider, by a third party</td><td data-l="Distribution">For your IT department only</td></tr>
+<tr><td data-l="Document">Professional liability insurance certificate (Allianz)</td><td data-l="What it proves">mazeo's coverage, cyberattack included, with its limits</td><td data-l="Distribution">Confidential</td></tr>
+</tbody></table></div>
+<p><strong>To go further</strong>: <a href="https://www.mazeo.co/securite?lang=en">Security and privacy</a>, <a href="https://www.mazeo.co/dpa?lang=en">data processing agreement</a>, <a href="https://www.mazeo.co/privacy?lang=en">privacy policy</a>.</p>
+<p>A question that is not here? Write to <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>: we answer in writing, or in a 20-minute call with your IT team.</p>
+</div>
+</div>
+<footer>
+  © 2026 mazeo ·
+  <a href="/mentions-legales" data-en="Legal notice">Mentions légales</a> ·
+  <a href="/privacy" data-en="Privacy">Confidentialité</a> ·
+  <a href="/terms" data-en="Terms of use">Conditions d’utilisation</a> ·
+  <a href="/conditions-de-vente" data-en="Terms of sale">Conditions de vente</a> ·
+  <a href="/securite" data-en="Security">Sécurité</a> ·
+  <a href="/dpa" data-en="Data processing agreement">Accord de traitement des données</a> ·
+  <a href="?lang=en" id="lang-switch" class="lang-switch" hreflang="en" lang="en">English</a>
+</footer>
+<script>
+  (function () {
+    var fr = document.title, en = "The pack for your IT department — mazeo";
+    function apply() {
+      var l = document.documentElement.lang === "en" ? "en" : "fr";
+      document.title = l === "en" ? en : fr;
+      document.querySelectorAll("[data-en]").forEach(function (e) { if (!e.hasAttribute("data-fr")) e.setAttribute("data-fr", e.textContent); e.textContent = e.getAttribute(l === "en" ? "data-en" : "data-fr"); });
+      var sw = document.getElementById("lang-switch"), o = l === "en" ? "fr" : "en";
+      sw.textContent = o === "en" ? "English" : "Français"; sw.setAttribute("href", "?lang=" + o); sw.setAttribute("hreflang", o); sw.setAttribute("lang", o);
+    }
+    apply();
+    document.getElementById("lang-switch").addEventListener("click", function (e) {
+      e.preventDefault(); var o = document.documentElement.lang === "en" ? "fr" : "en";
+      document.documentElement.lang = o; try { localStorage.setItem("mazeo_lang", o); } catch (err) {}
+      try { history.replaceState(null, "", location.pathname + "?lang=" + o); } catch (err) {}
+      apply();
+    });
+    /* Printing or saving as PDF shows every answer, not only the open ones. */
+    var ouverts = [];
+    window.addEventListener("beforeprint", function () { document.querySelectorAll("details:not([open])").forEach(function (d) { d.open = true; ouverts.push(d); }); });
+    window.addEventListener("afterprint", function () { ouverts.forEach(function (d) { d.open = false; }); ouverts = []; });
+    document.querySelectorAll(".print-link").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); window.print(); }); });
+  })();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
