@@ -16,7 +16,8 @@ Ce qui est vérifié, page par page (pages indexables : pas de noindex) :
   - chaque lien interne mène à une page qui existe, sans .html ;
   - chaque événement (balisage Event) est à venir et complet : organisateur, intervenant, offre.
 Et pour le site : le plan du site, /en et les copies anglaises sont à jour de leurs sources ;
-chaque ressource du sommaire (/ressources, /en/resources) a sa carte dans le carrousel de l'accueil.
+chaque ressource du sommaire (/ressources, /en/resources) a sa carte dans le carrousel de l'accueil ;
+chaque page compte ses visites (Vercel Web Analytics), sauf les pages de désinscription.
 """
 import html
 import json
@@ -30,6 +31,8 @@ DEPOT = Path(__file__).resolve().parent.parent
 ORIGINE = "https://www.mazeo.co"
 AUJ = date.today().isoformat()
 defauts = []
+MESURE = '<script defer src="/_vercel/insights/script.js"></script>'
+SANS_MESURE = {"desinscription.html", "en/unsubscribed.html"}
 
 
 def defaut(page, texte):
@@ -146,6 +149,13 @@ def controler_sources(rapide):
             defaut("site", f"{quoi} n'est pas à jour : {(r.stderr or r.stdout).strip()}")
 
 
+def controler_mesure(f, s):
+    """Chaque page compte ses visites. Les pages de désinscription n'en ont pas, exprès : leur adresse
+    porte le jeton personnel du destinataire."""
+    if f not in SANS_MESURE and "/_vercel/insights/script.js" not in s:
+        defaut(f, f"les visites ne sont pas comptées : ajouter {MESURE} juste avant </head>")
+
+
 def controler_carrousel():
     """Chaque tuile du sommaire des ressources a sa carte dans le carrousel « Ressources » de l'accueil,
     dans la même langue. Sinon une nouvelle ressource n'apparaît jamais quand on fait défiler l'accueil."""
@@ -173,7 +183,9 @@ if __name__ == "__main__":
     servies = adresses_servies(fichiers)
     langues_par_url = {}
     for f in fichiers:
-        controler_page(f, (DEPOT / f).read_text(encoding="utf-8"), servies, langues_par_url)
+        s = (DEPOT / f).read_text(encoding="utf-8")
+        controler_page(f, s, servies, langues_par_url)
+        controler_mesure(f, s)
     controler_langues(langues_par_url)
     controler_sources(rapide)
     controler_carrousel()
