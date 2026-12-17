@@ -70,6 +70,10 @@
   .pieces-btn[aria-expanded="true"] { background: #fff; color: #0A0A0A; box-shadow: inset 0 0 0 1px #DDE1E9; }
   .pieces-btn:focus-visible, .pieces input:focus-visible, .pieces-fermer:focus-visible, .pieces-lien:focus-visible { outline: 2px solid #007BFF; outline-offset: 2px; }
   .pieces-btn.flot[aria-expanded="true"] { visibility: hidden; }
+  .pieces h2:focus { outline: none; }
+  .pieces input[aria-invalid="true"] { border-color: #B91C1C; }
+  .pieces p.alerte a { color: inherit; }
+  .a-l-impression { display: none; }
   .pieces-btn.flot { display: none; position: fixed; right: 24px; bottom: 24px; z-index: 60; padding: 13px 20px; font-size: 15.5px; box-shadow: 0 8px 24px rgba(10,10,10,.18); }
   .pieces-lien { font: inherit; font-weight: 600; color: #007BFF; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
   .pieces { position: fixed; z-index: 70; top: 72px; right: max(16px, calc((100vw - 800px) / 2 + 24px)); width: 400px; max-width: calc(100vw - 32px); max-height: calc(100vh - 88px); overflow: auto; background: #fff; border: 1px solid #DDE1E9; border-radius: 14px; box-shadow: 0 16px 48px rgba(10,10,10,.22); padding: 22px 24px 20px; }
@@ -98,6 +102,7 @@
   }
   @media print {
     nav, footer, .toc, .print-link, .pieces-btn, .pieces { display: none !important; } .content { max-width: none; padding: 0; }
+    .a-l-impression { display: inline; }
     body { font-size: 11px; line-height: 1.5; } p, li, details p, details li { font-size: 11px; } p { margin-bottom: 8px; }
     .lead { font-size: 12.5px; } h1 { font-size: 26px; } h2 { font-size: 16px; margin-top: 22px; break-after: avoid; } h3 { font-size: 13px; margin-top: 16px; break-after: avoid; }
     th, td { font-size: 10px; padding: 6px 8px; } tr, .box { break-inside: avoid; }
@@ -126,6 +131,39 @@
     </div>
   </div>
 </nav>
+<button type="button" class="pieces-btn flot" data-pieces-ouvrir aria-haspopup="dialog" aria-controls="pieces" aria-expanded="false" data-en="Get the documents">Recevoir les pièces</button>
+<div class="pieces" id="pieces" role="dialog" aria-labelledby="pieces-titre" hidden>
+  <button type="button" class="pieces-fermer" id="pieces-fermer" aria-label="Fermer">×</button>
+  <div data-vue="saisie">
+    <h2 id="pieces-titre" data-en="Get the documents">Recevoir les pièces</h2>
+    <p data-lang="fr">Les quatre pièces de la partie 5 vous sont envoyées par email, en pièces jointes : l’accord de traitement des données (DPA) signé par mazeo, le rapport SOC 2 et le test d’intrusion d’Unipile, et notre attestation d’assurance.</p>
+    <p data-lang="en">The four documents of part 5 are sent to you by email, as attachments: the data processing agreement (DPA) signed by mazeo, Unipile’s SOC 2 report and penetration test, and our insurance certificate.</p>
+    <form id="pieces-form" novalidate>
+      <label for="pieces-adresse" data-en="Your work email address">Votre adresse email professionnelle</label>
+      <input type="email" id="pieces-adresse" name="email" autocomplete="email" inputmode="email" maxlength="254" required>
+      <p class="alerte" data-alerte="vide" id="pieces-alerte-vide" role="alert" hidden><span data-lang="fr">Saisissez votre adresse email.</span><span data-lang="en">Enter your email address.</span></p>
+      <p class="alerte" data-alerte="forme" id="pieces-alerte-forme" role="alert" hidden><span data-lang="fr">Cette adresse n’a pas la forme d’une adresse email.</span><span data-lang="en">This does not look like an email address.</span></p>
+      <p class="alerte" data-alerte="reseau" id="pieces-alerte-reseau" role="alert" hidden><span data-lang="fr">L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez à <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>.</span><span data-lang="en">That didn’t work. Try again in a moment, or write to <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>.</span></p>
+      <button type="submit" class="pieces-btn" id="pieces-envoyer" data-en="Send">Envoyer</button>
+    </form>
+    <p class="note" data-lang="fr">Votre adresse sert à vous envoyer ces pièces et à garder la trace de la demande, rien d’autre. <a href="/privacy" target="_blank" rel="noopener">Politique de confidentialité</a></p>
+    <p class="note" data-lang="en">Your address is used to send you these documents and to keep a record of the request, nothing else. <a href="/privacy?lang=en" target="_blank" rel="noopener">Privacy policy</a></p>
+  </div>
+  <div data-vue="fait" hidden>
+    <h2 tabindex="-1" id="pieces-fait" data-en="Request received">Demande enregistrée</h2>
+    <p data-lang="fr">Les pièces arrivent à <strong data-pieces-adresse></strong> : le plus souvent dans les minutes qui suivent, parfois après une vérification de notre part, sous un jour ouvré.</p>
+    <p data-lang="en">The documents will arrive at <strong data-pieces-adresse></strong>: usually within a few minutes, sometimes after a check on our side, within one business day.</p>
+    <p class="note" data-lang="fr">Rien reçu ? Regardez vos courriers indésirables, ou écrivez à <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>.</p>
+    <p class="note" data-lang="en">Nothing received? Look in your spam folder, or write to <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>.</p>
+    <p class="note"><button type="button" class="pieces-lien" id="pieces-autre" data-en="Send to another address">Envoyer à une autre adresse</button></p>
+  </div>
+  <div data-vue="equipe" hidden>
+    <h2 tabindex="-1" id="pieces-equipe">Envoyer les pièces</h2>
+    <p id="pieces-equipe-texte" role="status"></p>
+    <p class="note" id="pieces-equipe-detail" hidden></p>
+    <button type="button" class="pieces-btn" id="pieces-equipe-action" hidden>Envoyer les pièces</button>
+  </div>
+</div>
 <div class="content">
 <div data-lang="fr">
 <h1>mazeo&nbsp;: Dossier d’explication pour les DSI</h1>
@@ -347,7 +385,7 @@
 <p>Oui pour le registre, dont l’extrait qui vous concerne est disponible sur demande. Pour une analyse d’impact que vous menez, nous vous fournissons les informations nécessaires (article 7 du DPA).</p>
 </div></details>
 <h2 id="5-les-pieces-que-nous-vous-transmettons">5. Les pièces que nous vous transmettons</h2>
-<p>Quatre documents ne sont pas publics, ou sont à signer. Pour les recevoir par email : le bouton <button type="button" class="pieces-lien" data-pieces-ouvrir>Recevoir les pièces</button> de la page <a href="https://www.mazeo.co/dossier-dsi">www.mazeo.co/dossier-dsi</a>, ou un message à <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>.</p>
+<p>Quatre documents ne sont pas publics, ou sont à signer. Pour les recevoir par email : le bouton <button type="button" class="pieces-lien" data-pieces-ouvrir aria-haspopup="dialog" aria-controls="pieces">Recevoir les pièces</button><span class="a-l-impression"> de la page <a href="https://www.mazeo.co/dossier-dsi">www.mazeo.co/dossier-dsi</a></span>, ou un message à <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>.</p>
 <div class="tab"><table><thead><tr><th>Pièce</th><th>Ce qu’elle prouve</th><th>Diffusion</th></tr></thead><tbody>
 <tr><td data-l="Pièce">Accord de traitement des données (DPA)</td><td data-l="Ce qu’elle prouve">Nos engagements : confidentialité, incidents sous 48 heures, audit, suppression</td><td data-l="Diffusion">Signé par mazeo, à compléter et à signer par votre entreprise</td></tr>
 <tr><td data-l="Pièce">Rapport SOC 2 Type II d’Unipile</td><td data-l="Ce qu’elle prouve">L’audit indépendant du prestataire qui détient l’accès aux boîtes</td><td data-l="Diffusion">Confidentiel, réservé à votre évaluation</td></tr>
@@ -577,7 +615,7 @@
 <p>Yes for the record, and the extract that concerns you is available on request. For an impact assessment you carry out, we provide the information you need (article 7 of the DPA).</p>
 </div></details>
 <h2 id="5-the-documents-we-send-you">5. The documents we send you</h2>
-<p>Four documents are not public, or are to be signed. To receive them by email: the <button type="button" class="pieces-lien" data-pieces-ouvrir>Get the documents</button> button on the page <a href="https://www.mazeo.co/dossier-dsi?lang=en">www.mazeo.co/dossier-dsi</a>, or a message to <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>.</p>
+<p>Four documents are not public, or are to be signed. To receive them by email: the <button type="button" class="pieces-lien" data-pieces-ouvrir aria-haspopup="dialog" aria-controls="pieces">Get the documents</button> button<span class="a-l-impression"> on the page <a href="https://www.mazeo.co/dossier-dsi?lang=en">www.mazeo.co/dossier-dsi</a></span>, or a message to <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>.</p>
 <div class="tab"><table><thead><tr><th>Document</th><th>What it proves</th><th>Distribution</th></tr></thead><tbody>
 <tr><td data-l="Document">Data processing agreement (DPA)</td><td data-l="What it proves">Our commitments: confidentiality, incidents within 48 hours, audit, deletion</td><td data-l="Distribution">Signed by mazeo, to be completed and signed by your company</td></tr>
 <tr><td data-l="Document">Unipile's SOC 2 Type II report</td><td data-l="What it proves">The independent audit of the provider that holds access to the mailboxes</td><td data-l="Distribution">Confidential, for your assessment only</td></tr>
@@ -587,37 +625,6 @@
 <p><strong>To go further</strong>: <a href="https://www.mazeo.co/securite?lang=en">Security and privacy</a>, <a href="https://www.mazeo.co/dpa?lang=en">data processing agreement</a>, <a href="https://www.mazeo.co/privacy?lang=en">privacy policy</a>.</p>
 <p>A question that is not here? Write to <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>: we answer in writing, or in a 20-minute call with your IT team.</p>
 </div>
-</div>
-<button type="button" class="pieces-btn flot" data-pieces-ouvrir aria-haspopup="dialog" aria-controls="pieces" aria-expanded="false" data-en="Get the documents">Recevoir les pièces</button>
-<div class="pieces" id="pieces" role="dialog" aria-labelledby="pieces-titre" hidden>
-  <button type="button" class="pieces-fermer" id="pieces-fermer" aria-label="Fermer">×</button>
-  <div data-vue="saisie">
-    <h2 id="pieces-titre" data-en="Get the documents">Recevoir les pièces</h2>
-    <p data-lang="fr">Les quatre pièces de la partie 5 vous sont envoyées par email : l’accord de traitement des données (DPA) signé par mazeo, le rapport SOC 2 et le test d’intrusion d’Unipile, et notre attestation d’assurance.</p>
-    <p data-lang="en">The four documents of part 5 are sent to you by email: the data processing agreement (DPA) signed by mazeo, Unipile’s SOC 2 report and penetration test, and our insurance certificate.</p>
-    <form id="pieces-form" novalidate>
-      <label for="pieces-adresse" data-en="Your work email address">Votre adresse email professionnelle</label>
-      <input type="email" id="pieces-adresse" name="email" autocomplete="email" inputmode="email" maxlength="254" required>
-      <p class="alerte" data-alerte="forme" role="alert" hidden><span data-lang="fr">Cette adresse n’a pas la forme d’une adresse email.</span><span data-lang="en">This does not look like an email address.</span></p>
-      <p class="alerte" data-alerte="reseau" role="alert" hidden><span data-lang="fr">L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez à paul.blaiset@mazeo.co.</span><span data-lang="en">That didn’t work. Try again in a moment, or write to paul.blaiset@mazeo.co.</span></p>
-      <button type="submit" class="pieces-btn" id="pieces-envoyer" data-en="Send">Envoyer</button>
-    </form>
-    <p class="note" data-lang="fr">Votre adresse sert à vous envoyer ces pièces et à garder la trace de la demande, rien d’autre. <a href="/privacy">Politique de confidentialité</a></p>
-    <p class="note" data-lang="en">Your address is used to send you these documents and to keep a record of the request, nothing else. <a href="/privacy?lang=en">Privacy policy</a></p>
-  </div>
-  <div data-vue="fait" hidden>
-    <h2 tabindex="-1" id="pieces-fait" data-en="Request received">Demande enregistrée</h2>
-    <p data-lang="fr">Les pièces arrivent à <strong data-pieces-adresse></strong> : le plus souvent dans les minutes qui suivent, parfois après une vérification de notre part, sous un jour ouvré.</p>
-    <p data-lang="en">The documents will arrive at <strong data-pieces-adresse></strong>: usually within a few minutes, sometimes after a check on our side, within one business day.</p>
-    <p class="note" data-lang="fr">Rien reçu ? Regardez vos courriers indésirables, ou écrivez à <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>.</p>
-    <p class="note" data-lang="en">Nothing received? Look in your spam folder, or write to <a href="mailto:paul.blaiset@mazeo.co">paul.blaiset@mazeo.co</a>.</p>
-  </div>
-  <div data-vue="equipe" hidden>
-    <h2 tabindex="-1" id="pieces-equipe">Envoyer les pièces</h2>
-    <p id="pieces-equipe-texte" role="status"></p>
-    <p class="note" id="pieces-equipe-detail" hidden></p>
-    <button type="button" class="pieces-btn" id="pieces-equipe-action" hidden>Envoyer les pièces</button>
-  </div>
 </div>
 <footer>
   © 2026 mazeo ·
@@ -663,17 +670,31 @@
     var PROD = /^(www\.)?mazeo\.co$/.test(location.hostname);
     var FN = "https://" + (PROD ? "sumzzdcvwsvehlksrzkh" : "aipmpdzscqhsvteblajo") + ".supabase.co/functions/v1/dsi-pieces";
     var boite = document.getElementById("pieces"), form = document.getElementById("pieces-form"), champ = document.getElementById("pieces-adresse");
-    var envoyer = document.getElementById("pieces-envoyer"), ouvreurs = document.querySelectorAll("[data-pieces-ouvrir]"), retour = null, jeton = null;
+    var envoyer = document.getElementById("pieces-envoyer"), ouvreurs = document.querySelectorAll("[data-pieces-ouvrir]"), retour = null, jeton = null, en_cours = false;
     function en() { return document.documentElement.lang === "en"; }
     function vue(nom) { boite.querySelectorAll("[data-vue]").forEach(function (v) { v.hidden = v.getAttribute("data-vue") !== nom; }); }
-    function alerte(nom) { boite.querySelectorAll("[data-alerte]").forEach(function (a) { a.hidden = a.getAttribute("data-alerte") !== nom; }); }
+    function alerte(nom) {
+      boite.querySelectorAll("[data-alerte]").forEach(function (a) { a.hidden = a.getAttribute("data-alerte") !== nom; });
+      if (nom) champ.setAttribute("aria-describedby", "pieces-alerte-" + nom); else champ.removeAttribute("aria-describedby");
+      if (nom === "vide" || nom === "forme") champ.setAttribute("aria-invalid", "true"); else champ.removeAttribute("aria-invalid");
+    }
+    function visible(nom) { return !boite.querySelector('[data-vue="' + nom + '"]').hidden; }
+    function croix() { document.getElementById("pieces-fermer").setAttribute("aria-label", en() ? "Close" : "Fermer"); }
+    /* Le même moule que le serveur (mz-dsi-regles.mjs) : une adresse qu'il refuserait est arrêtée ici, avec son message. */
+    var MOULE = /^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9_%+-])?@([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,24})$/;
+    function moule(a) { a = a.toLowerCase(); return a.length >= 6 && a.length <= 254 && a.indexOf("..") < 0 && MOULE.test(a); }
+    function libelle() { envoyer.textContent = en() ? envoyer.getAttribute("data-en") : (envoyer.getAttribute("data-fr") || "Envoyer"); }
     function etat(ouvert) { ouvreurs.forEach(function (b) { if (b.hasAttribute("aria-expanded")) b.setAttribute("aria-expanded", ouvert ? "true" : "false"); }); }
     function ouvrir(depuis) {
-      retour = depuis || null; boite.hidden = false; etat(true);
-      document.getElementById("pieces-fermer").setAttribute("aria-label", en() ? "Close" : "Fermer");
-      if (!boite.querySelector('[data-vue="saisie"]').hidden) champ.focus();
+      retour = depuis || null; boite.hidden = false; etat(true); croix();
+      if (visible("saisie")) champ.focus(); else if (visible("fait")) document.getElementById("pieces-fait").focus();
     }
-    function fermer() { boite.hidden = true; etat(false); if (retour && retour.getClientRects().length) retour.focus(); retour = null; }
+    /* `rendre` : le focus revient au bouton d'où l'on vient (croix, Échap). Un clic ailleurs dans la page le laisse où il est. */
+    function fermer(rendre) {
+      boite.hidden = true; etat(false); if (!en_cours) alerte(null);
+      if (rendre !== false && retour && retour.getClientRects().length) retour.focus();
+      retour = null;
+    }
     function appeler(corps, delai) {
       var coupe = new AbortController(), minuterie = setTimeout(function () { coupe.abort(); }, delai);
       return fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps), signal: coupe.signal })
@@ -681,19 +702,32 @@
         .finally(function () { clearTimeout(minuterie); });
     }
     ouvreurs.forEach(function (b) { b.addEventListener("click", function () { if (!boite.hidden && b.hasAttribute("aria-expanded")) fermer(); else ouvrir(b); }); });
-    document.getElementById("pieces-fermer").addEventListener("click", fermer);
+    document.getElementById("pieces-fermer").addEventListener("click", function () { fermer(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !boite.hidden) fermer(); });
+    /* Un clic dans la page referme le panneau (la saisie est gardée). Jamais la vue « équipe », ni pendant un envoi. */
+    document.addEventListener("pointerdown", function (e) {
+      if (boite.hidden || en_cours || visible("equipe")) return;
+      var c = e.target; if (!c || !c.closest) return;
+      if (c.closest("#pieces") || c.closest("[data-pieces-ouvrir]") || c.closest("#lang-switch")) return;
+      fermer(false);
+    });
+    document.getElementById("lang-switch").addEventListener("click", function () { setTimeout(function () { croix(); if (en_cours) envoyer.textContent = en() ? "Sending…" : "Envoi…"; }, 0); });
+    document.getElementById("pieces-autre").addEventListener("click", function () { vue("saisie"); champ.focus(); });
     champ.addEventListener("input", function () { alerte(null); });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var adresse = champ.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(adresse) || adresse.length > 254) { alerte("forme"); champ.focus(); return; }
-      alerte(null); envoyer.disabled = true;
+      if (en_cours) return;
+      if (!adresse) { alerte("vide"); champ.focus(); return; }
+      if (!moule(adresse)) { alerte("forme"); champ.focus(); return; }
+      alerte(null); en_cours = true; envoyer.disabled = true; champ.readOnly = true; form.setAttribute("aria-busy", "true");
+      envoyer.textContent = en() ? "Sending…" : "Envoi…";
       appeler({ action: "demander", email: adresse, lang: en() ? "en" : "fr" }, 25000).then(function (r) {
         if (!r.bon || r.d.ok !== true) throw new Error("refus");
         boite.querySelectorAll("[data-pieces-adresse]").forEach(function (s) { s.textContent = adresse; });
         champ.value = ""; vue("fait"); document.getElementById("pieces-fait").focus();
-      }).catch(function () { alerte("reseau"); }).finally(function () { envoyer.disabled = false; });
+      }).catch(function () { alerte("reseau"); if (!boite.hidden) champ.focus(); })
+        .finally(function () { en_cours = false; envoyer.disabled = false; champ.readOnly = false; form.removeAttribute("aria-busy"); libelle(); });
     });
 
     /* La vue « équipe » : le lien « Envoyer les pièces » de l'alerte interne. En français seulement, comme l'alerte. */
