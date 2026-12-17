@@ -96,7 +96,7 @@
 <div class="content">
 <div data-lang="fr">
 <h1>mazeo&nbsp;: Dossier d’explication pour les DSI</h1>
-<p class="updated">Mis à jour le 16 décembre 2026 · <a href="#" class="print-link">Imprimer ou enregistrer en PDF</a></p>
+<p class="updated">Mis à jour le 17 décembre 2026 · <a href="#" class="print-link">Imprimer ou enregistrer en PDF</a></p>
 <p class="lead">Ce dossier s’adresse au service informatique d’une entreprise dont un collaborateur veut connecter sa boîte mail à mazeo (app.mazeo.co), un outil de prospection commerciale. Il dit ce que vous approuvez, ce que mazeo fait de la boîte, où vont les données, et ce que nous n’avons pas.</p>
 <div class="box"><h2 id="l-essentiel">L’essentiel</h2>
 <ul>
@@ -150,7 +150,7 @@
 <h2 id="2-ce-que-mazeo-fait-de-la-boite">2. Ce que mazeo fait de la boîte</h2>
 <ul>
 <li><strong>Il envoie ce que l’utilisateur a relu</strong>, depuis son adresse, avec une copie cachée vers son CRM s’il en a donné l’adresse. Une seule exception pour les emails : quand un contact réserve lui-même un rendez-vous, l’invitation part sans nouveau clic, puis jusqu’à deux rappels, la veille et une heure avant. L’utilisateur peut couper les rappels.</li>
-<li><strong>Il garde les échanges avec les personnes prospectées</strong> : objet, texte et dates, jamais les pièces jointes reçues. Tout autre email passe par nos serveurs le temps d’être comparé à la liste de ces personnes, puis il est écarté : mazeo n’en garde que l’adresse du correspondant, la première et la dernière date, et le nombre d’emails.</li>
+<li><strong>Il garde les échanges avec les personnes prospectées</strong> : objet, texte et dates, jamais les pièces jointes reçues. Tout autre email passe par nos serveurs le temps d’être comparé à la liste de ces personnes, puis il est écarté : mazeo n’en garde que les adresses de ses en-têtes (expéditeur, destinataires, copies) et, pour chacune, la première et la dernière date, le nombre d’emails et si elle n’est apparue qu’en copie.</li>
 <li><strong>Il relève les en-têtes des 24 derniers mois à la connexion</strong> (les mêmes informations, jamais l’objet ni le contenu), pour signaler à l’utilisateur avec qui il a déjà échangé.</li>
 <li><strong>Il relit l’historique d’une personne quand l’utilisateur commence à la prospecter</strong> : les échanges des 365 derniers jours avec elle seule, dont il garde au plus les six derniers.</li>
 <li><strong>Il cesse de lire dès que l’utilisateur arrête de prospecter une personne</strong> (client gagné, perdu ou retiré).</li>
@@ -185,7 +185,9 @@
 <li><strong>Resend</strong> : emails de service, États-Unis. Il envoie aussi le rappel d’un rendez-vous quand la boîte de l’utilisateur ne peut pas le faire.</li>
 <li><strong>Vercel</strong> : hébergement des fichiers de l’application, États-Unis et réseau mondial. Aucune donnée de vos échanges n’y est stockée, seulement des journaux d’accès techniques.</li>
 <li><strong>Sentry</strong> : suivi des erreurs, Union européenne, sans identité ni contenu de message.</li>
+<li><strong>Manuscry</strong> (société KRAFTECH) : écriture à la main, impression et envoi postal des cartes que l’utilisateur commande, France, données hébergées dans l’Union européenne. Il reçoit, pour chaque carte, le nom, l’entreprise et l’adresse postale du destinataire, le texte de la carte et la signature de l’utilisateur.</li>
 </ul>
+<p>Pour la recherche d’adresse pendant la saisie d’une carte, le texte tapé est transmis, depuis nos serveurs, à Google (Google Maps Platform, contrat avec Google Cloud France), sans l’identité ni l’adresse IP de l’utilisateur. Google le traite pour son propre compte : ce n’est pas un sous-traitant, et il ne figure donc pas à l’annexe 1.</p>
 <p>Pour les comptes des utilisateurs et la base de professionnels, dont mazeo est lui-même responsable, s’ajoutent Stripe (paiement, Irlande, avec sa maison mère aux États-Unis), Crisp (chat d’assistance, France), PostHog (mesure d’usage, société américaine, données hébergées dans l’Union européenne) et un prestataire de coordonnées professionnelles (question 23). Le détail est dans la <a href="https://www.mazeo.co/privacy">politique de confidentialité</a>, section 7.</p>
 <p>Avant tout ajout ou remplacement, le DPA prévoit l’information des administrateurs de votre équipe dans mazeo et un droit d’opposition (article 6). Pour que votre service informatique ou votre DPO soit prévenu aussi, donnez-nous son adresse à la signature du DPA.</p>
 </div></details>
@@ -195,9 +197,10 @@
 <li><strong>vers Anthropic</strong> : le texte des échanges avec les personnes que l’utilisateur prospecte, et ce qui sert à rédiger un message (question 18) ;</li>
 <li><strong>vers Resend</strong> : le contenu des notifications (nom et photo du contact, classe de sa réponse, résumé de deux phrases, jamais le texte du message) et, si la boîte de l’utilisateur ne peut pas envoyer un rappel de rendez-vous, le nom, l’entreprise et l’adresse du contact, la date et le lien de visio ;</li>
 <li><strong>vers Vercel</strong> : des journaux d’accès techniques ;</li>
-<li><strong>par Unipile</strong> : des relais réseau aux États-Unis, en Israël et à Singapour, qui acheminent les connexions sans conserver de contenu, et un support par Intercom (États-Unis).</li>
+<li><strong>par Unipile</strong> : des relais réseau aux États-Unis, en Israël et à Singapour, qui acheminent les connexions sans conserver de contenu, et un support par Intercom (États-Unis) ;</li>
+<li><strong>chez Google</strong>, pour la recherche d’adresse : le texte tapé. Google le traite pour son propre compte, sous la responsabilité de Google Ireland Limited, et peut le traiter aux États-Unis, sous sa certification au cadre de protection des données UE–États-Unis.</li>
 </ul>
-<p>Les transferts vers les États-Unis sont encadrés par la décision d’adéquation de la Commission européenne ou par ses clauses contractuelles types (article 13 du DPA). Pour Anthropic, ce sont les clauses contractuelles types, intégrées à son accord de traitement des données. Les relais réseau d’Unipile sont encadrés par l’accord de traitement d’Unipile.</p>
+<p>Un transfert vers un pays couvert par une décision d’adéquation de la Commission européenne (Israël ; les États-Unis, pour une société certifiée au cadre de protection des données UE–États-Unis) s’appuie sur cette décision ; les autres sont encadrés par ses clauses contractuelles types (article 13 du DPA). Pour Anthropic, ce sont les clauses contractuelles types, intégrées à son accord de traitement des données. Les relais réseau d’Unipile sont encadrés par l’accord de traitement d’Unipile.</p>
 </div></details>
 <details><summary>5. Comment gérez-vous une violation de données ?</summary><div>
 <p>Nous prévenons les administrateurs de votre équipe dans mazeo sans retard injustifié, et au plus tard 48 heures après en avoir pris connaissance (article 8 du DPA), ainsi que l’adresse de votre service informatique ou de votre DPO si vous nous l’avez donnée. La notification décrit la nature de la violation, les personnes et les données concernées, les conséquences probables, les mesures prises et un point de contact. Pour détecter un incident, nous nous appuyons sur le suivi des erreurs, les journaux de la base et de l’hébergement, et la trace de chaque affichage de coordonnées, utilisateur par utilisateur.</p>
@@ -234,7 +237,7 @@
 <details><summary>13. Comment limitez-vous l’usage de Mail.ReadWrite et de Calendars.ReadWrite ?</summary><div>
 <ul>
 <li><strong>Des autorisations déléguées seulement.</strong> Elles n’agissent que pour la personne qui connecte sa propre boîte.</li>
-<li><strong>Un tri côté serveur, à l’arrivée de chaque message.</strong> Seuls sont gardés les échanges avec les personnes que l’utilisateur prospecte. Des autres, ni texte, ni objet, ni pièce jointe : seulement l’adresse du correspondant, la première et la dernière date, et le nombre d’emails.</li>
+<li><strong>Un tri côté serveur, à l’arrivée de chaque message.</strong> Seuls sont gardés les échanges avec les personnes que l’utilisateur prospecte. Des autres, ni texte, ni objet, ni pièce jointe : seulement les adresses de leurs en-têtes, la première et la dernière date, le nombre d’emails et si une adresse n’est apparue qu’en copie.</li>
 <li><strong>Un historique limité.</strong> À la connexion, mazeo relève les en-têtes des 24 derniers mois, sans les indésirables, la corbeille ni les brouillons.</li>
 <li><strong>Une règle unique et testée.</strong> Elle décide quelles personnes sont suivies, et des essais automatisés la vérifient à chaque livraison sur tous les chemins par lesquels un message peut entrer.</li>
 <li><strong>Une écriture limitée à l’envoi.</strong> mazeo ne supprime ni ne déplace aucun email.</li>
@@ -321,7 +324,7 @@
 </div>
 <div data-lang="en">
 <h1>mazeo: Information pack for IT departments</h1>
-<p class="updated">Updated on December 16, 2026 · <a href="#" class="print-link">Print or save as PDF</a></p>
+<p class="updated">Updated on December 17, 2026 · <a href="#" class="print-link">Print or save as PDF</a></p>
 <p class="lead">This pack is for the IT department of a company where an employee wants to connect their mailbox to mazeo (app.mazeo.co), a sales prospecting tool. It explains what you approve, what mazeo does with the mailbox, where the data goes, and what we do not have.</p>
 <div class="box"><h2 id="the-essentials">The essentials</h2>
 <ul>
@@ -375,7 +378,7 @@
 <h2 id="2-what-mazeo-does-with-the-mailbox">2. What mazeo does with the mailbox</h2>
 <ul>
 <li><strong>It sends what the user has reviewed</strong>, from their address, with a blind copy to their CRM if they have given its address. One exception for emails: when a contact books a meeting themselves, the invitation goes out without another click, followed by up to two reminders, the day before and one hour before. The user can turn the reminders off.</li>
-<li><strong>It keeps the exchanges with prospects</strong>: subject, text and dates, never the attachments received. Any other email passes through our servers just long enough to be compared with the list of these people, then it is discarded: mazeo keeps only the correspondent's address, the first and last dates, and the number of emails.</li>
+<li><strong>It keeps the exchanges with prospects</strong>: subject, text and dates, never the attachments received. Any other email passes through our servers just long enough to be compared with the list of these people, then it is discarded: mazeo keeps only the addresses in its headers (sender, recipients, copies) and, for each one, the first and last dates, the number of emails and whether it has only appeared in copy.</li>
 <li><strong>It reads the headers of the last 24 months at connection</strong> (the same information, never the subject or content), to show the user who they have already been in touch with.</li>
 <li><strong>It re-reads a person's history when the user starts prospecting them</strong>: the exchanges of the last 365 days with that person only, of which it keeps at most the last six.</li>
 <li><strong>It stops reading as soon as the user stops prospecting a person</strong> (deal won, lost or removed).</li>
@@ -410,7 +413,9 @@
 <li><strong>Resend</strong>: service emails, United States. It also sends a meeting reminder when the user's mailbox cannot.</li>
 <li><strong>Vercel</strong>: hosting of the application's files, United States and global network. None of your exchange data is stored there, only technical access logs.</li>
 <li><strong>Sentry</strong>: error tracking, European Union, with no identity and no message content.</li>
+<li><strong>Manuscry</strong> (the company KRAFTECH): handwriting, printing and posting of the cards the user orders, France, data hosted in the European Union. For each card, it receives the recipient's name, company and postal address, the text of the card and the user's signature.</li>
 </ul>
+<p>For the address search while a card is being filled in, the typed text is sent, from our servers, to Google (Google Maps Platform, under a contract with Google Cloud France), without the user's identity or IP address. Google processes it for its own purposes: it is not a subprocessor, so it is not listed in annex 1.</p>
 <p>For user accounts and the database of professionals, for which mazeo is itself the controller, there are also Stripe (payment, Ireland, with its parent company in the United States), Crisp (support chat, France), PostHog (usage analytics, an American company, data hosted in the European Union) and a provider of professional contact details (question 23). The detail is in the <a href="https://www.mazeo.co/privacy?lang=en">privacy policy</a>, section 7.</p>
 <p>Before any addition or replacement, the DPA provides for informing the administrators of your team in mazeo, and a right to object (article 6). For your IT department or your DPO to be notified as well, give us their address when the DPA is signed.</p>
 </div></details>
@@ -420,9 +425,10 @@
 <li><strong>to Anthropic</strong>: the text of exchanges with the people the user prospects, and what is used to draft a message (question 18);</li>
 <li><strong>to Resend</strong>: the content of notifications (the contact's name and photo, the category of their reply, a two-sentence summary, never the text of the message) and, if the user's mailbox cannot send a meeting reminder, the contact's name, company and address, the date and the video call link;</li>
 <li><strong>to Vercel</strong>: technical access logs;</li>
-<li><strong>through Unipile</strong>: network relays in the United States, Israel and Singapore, which route connections without storing any content, and support through Intercom (United States).</li>
+<li><strong>through Unipile</strong>: network relays in the United States, Israel and Singapore, which route connections without storing any content, and support through Intercom (United States);</li>
+<li><strong>at Google</strong>, for the address search: the typed text. Google processes it for its own purposes, under the responsibility of Google Ireland Limited, and may process it in the United States, under its EU–US Data Privacy Framework certification.</li>
 </ul>
-<p>Transfers to the United States are covered by the European Commission's adequacy decision or by its standard contractual clauses (article 13 of the DPA). For Anthropic, these are the standard contractual clauses, built into its data processing agreement. Unipile's network relays are covered by Unipile's data processing agreement.</p>
+<p>A transfer to a country covered by an adequacy decision of the European Commission (Israel; the United States, for a company certified under the EU–US Data Privacy Framework) relies on that decision; the others are covered by its standard contractual clauses (article 13 of the DPA). For Anthropic, these are the standard contractual clauses, built into its data processing agreement. Unipile's network relays are covered by Unipile's data processing agreement.</p>
 </div></details>
 <details><summary>5. How do you handle a data breach?</summary><div>
 <p>We notify the administrators of your team in mazeo without undue delay, and no later than 48 hours after becoming aware of it (article 8 of the DPA), as well as the address of your IT department or your DPO if you have given it to us. The notification describes the nature of the breach, the people and data concerned, the likely consequences, the measures taken and a point of contact. To detect an incident, we rely on error tracking, the database and hosting logs, and the record of every display of contact details, user by user.</p>
@@ -459,7 +465,7 @@
 <details><summary>13. How do you limit the use of Mail.ReadWrite and Calendars.ReadWrite?</summary><div>
 <ul>
 <li><strong>Delegated permissions only.</strong> They act only for the person who connects their own mailbox.</li>
-<li><strong>Server-side sorting, as each message arrives.</strong> Only exchanges with the people the user prospects are kept. For the others, no text, no subject, no attachment: only the correspondent's address, the first and last dates, and the number of emails.</li>
+<li><strong>Server-side sorting, as each message arrives.</strong> Only exchanges with the people the user prospects are kept. For the others, no text, no subject, no attachment: only the addresses in their headers, the first and last dates, the number of emails and whether an address has only appeared in copy.</li>
 <li><strong>A limited history.</strong> At connection, mazeo reads the headers of the last 24 months, excluding junk, trash and drafts.</li>
 <li><strong>A single, tested rule.</strong> It decides which people are followed, and automated tests check it at every release on every path through which a message can come in.</li>
 <li><strong>Writing limited to sending.</strong> mazeo deletes and moves no email.</li>
