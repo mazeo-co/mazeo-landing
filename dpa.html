@@ -321,9 +321,10 @@
     <h3>Nature and purposes</h3>
     <p>The service helps the Customer’s users prospect. Depending on the features the Customer uses and the settings it chooses, mazeo carries out the following processing:</p>
     <ul>
-      <li>Preparing and sending messages (emails, LinkedIn invitations and messages) from the user’s connected accounts, at their initiative or under the sending rules they have defined, scheduled or automatic sending included, within the limits they set.</li>
+      <li>Preparing and sending messages (emails, LinkedIn invitations and messages) from the user’s connected accounts, at their initiative or under the sending rules they have defined, scheduled or automatic sending included, within the limits they set; if the user has given its address, a blind copy of their sent emails to their CRM.</li>
       <li>Reading and storing the exchanges with followed contacts, including exchanges prior to their being followed, within the limit described on the <a href="/securite">Security and privacy</a> page; reading stops when a contact is no longer followed.</li>
-      <li>Analysing these exchanges by artificial intelligence: summarising and classifying replies, updating the follow-up, drafting message suggestions.</li>
+      <li>Analysing these exchanges by artificial intelligence: summarising and classifying replies, updating the follow-up, drafting message suggestions and the text of handwritten cards, from the exchanges and the user’s notes on the contact.</li>
+      <li>Handwritten cards: assisted entry of the recipient’s postal address, order to the printer and tracking of the delivery.</li>
       <li>Keeping the sales follow-up (lists, stages, notes, history), shared within the Customer’s team according to its settings.</li>
       <li>Reading the files the Customer imports, to recognise the companies and people it already knows, place them in its lists and keep, for its team, the contact details the file gives for the people recognised.</li>
       <li>Identifying the people the user has already been in touch with or is connected to, from the headers and connections of their connected accounts.</li>
@@ -333,7 +334,7 @@
       <li>Anonymised copy of exchanges (article 9) and protection of contacted people (article 9 bis).</li>
     </ul>
     <h3>Data subjects</h3>
-    <p>The Customer’s users. The contacts the Customer follows. The people listed in the files it imports. The people its users exchange with or are connected to on their connected accounts (correspondents, connections, attendees of their meetings). The people who book a meeting on a user’s page. A person the service only compares with its contacts, such as an unrecognised row of a file or the attendee of a meeting who is not a followed contact, is not kept.</p>
+    <p>The Customer’s users. The contacts the Customer follows. The people listed in the files it imports. The people its users exchange with or are connected to on their connected accounts (correspondents, connections, attendees of their meetings). The people who book a meeting on a user’s page. The recipients of the handwritten cards the user orders. A person the service only compares with its contacts, such as an unrecognised row of a file or the attendee of a meeting who is not a followed contact, is not kept.</p>
     <h3>Categories of data</h3>
     <ul>
       <li>Identity and professional contact details: name, company, position, email address, public profile.</li>
@@ -342,6 +343,7 @@
       <li>Imported files: link between a recognised person and their card, list where the Customer places them, contact details and date of last activity given by the file. The file itself is not kept.</li>
       <li>Metadata of connected accounts: sender, recipient and date of exchanges, connections; never the subject or the content of exchanges with a person who is not a followed contact.</li>
       <li>Calendar: availability, computed without being kept; meetings booked on the user’s page or held with their followed contacts (date, identifiers, person concerned and, for a booking, their name, email address and company and the note they leave); never the title or the content of other meetings.</li>
+      <li>Handwritten cards: the recipient’s name, company and postal address, the text of the card, the user’s signature, delivery tracking.</li>
       <li>Connected accounts: identifier at the connection provider, display name, status.</li>
       <li>Technical logs, without message content, and technical anti-abuse data.</li>
     </ul>
@@ -352,6 +354,7 @@
       <li>Sales follow-up, including the text of a message sent for a stage: kept for as long as the account exists; deleted when it is closed, on request, or at the end of the contract (article 11).</li>
       <li>Exchanges and metadata read in a connected channel (messages, headers, connections): deleted when no account of that channel is connected any more, after the copy of article 9, within 24 hours at the latest.</li>
       <li>Data from an import: kept for as long as the import and the team’s account exist; deleted with the import, or address by address from the contact’s card; at the end of the contract, article 11.</li>
+      <li>Handwritten cards ordered: kept for as long as the account exists; deleted when it is closed, on request, or at the end of the contract (article 11). Delivery tracking received from the printer: erased after 90 days.</li>
       <li>Booked or detected meetings: deleted at the latest 12 months after their date. Technical anti-abuse data: deleted after 48 hours at the latest.</li>
       <li>Technical logs: deleted after 30 days at the latest.</li>
       <li>Anonymised copy: without time limit (article 9).</li>
@@ -369,6 +372,7 @@
       <li>Imported people and email addresses from a file readable only by members of the Customer’s team, segregation enforced by the database; never by another customer, never added to the shared database.</li>
       <li>Access to connected accounts through authorisations the user can revoke, never through their password; authorisations stored encrypted.</li>
       <li>User passwords hashed by the authentication service; encrypted communications (HTTPS); data encrypted at rest by the host.</li>
+      <li>Sign-in to mazeo possible with a Microsoft or Google account, under the two-factor authentication the Customer’s organisation enforces on it and, with Microsoft, under its conditional access rules when they cover all applications or mazeo; no two-factor authentication of mazeo’s own for email and password accounts.</li>
       <li>Reading of exchanges stops when a contact is no longer followed, enforced on the server side and checked by automated tests at every release.</li>
       <li>Technical logs without message content, erased after 30 days at the latest; error tracking without identity or message content, hosted in the European Union.</li>
       <li>Email notifications and digests without the full text of received messages.</li>
