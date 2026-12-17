@@ -763,6 +763,7 @@
             : "DPA NON joint (" + (d.dpaMotif || "raison inconnue") + ") : à envoyer à la main.";
           return dire("Pièces envoyées à " + d.adresse + ".", dpa);
         }
+        if (d.etat === "incertain") return dire("L’envoi n’a pas pu être confirmé.", "Le service d’envoi n’a pas répondu à temps : le mail" + (d.adresse ? " pour " + d.adresse : "") + " est peut-être parti quand même. Ce lien ne sert plus, pour ne pas l’envoyer deux fois. Regardez dans Resend ; si rien n’est parti, envoyez les pièces à la main.");
         if (d.etat === "echec") { dire("L’envoi a échoué.", (d.erreur || "Raison inconnue") + ". Le lien reste valable.", "Réessayer"); action.onclick = partir; return; }
         fin(d);
       }).catch(function () { dire("L’envoi n’a pas pu être confirmé.", "Avant de réessayer, regardez si le mail est parti : un second clic dira « déjà servi » si c’est le cas.", "Réessayer"); action.onclick = partir; });
