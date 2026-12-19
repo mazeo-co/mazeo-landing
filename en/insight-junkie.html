@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insight Junkie · the market research news podcast | mazeo</title>
+<meta name="description" content="Every week, everything you should not have missed in market research: the business, the methods, the underlying trends. A podcast in French, presented by mazeo.">
+<link rel="canonical" href="https://www.mazeo.co/en/insight-junkie">
+<link rel="alternate" hreflang="fr" href="https://www.mazeo.co/insight-junkie">
+<link rel="alternate" hreflang="en" href="https://www.mazeo.co/en/insight-junkie">
+<link rel="alternate" hreflang="x-default" href="https://www.mazeo.co/en/insight-junkie">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mazeo">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.mazeo.co/en/insight-junkie">
+<meta property="og:title" content="Insight Junkie: the market research news podcast">
+<meta property="og:description" content="Every week, everything you should not have missed in market research: the business, the methods, the underlying trends. A podcast in French, presented by mazeo.">
+<meta property="og:image" content="https://www.mazeo.co/assets/insight-junkie/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Insight Junkie, the market research news podcast, presented by mazeo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.mazeo.co/assets/insight-junkie/og.jpg">
+<meta name="theme-color" content="#FF5200">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "mazeo", "item": "https://www.mazeo.co/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://www.mazeo.co/en/resources"}, {"@type": "ListItem", "position": 3, "name": "Insight Junkie", "item": "https://www.mazeo.co/en/insight-junkie"}]}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: une ressource mazeo pour la profession : une revue de presse, nette, qui cite ses sources.
+   IDEA: la sœur d'insight shop. Même charpente (fil des ressources, bandeau de couleur, bande noire, sections), en orange.
+   COLOUR and TYPE: orange #FF5200 en aplat, blanc, noir, point vert mazeo #00EF8B ; Inter 800 comme le logo.
+   LAYOUT: bandeau orange (le nom à gauche, la dernière édition et son lecteur à droite), bande noire, sommaire avec les sources. */
+:root{color-scheme:light;--o:#FF5200;--g:#00EF8B;--k:#0A0A0A;--soft:#F4F4F5;--line:#E4E4E7;--meta:#6B7280;--slate:#3A4250}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--k);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.d{font-style:normal;color:var(--g)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 max(4vw,16px)}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+h2{margin:0;font-weight:800;letter-spacing:-.04em;line-height:1.05;font-size:clamp(28px,3vw,40px)}
+
+/* bandeau orange : le nom, la promesse, la dernière édition */
+.hero{background:var(--o);color:#fff}
+.hero-in{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:center;padding-block:26px clamp(34px,4vw,52px)}
+.acc{margin:0 0 18px 4px;font-weight:700;font-size:17px;line-height:1.3}
+.big{margin:0;font-weight:800;letter-spacing:-.065em;line-height:.96;font-size:clamp(76px,8.6vw,124px);color:#fff}
+.big i{font-style:normal;color:var(--g)}
+.par{display:inline-flex;align-items:baseline;gap:7px;margin:22px 0 0;background:#fff;color:rgba(10,10,10,.72);border-radius:999px;padding:9px 18px 10px;font-size:15px;font-weight:500;line-height:1}
+.mz{font-weight:800;font-size:19px;letter-spacing:-.4px;color:var(--k)}
+.mz span{color:var(--g)}
+.prom{margin:22px 0 0 4px;max-width:30ch;font-size:19px;line-height:1.4;font-weight:600}
+.show{display:flex;flex-direction:column}
+.pill{border:1px solid var(--line);background:#fff;color:var(--k);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14.5px}
+.share{position:relative;align-self:flex-end;margin-bottom:16px}
+.share-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:220px;background:#fff;color:var(--k);border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;gap:2px;box-shadow:0 16px 40px rgba(10,10,10,.18)}
+.share-menu[hidden]{display:none}
+.share-menu a,.share-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:9px;padding:10px 12px;font-weight:600;font-size:15px}
+.share-menu a:hover,.share-menu button:hover{background:var(--soft)}
+.share-menu i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;font-style:normal;color:#fff}
+.share-menu i svg{width:16px;height:16px;fill:currentColor;display:block}
+.i-in{background:#0A66C2}.i-wa{background:#25D366}.i-x{background:#0A0A0A}.i-mail{background:#6B7280}.i-link{background:#2B8FFF}
+
+/* la dernière édition : une carte blanche, avec le lecteur */
+.lect{background:#fff;color:var(--k);border-radius:24px;padding:clamp(22px,2.4vw,32px);box-shadow:0 24px 50px -28px rgba(0,0,0,.55)}
+.lab{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.lect h2{margin-top:10px;font-size:clamp(26px,2.6vw,36px)}
+.lect .meta{margin:10px 0 0;color:var(--meta);font-size:15px;font-weight:500}
+.lect audio{display:block;width:100%;margin-top:18px;height:44px}
+.faits{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.faits li{display:flex;gap:12px;font-size:15.5px;font-weight:600;line-height:1.35}
+.faits li::before{content:counter(f);counter-increment:f;flex:none;width:24px;height:24px;border-radius:50%;background:var(--k);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;margin-top:-1px}
+.faits{counter-reset:f}
+.faits-t{margin:0 0 2px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--meta)}
+
+/* bande noire */
+.infos{background:var(--k);color:#fff}
+.infos ul{list-style:none;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0;padding-block:15px;font-size:14.5px;font-weight:600}
+.infos li{display:flex;align-items:center;white-space:nowrap}
+.infos li+li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--g);margin:0 22px}
+
+.sec{padding-block:clamp(40px,4.6vw,64px) 0}
+.sec-sous{margin:12px 0 0;max-width:68ch;color:var(--slate);font-size:17px}
+
+/* le sommaire : une rubrique par bloc, une ligne par information, sa source à droite */
+.som{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,4vw,64px);margin-top:30px}
+.rub h3{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.rub ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--k)}
+.rub li{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rub li b{font-weight:600;font-size:16px;line-height:1.35}
+.rub li b small{display:block;margin-bottom:2px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--meta)}
+.rub li span{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 12px;max-width:46%}
+.rub li a{font-size:13.5px;font-weight:600;color:var(--slate);text-decoration:underline;text-decoration-color:#C9CBD0;text-underline-offset:3px;white-space:nowrap}
+.rub li a:hover{color:var(--k);text-decoration-color:var(--k)}
+.rub li a::after{content:" ↗";font-size:.9em}
+.rub.large{grid-column:1/-1}
+.rub.large ul{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,64px)}
+
+/* toutes les éditions */
+.eds{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid var(--k)}
+.eds li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.eds .n{font-weight:800;font-size:22px;letter-spacing:-.04em;min-width:64px}
+.eds b{font-weight:700;font-size:18px;letter-spacing:-.02em}
+.eds small{display:block;color:var(--meta);font-size:14px;font-weight:500}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15.5px;border:1.5px solid var(--k);background:none}
+.btn.k{background:var(--k);color:#fff}
+.btn.jouer::before{content:"";margin-right:10px;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+
+/* la règle du jeu */
+.regles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.regle{background:var(--soft);border-radius:18px;padding:22px 22px 24px}
+.regle .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;font-size:14px}
+.regle b{display:block;margin-top:14px;font-weight:800;font-size:19px;letter-spacing:-.03em;line-height:1.15}
+.regle p{margin:8px 0 0;color:var(--slate);font-size:15px;line-height:1.5}
+
+.ou{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+/* mazeo avant le pied de page */
+.mzb{padding-block:clamp(48px,5vw,72px) 8px}
+.mzb-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center;background:var(--k);color:#fff;border-radius:24px;padding:clamp(24px,3.4vw,44px)}
+.mzb-par{margin:0 0 12px;font-size:14.5px;color:#A1A1AA;font-weight:500}
+.mzb .mz{color:#fff}
+.mzb h2{max-width:20ch}
+.mzb-t{margin:14px 0 0;max-width:56ch;color:#D4D4D8;font-size:16.5px}
+.mzb-a{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.btn.g{background:var(--g);border-color:var(--g);color:var(--k)}
+.mzb-l{font-weight:600;font-size:15px;color:#fff;text-decoration:underline;text-underline-offset:4px}
+footer{padding:26px 0 40px;color:var(--meta);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+
+@media(max-width:1000px){
+  .hero-in{grid-template-columns:1fr;gap:26px;padding-block:20px 34px}
+  .share{order:-1}
+  .som,.rub.large ul{grid-template-columns:1fr}
+  .regles{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){.mzb-in{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .big{font-size:min(84px,21vw)}
+  .infos ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13px;padding-block:14px}.infos li{white-space:normal}
+  .infos li::before,.infos li+li::before{content:"";display:block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--g);margin:0 8px 0 0}
+  .rub li{flex-direction:column;gap:4px}.rub li span{max-width:none;justify-content:flex-start}
+  .regles{grid-template-columns:1fr}
+  .eds li{grid-template-columns:auto minmax(0,1fr)}.eds .btn{grid-column:1/-1;justify-self:start}
+}
+</style></head><body>
+
+<script src="/assets/fil-ressources.js"></script>
+
+<!-- Page fabriquée par page_ressource.py (dossier de la veille des études, hors dépôt) : ne pas la modifier à la main. -->
+<section class="hero" id="haut"><div class="wrap hero-in">
+  <div>
+    <p class="acc">The market research<br>news podcast</p>
+    <h1 class="big">insight<br>junkie<i>.</i></h1>
+    <p class="par">presented by <a class="mz" href="/en">mazeo<span>.</span></a></p>
+    <p class="prom">Every week, everything you should not have missed: the business, the methods, the underlying trends.</p>
+  </div>
+  <div class="show">
+    <div class="share"><button class="pill" id="share" type="button" aria-expanded="false">Share</button><div class="share-menu" id="share-menu" hidden></div></div>
+    <div class="lect">
+      <p class="lab">Latest edition</p>
+      <h2 id="titre-ed">Deals and AI in market research</h2>
+      <p class="meta">Edition 1 · week of 11 to 19 December 2026 · 12 min · in French</p>
+      <audio id="lecteur" controls preload="none" src="/assets/insight-junkie/insight-junkie-01.mp3" aria-label="Listen to edition 1"></audio>
+      <ul class="faits" aria-label="The three facts of the week"><li>Two French research firms change hands.</li><li>Simulated respondents are settling in, with safeguards.</li><li>Respondent quality becomes a selling point.</li></ul>
+    </div>
+  </div>
+</div></section>
+<section class="infos" aria-label="Insight Junkie"><ul class="wrap"><li>Every week</li><li>Under 20 minutes</li><li>Every source cited</li><li>AI-generated voices</li><li>In French</li></ul></section>
+
+<main>
+<section class="sec" id="sommaire"><div class="wrap">
+  <h2>In edition 1<i class="d">.</i></h2>
+  <p class="sec-sous">A press review: every piece of news comes from a publication or a company. Here are the sources of this edition. (28 sources)</p>
+  <div class="som">
+<div class="rub"><h3>Deals and capital</h3><ul><li><b>Argos buys Kantar Media Intelligence</b><span><a href="https://www.research-live.com/article/news/x/id/5155796" target="_blank" rel="noopener">Research Live</a><a href="https://www.mrweb.com/drno/news40733.htm" target="_blank" rel="noopener">Daily Research News</a></span></li><li><b>Audirep acquires EDinstitut and opens in Strasbourg</b><span><a href="https://www.mrnews.fr/2026/12/16/audirep-acquisition-edinstitut-et-implantantion-a-strasbourg/" target="_blank" rel="noopener">Market Research News</a></span></li><li><b>PureSpectrum buys a response-quality specialist</b><span><a href="https://www.mrnews.fr/2026/12/10/purespectrum-acquisition-data-quality-co-op/" target="_blank" rel="noopener">Market Research News</a></span></li><li><b>Ipsos cancels 2.7 million of its own shares</b><span><a href="https://www.research-live.com/article/news/ipsos-completes-share-capital-reduction/id/5155996" target="_blank" rel="noopener">Research Live</a></span></li></ul></div>
+<div class="rub"><h3>AI and simulated respondents</h3><ul><li><b>Gallup to sell simulated populations with Simile</b><span><a href="https://www.mrweb.com/drno/news40730.htm" target="_blank" rel="noopener">Daily Research News</a></span></li><li><b>Potloc launches quantitative studies run by AI agents</b><span><a href="https://www.mrnews.fr/2026/12/17/interview-rodolphe-barrere-potloc-ia-agentique-etudes-marketing/" target="_blank" rel="noopener">Market Research News</a></span></li><li><b>Three in four respondents uneasy about their “digital twin”</b><span><a href="https://www.research-live.com/article/news/survey-participants-sceptical-about-digital-twins-finds-prolific-research/id/5154506" target="_blank" rel="noopener">Research Live</a><a href="https://www.greenbook.org/insights/the-exchange/synthetic-research-has-a-respondent-problem" target="_blank" rel="noopener">Greenbook</a><a href="https://resources.prolific.com/what-participants-think-about-synthetic-data-and-digital-twins" target="_blank" rel="noopener">Prolific</a></span></li><li><b>MFour: query years of surveys in plain language</b><span><a href="https://www.research-live.com/article/news/x/id/5155876" target="_blank" rel="noopener">Research Live</a><a href="https://www.mrweb.com/drno/news40739.htm" target="_blank" rel="noopener">Daily Research News</a></span></li></ul></div>
+<div class="rub"><h3>Market: what leaders say</h3><ul><li><b>Where agency growth came from in 2026</b><span><a href="https://www.research-live.com/article/news/x/id/5155776" target="_blank" rel="noopener">Research Live</a></span></li><li><b>Clients no longer pay to “try AI”</b><span><a href="https://www.research-live.com/article/news/x/id/5155776" target="_blank" rel="noopener">Research Live</a></span></li><li><b>“The prompt is becoming the new shelf”</b><span><a href="https://www.research-live.com/article/features/standout-trends-of-2026/id/5155896" target="_blank" rel="noopener">Research Live</a></span></li></ul></div>
+<div class="rub"><h3>Methods</h3><ul><li><b>Before you buy “synthetic”: three products under one word</b><span><a href="https://www.greenbook.org/insights/executive-insights/what-to-know-before-you-invest-in-synthetic-research" target="_blank" rel="noopener">Greenbook</a></span></li><li><b>Three questions before adding a question to your survey</b><span><a href="https://www.quirks.com/articles/what-to-do-instead-of-over-engineering-survey-questions" target="_blank" rel="noopener">Quirk&#x27;s</a></span></li></ul></div>
+<div class="rub large"><h3>Long reads</h3><ul><li><b>Where synthetic personas fit today</b><span><a href="https://www.greenbook.org/insights/the-prompt-ai/where-synthetic-personas-and-digital-twins-fit-right-now" target="_blank" rel="noopener">Greenbook</a></span></li><li><b>Will tomorrow&#x27;s researchers be Formula 1 drivers?</b><span><a href="https://newmr.org/blog/will-tomorrows-researchers-be-formula-1-drivers/" target="_blank" rel="noopener">NewMR</a></span></li><li><b>When polls become political</b><span><a href="https://www.greenbook.org/insights/research-methodologies/when-polls-become-political" target="_blank" rel="noopener">Greenbook</a></span></li></ul></div>
+<div class="rub large"><h3>Also in the press this week</h3><ul><li><b><small>Methods</small>Voice answers at Rival, forty years of opinion data opened at NatCen</b><span><a href="https://www.research-live.com/article/news/x/id/5155786" target="_blank" rel="noopener">Research Live (Rival)</a><a href="https://www.research-live.com/article/news/natcen-opens-up-four-decades-of-public-opinion-data/id/5155936" target="_blank" rel="noopener">Research Live (NatCen)</a></span></li><li><b><small>Long reads</small>Aligning brand trackers and communities</b><span><a href="https://www.quirks.com/articles/aligning-brand-trackers-and-communities" target="_blank" rel="noopener">Quirk&#x27;s</a></span></li><li><b><small>Appointments</small>Tony Costella, former global head of research at Heineken, joins GetWhy, a Danish company running AI-led qualitative interviews (over $50M raised).</b><span><a href="https://www.mrweb.com/drno/news40737.htm" target="_blank" rel="noopener">Daily Research News</a></span></li><li><b><small>Appointments</small>Ipsos appoints Janelle James as group chief sustainability officer, covering its 90 countries.</b><span><a href="https://www.mrweb.com/drno/news40745.htm" target="_blank" rel="noopener">Daily Research News</a></span></li><li><b><small>AppLovin and Criteo</small>US-based AppLovin offers about $1.5bn for Criteo, the online advertising company born in Paris: $27.50 per share, about 55% above the pre-rumour price.</b><span><a href="https://www.research-live.com/article/news/applovin-submits-15bn-criteo-offer/id/5155926" target="_blank" rel="noopener">Research Live</a></span></li><li><b><small>Canada</small>The two industry associations (CRIC and CAIP) will merge on 1 January 2027.</b><span><a href="https://www.research-live.com/article/news/x/id/5155706" target="_blank" rel="noopener">Research Live</a></span></li><li><b><small>Audience measurement</small>Nielsen will measure Microsoft&#x27;s ads (Bing, Outlook, gaming) in its tool that counts each person reached only once.</b><span><a href="https://www.mrweb.com/drno/news40729.htm" target="_blank" rel="noopener">Daily Research News</a></span></li><li><b><small>Opinion</small>United Kingdom: 51% of adults think the risks of AI outweigh its benefits, according to the regulator Ofcom (2,019 people surveyed).</b><span><a href="https://www.research-live.com/article/news/x/id/5155866" target="_blank" rel="noopener">Research Live</a></span></li></ul></div>
+  </div>
+</div></section>
+
+<section class="sec" id="editions"><div class="wrap">
+  <h2>All editions<i class="d">.</i></h2>
+  <ul class="eds"><li><span class="n">n°1</span><div><b>Deals and AI in market research</b><small>Week of 11 to 19 December 2026 · 12 min · in French</small></div><a class="btn jouer" href="/assets/insight-junkie/insight-junkie-01.mp3" data-audio="/assets/insight-junkie/insight-junkie-01.mp3" data-titre="Deals and AI in market research">Listen</a></li></ul>
+</div></section>
+
+<section class="sec" id="regles"><div class="wrap">
+  <h2>The rules<i class="d">.</i></h2>
+  <div class="regles"><div class="regle"><span class="n">1</span><b>A press review</b><p>Every piece of news is attributed out loud to its source. All the links are on this page.</p></div><div class="regle"><span class="n">2</span><b>Who is who</b><p>Not every company is known to everyone. Each one is introduced in one sentence.</p></div><div class="regle"><span class="n">3</span><b>A takeaway</b><p>After each fact: what it changes for panels, research agencies, consultancies and technology companies.</p></div><div class="regle"><span class="n">4</span><b>AI-generated voices</b><p>The voices of the show are generated by artificial intelligence, from the articles cited.</p></div></div>
+</div></section>
+</main>
+
+<section class="mzb" aria-label="mazeo"><div class="wrap"><div class="mzb-in">
+  <div>
+    <p class="mzb-par">Insight Junkie is a podcast presented by <b class="mz">mazeo<span>.</span></b></p>
+    <h2>The only prospecting tool built for market research<i class="d">.</i></h2>
+    <p class="mzb-t">The entire industry, scored and updated in real time. The right company, the right person, at the right time.</p>
+  </div>
+  <div class="mzb-a"><a class="btn g" href="/en/demo">Book a demo</a><a class="mzb-l" href="/en">Discover mazeo →</a></div>
+</div></div></section>
+<footer><div class="wrap"><span>Insight Junkie · presented by mazeo<i class="d">.</i></span><span>The voices of the show are generated by artificial intelligence, from the articles cited on this page.</span></div></footer>
+
+<script>
+{
+const ICONS = {
+  "in": '<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+  wa: '<svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.9 9.88M20.47 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.94L0 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>',
+  link: '<svg viewBox="0 0 24 24"><path d="M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 1 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z"/></svg>'
+};
+const URL_PAGE="https://www.mazeo.co/en/insight-junkie";
+const phrase="Insight Junkie: the market research news podcast. Every week, everything you should not have missed. Presented by mazeo.";
+const u=encodeURIComponent(URL_PAGE),tx=encodeURIComponent(phrase+" "+URL_PAGE);
+const links=[["in","LinkedIn","https://www.linkedin.com/sharing/share-offsite/?url="+u],["wa","WhatsApp","https://wa.me/?text="+tx],
+  ["x","X","https://twitter.com/intent/tweet?text="+encodeURIComponent(phrase)+"&url="+u],["mail","Email","mailto:?subject="+encodeURIComponent("Insight Junkie, the market research news podcast")+"&body="+tx]];
+const btn=document.getElementById("share"),menu=document.getElementById("share-menu");
+menu.innerHTML=links.map(l=>`<a href="${l[2]}" target="_blank" rel="noopener"><i class="i-${l[0]}">${ICONS[l[0]]}</i>${l[1]}</a>`).join("")+`<button type="button" id="copy"><i class="i-link">${ICONS.link}</i><span>Copy link</span></button>`;
+document.getElementById("copy").onclick=e=>{const lab=e.currentTarget.lastChild;try{navigator.clipboard.writeText(URL_PAGE).then(()=>{lab.textContent="Link copied"},()=>{lab.textContent=URL_PAGE})}catch(x){lab.textContent=URL_PAGE}};
+btn.onclick=e=>{e.stopPropagation();const open=menu.hidden;menu.hidden=!open;btn.setAttribute("aria-expanded",String(open))};
+document.addEventListener("click",e=>{if(!e.target.closest(".share")){menu.hidden=true;btn.setAttribute("aria-expanded","false")}});
+/* « Écouter » dans la liste des éditions : charge l'édition dans le lecteur du haut et la lance. */
+const lecteur=document.getElementById("lecteur");
+document.querySelectorAll("[data-audio]").forEach(a=>a.addEventListener("click",ev=>{ev.preventDefault();
+  if(lecteur.getAttribute("src")!==a.dataset.audio){lecteur.src=a.dataset.audio;document.getElementById("titre-ed").textContent=a.dataset.titre}
+  document.getElementById("haut").scrollIntoView({behavior:"smooth"});lecteur.play().catch(()=>{})}));
+}
+</script>
+</body></html>
