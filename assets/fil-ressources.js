@@ -40,8 +40,8 @@
     { re: /^\/salons\/.+|^\/en\/market-research-conferences\/.+/, fam: ['opportunites', 'opportunities'],
       nom: ['Les rencontres du market research', 'Market research events'],
       accueil: ['/salons', '/en/market-research-conferences'] },
-    // in real life (20/12/2026) : les rendez-vous en présentiel, en France ; pas de version anglaise
-    { re: /^\/in-real-life$/, fam: ['opportunites', 'opportunities'], nom: ['in real life', 'in real life'] },
+    // in real life (20/12/2026) : les rendez-vous en présentiel, en France
+    { re: /^\/(en\/)?in-real-life$/, fam: ['opportunites', 'opportunities'], nom: ['in real life', 'in real life'] },
     { re: /^\/appels-offres$|^\/en\/public-tenders$/, fam: ['opportunites', 'opportunities'],
       nom: ['Dernier appel', 'Dernier appel'] },
     { re: /^\/bourse-emploi$|^\/en\/insight-jobs$/, fam: ['opportunites', 'opportunities'],
