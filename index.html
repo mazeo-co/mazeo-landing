@@ -826,10 +826,19 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 @media (max-width: 720px) { .rs-grid.rs-track > li { flex-basis: 86%; } }
 #ressources .car-nav { margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) { .rs-card, .rs-card:hover { transform: none; transition: none; } }
-/* Toute ressource du sommaire /ressources a sa carte ici (contrôle SEO, 06/12/2026). Le nombre écrit à côté de « Toutes les ressources » (rs.all, en français et en anglais) se met à jour à la main à chaque ressource ajoutée. Une ressource sans version anglaise porte rs-fr-seul : masquée sur /en (aucune depuis le 11/12/2026 : les quotas ont leur page anglaise). */
+/* Toute ressource du sommaire /ressources a sa carte ici (contrôle SEO, 06/12/2026). Le nombre écrit à côté de « Toutes les ressources » (rs.all, en français et en anglais) se met à jour à la main à chaque ressource ajoutée. Une ressource sans version anglaise porte rs-fr-seul : masquée sur /en (in real life, depuis le 20/12/2026). */
 .rs-fm { background: #151210; }
 .rs-qo { background: #F3F5F8; }
 html[lang="en"] .rs-fr-seul { display: none; }
+/* in real life (20/12/2026) : pas de version anglaise, carte masquée sur /en */
+.rs-irl { display: grid; place-content: center; justify-items: center; gap: 14px; background: #fff; }
+.rs-irl .rs-by { color: var(--meta); } .rs-irl .rs-by b { color: var(--ink); }
+.irl-l { display: inline-flex; align-items: center; gap: 14px; }
+.irl-tg { position: relative; flex: none; width: 54px; height: 30px; border-radius: 100px; background: #00EF8B; border: 2px solid #0A0A0A; }
+.irl-tg::after { content: ""; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid #0A0A0A; box-sizing: border-box; }
+.irl-w { font-family: 'Instrument Serif', Georgia, serif; font-size: 46px; line-height: 1; letter-spacing: -0.02em; color: #0A0A0A; white-space: nowrap; }
+.irl-w i { margin-right: .09em; }
+
 /* Le Pitch des études et la growth academy dans le carrousel (23/10/2026) */
 .rs-pt { display: grid; place-content: center; justify-items: center; gap: 14px; background: #fff; }
 .rs-pt .rs-by, .rs-ga .rs-by { color: var(--meta); } .rs-pt .rs-by b, .rs-ga .rs-by b { color: var(--ink); }
@@ -1280,7 +1289,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
           <span class="eyebrow" data-t="rs.eyebrow">Ressources</span>
           <h2 class="rs-title" data-t="rs.h2">Des ressources pour le secteur.</h2>
         </div>
-        <a class="rs-all" href="/ressources" data-href-en="/en/resources"><span data-t="rs.all">Toutes les ressources (10)</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="rs-all" href="/ressources" data-href-en="/en/resources"><span data-t="rs.all">Toutes les ressources (11)</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <ul class="rs-grid rs-track" id="rs-car">
         <li><article class="rs-card">
@@ -1302,6 +1311,10 @@ html[lang="en"] .rs-fr-seul { display: none; }
         <li><article class="rs-card">
           <div class="rs-visual rs-sl"><div class="rs-rl" aria-hidden="true"><span class="rs-l1"><span data-t="rs.sL1a">les </span><span class="rs-mk"><span data-t="rs.sL1b">rencontres</span><svg viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 14 C 70 6, 170 4, 314 9 L 318 50 C 210 56, 100 58, 2 54 Z" fill="#FFD23F"/></svg></span></span><span class="rs-l2" data-t="rs.sL2">du market research</span></div><img src="/assets/salons/badges-fr.webp" data-src-en="/assets/salons/badges-en.webp" width="900" height="700" alt="" loading="lazy"></div>
           <div class="rs-body"><h3><a href="/salons" data-href-en="/en/market-research-conferences" data-t="rs.sT">Les rencontres du market research</a></h3><p data-t="rs.sD">62 salons et congrès dans le monde : dates, prix, public.</p></div>
+        </article></li>
+        <li class="rs-fr-seul"><article class="rs-card">
+          <div class="rs-visual rs-irl" aria-hidden="true"><span class="irl-l"><span class="irl-tg" aria-hidden="true"></span><span class="irl-w">in <i>real</i> life</span></span><p class="rs-by">présenté par <b>mazeo<span>.</span></b></p></div>
+          <div class="rs-body"><h3><a href="/in-real-life">in real life : les rendez-vous des études, en vrai</a></h3><p>32 rendez-vous où croiser vos clients et vos pairs, en France, en 2027.</p></div>
         </article></li>
         <li><article class="rs-card">
           <div class="rs-visual rs-sh" aria-hidden="true"><p class="rs-sht">insight<br>shop<i>.</i></p><p class="rs-by">by <b>mazeo<span>.</span></b></p></div>
