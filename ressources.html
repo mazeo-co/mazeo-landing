@@ -324,7 +324,7 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 .g-onglets button.on .nb { background: var(--ink); color: #fff; }
 .g-maj { margin-left: auto; padding-bottom: 13px; font-size: 13.5px; color: var(--meta); white-space: nowrap; }
 .galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 274px; gap: 22px; padding-top: 34px; padding-bottom: 104px;
-  grid-template-areas: "aca aca vil vil" "aca aca pit qui" "film film sal sal" "film film da bou" "quo quo shop shop"; }
+  grid-template-areas: "aca aca vil vil" "aca aca pit qui" "film film sal sal" "film film da bou" "quo quo shop shop" "irl irl irl irl"; }
 .t-growth-academy { grid-area: aca; } .t-village { grid-area: vil; } .t-pitch { grid-area: pit; } .t-quiz { grid-area: qui; }
 .t-film { grid-area: film; } .t-rencontres { grid-area: sal; } .t-dernier-appel { grid-area: da; } .t-bourse { grid-area: bou; }
 .tuile { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; color: var(--ink); transition: transform .2s, box-shadow .2s; }
@@ -391,6 +391,24 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 .galerie.filtre .t-growth-academy .t-cta { margin-top: 18px; padding-top: 0; }
 /* NatRep, d'abord « Quotas à la carte » (11/12/2026) : le nom posé sur la carte, à gauche de l'insight shop. */
 .t-quotas { grid-area: quo; }
+/* in real life (20/12/2026) : une bande en bas de la mosaïque, famille « Trouver des opportunités ». */
+.t-irl { grid-area: irl; }
+.visual.irl { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 0 40px; background: #fff; }
+.irl-l { display: inline-flex; align-items: center; gap: 14px; }
+.irl-tg { position: relative; flex: none; width: 54px; height: 30px; border-radius: 100px; background: #00EF8B; border: 2px solid #0A0A0A; }
+.irl-tg::after { content: ""; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid #0A0A0A; box-sizing: border-box; }
+.irl-w { font-family: 'Instrument Serif', Georgia, serif; font-size: 58px; line-height: 1; letter-spacing: -0.02em; color: #0A0A0A; white-space: nowrap; }
+.irl-w i { margin-right: .09em; }
+.irl-ps { display: flex; gap: 10px; }
+.irl-t { display: grid; grid-template-columns: 42px 1fr; width: 108px; height: 54px; border: 1.5px solid #0A0A0A; border-radius: 10px; overflow: hidden; background: #fff; flex: none; }
+.irl-t:nth-child(1) { transform: rotate(-3deg); } .irl-t:nth-child(2) { transform: translateY(-4px) rotate(2deg); } .irl-t:nth-child(3) { transform: rotate(-1.5deg); }
+.irl-t .s { display: grid; place-content: center; justify-items: center; gap: 1px; background: #00EF8B; border-right: 1.5px dashed #0A0A0A; color: #0A0A0A; font-family: var(--font-display, 'Bricolage Grotesque', sans-serif); }
+.irl-t.e .s { background: #9CCBFF; } .irl-t.m .s { background: #FFD84A; }
+.irl-t .s b { font-size: 21px; font-weight: 800; line-height: .9; letter-spacing: -.04em; } .irl-t .s i { font-style: normal; font-size: 9.5px; font-weight: 700; line-height: 1; }
+.irl-t .b { background: linear-gradient(#0A0A0A, #0A0A0A) 9px 15px / 38px 5px no-repeat, linear-gradient(#DDE1E9, #DDE1E9) 9px 27px / 46px 4px no-repeat, linear-gradient(#DDE1E9, #DDE1E9) 9px 36px / 30px 4px no-repeat; }
+.irl-p { margin: 0 auto 0 48px; max-width: 17em; font-family: 'Instrument Serif', Georgia, serif; font-size: 27px; line-height: 1.15; color: #3A4250; text-align: left; }
+.galerie.filtre .visual.irl { justify-content: center; } .galerie.filtre .irl-p { display: none; } .galerie.filtre .irl-w { font-size: 44px; }
+@media (max-width: 900px) { .visual.irl { justify-content: center; padding: 34px 20px; } .irl-p { display: none; } .irl-w { font-size: 44px; } }
 .visual.qo { background: #F3F5F8; }
 .visual.qo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* à côté des quotas, l'insight shop n'a plus que deux colonnes : deux produits entiers, pas un troisième coupé */
@@ -412,7 +430,7 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
 @keyframes g-entre { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .galerie.filtre .tuile { animation: none; } .tuile, .tuile:hover { transform: none; transition: none; } }
 @media (max-width: 1100px) {
-  .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "aca aca" "aca aca" "vil vil" "pit qui" "film film" "film film" "sal sal" "da bou" "quo quo" "shop shop"; }
+  .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "aca aca" "aca aca" "vil vil" "pit qui" "film film" "film film" "sal sal" "da bou" "quo quo" "shop shop" "irl irl"; }
   .galerie.filtre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
@@ -458,10 +476,10 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
     <h1>Le hub des études de marché</h1>
     <p class="g-sous">mazeo a cartographié tout le secteur des études. Ce hub réunit ce que nous faisons pour le secteur. De quoi mieux prospecter, connaître le secteur, trouver des opportunités. Et le faire vivre.</p>
     <div class="g-onglets" role="group" aria-label="Familles de ressources">
-      <button type="button" class="on" data-f="tout" aria-pressed="true">Tout <span class="nb">10</span></button>
+      <button type="button" class="on" data-f="tout" aria-pressed="true">Tout <span class="nb">11</span></button>
       <button type="button" data-f="prospecter" aria-pressed="false">Mieux prospecter <span class="nb">1</span></button>
       <button type="button" data-f="secteur" aria-pressed="false">Connaître le secteur <span class="nb">4</span></button>
-      <button type="button" data-f="opportunites" aria-pressed="false">Trouver des opportunités <span class="nb">3</span></button>
+      <button type="button" data-f="opportunites" aria-pressed="false">Trouver des opportunités <span class="nb">4</span></button>
       <button type="button" data-f="vivre" aria-pressed="false">Faire vivre le secteur <span class="nb">2</span></button>
       <span class="g-maj">Mises à jour le 11 décembre 2026</span>
     </div>
@@ -525,6 +543,10 @@ footer { border-top: 1px solid var(--line); padding-block: 44px; }
             <p class="sub">Qui recrute dans le market research</p>
           </div>
       <div class="t-leg"><span class="t-fam">Trouver des opportunités</span><b>La Bourse de l'emploi insight</b><p class="t-court">Les offres d'emploi du market research et de l'insight en France, vérifiées chaque jour.</p><p class="t-long">Les annonces de recrutement du market research et de l'insight en France, chez les instituts et les annonceurs. Relevées sur tous les job boards français, vérifiées chaque jour.</p><ul class="facts t-faits"><li>Vérifiées chaque jour</li><li>France</li><li>Un email par mois</li></ul><span class="t-cta">Voir les annonces <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="t-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+    <a class="tuile t-irl" data-f="opportunites" href="/in-real-life">
+      <div class="visual irl"><span class="irl-l"><span class="irl-tg" aria-hidden="true"></span><span class="irl-w">in <i>real</i> life</span></span><p class="irl-p">La visio, c'est top pour la productivité. Mais rien ne remplace une rencontre.</p><span class="irl-ps" aria-hidden="true"><span class="irl-t e"><span class="s"><b>14</b><i>janv.</i></span><span class="b"></span></span><span class="irl-t m"><span class="s"><b>3</b><i>févr.</i></span><span class="b"></span></span><span class="irl-t p"><span class="s"><b>30</b><i>sept.</i></span><span class="b"></span></span></span></div>
+      <div class="t-leg"><span class="t-fam">Trouver des opportunités</span><b>in real life</b><p class="t-court">32 rendez-vous où croiser vos clients et vos pairs, en France, en 2027.</p><p class="t-long">Les rendez-vous en présentiel où un institut d'études croise ses clients et ses pairs. Pour chacun&nbsp;: son intérêt, et comment y accéder.</p><ul class="facts t-faits"><li>32 rendez-vous</li><li>En France, en 2027</li><li>Sans inscription</li></ul><span class="t-cta">Voir les rendez-vous <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="t-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
     <a class="tuile t-quotas" data-f="vivre" href="/quotas-representatifs">
       <div class="visual qo"><img src="/assets/quotas/tuile.jpg" width="1280" height="400" alt="NatRep, présenté par mazeo" loading="lazy"></div>
