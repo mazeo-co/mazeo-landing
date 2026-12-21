@@ -232,7 +232,7 @@ body.enligne .qz, body.enligne #vous, body.enligne #agenda, body.enligne .bar { 
 .card > div { display:flex; flex-direction:column; gap:10px; }
 .card h2 { font-family:var(--display); font-weight:800; font-size:26px; letter-spacing:-.035em; color:var(--ink); margin:0; line-height:1.1; }
 .card p { margin:0; color:var(--slate); }
-.row2 { display:flex; gap:10px; } .row2 input { flex:1; height:44px; border-radius:10px; border:1px solid var(--line-strong); padding:0 14px; font:inherit; }
+.row2 { display:flex; gap:10px; } .row2 input { flex:1; min-width:0; height:44px; border-radius:10px; border:1px solid var(--line-strong); padding:0 14px; font:inherit; }
 .small { font-size:13px; color:var(--meta); }
 .chk { display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--slate); order:3; } .chk input { width:16px; height:16px; accent-color:var(--ink); }
 .mzcard { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center; padding:40px 44px; border:2px solid var(--ink); border-radius:26px; box-shadow:12px 12px 0 var(--green); background:#fff; font-size:16.5px; color:var(--slate); }
@@ -257,7 +257,7 @@ body.enligne .qz, body.enligne #vous, body.enligne #agenda, body.enligne .bar { 
 .bar button { height:38px; border-radius:10px; border:1.5px solid #4A5262; background:transparent; color:#fff; font-weight:700; font-size:14px; padding:0 14px; cursor:pointer; }
 .bar button.go { background:var(--green); border-color:var(--green); color:var(--ink); } .bar button[disabled] { opacity:.45; cursor:default; }
 @media (prefers-reduced-motion:reduce) { .rev { opacity:1; translate:0 0; transition:none; } html { scroll-behavior:auto; } .qz-opts, .qz-res, .ln.open .drawer { animation:none; } }
-@media (max-width:1000px) { .hero { grid-template-columns:1fr; gap:28px; min-height:0; padding-top:8px; } .ps { grid-template-columns:104px minmax(0,1fr); } .ps .way { grid-column:1/-1; border-left:0; border-top:1px solid var(--line); } .ps .stub .d { font-size:36px; } .mo { grid-template-columns:1fr; gap:8px; } .mo h3 { position:static; font-size:36px; } .dgrid { grid-template-columns:1fr 1fr; } .door summary { min-height:0; } .card, .mzcard { grid-template-columns:1fr; gap:22px; } .mzcard { padding:26px 22px; box-shadow:7px 7px 0 var(--green); } .mzcard .claim { font-size:26px; } }
+@media (max-width:1000px) { .hero { grid-template-columns:minmax(0,1fr); gap:28px; min-height:0; padding-top:8px; } .ps { grid-template-columns:104px minmax(0,1fr); } .ps .way { grid-column:1/-1; border-left:0; border-top:1px solid var(--line); } .ps .stub .d { font-size:36px; } .mo { grid-template-columns:1fr; gap:8px; } .mo h3 { position:static; font-size:36px; } .dgrid { grid-template-columns:1fr 1fr; } .door summary { min-height:0; } .card, .mzcard { grid-template-columns:1fr; gap:22px; } .mzcard { padding:26px 22px; box-shadow:7px 7px 0 var(--green); } .mzcard .claim { font-size:26px; } }
 @media (max-width:640px) { .wrap { padding:0 20px; } .by { display:none; } .qz-opts { grid-template-columns:1fr; } .qz { min-height:0; box-shadow:6px 6px 0 var(--green); } .row { grid-template-columns:minmax(0,1fr) 30px; gap:6px 10px; } .row .rd, .row .rn, .row .tags, .row > .tag { grid-column:1; } .row .chev { grid-column:2; grid-row:1 / span 2; } .dgrid { grid-template-columns:1fr; } .drawer { padding:4px 0 14px; } .bar { left:12px; right:12px; translate:0 140%; flex-wrap:wrap; white-space:normal; } .bar.on { translate:0 0; } .sect h2 { font-size:32px; } }
 </style>
 </head>
