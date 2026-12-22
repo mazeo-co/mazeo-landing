@@ -546,6 +546,11 @@ html.js .tiles.pre .tile.in:hover { transform: translateY(-3px) scale(1.08); tra
 .quote { flex: 0 0 calc((100% - 20px) / 2); scroll-snap-align: start; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); padding: 30px 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-height: 220px; }
 @media (max-width: 900px) { .quote { flex-basis: calc(100% - 72px); } }
 .quote blockquote { flex: 1; display: flex; align-items: center; margin: 0; font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.32; letter-spacing: -0.02em; color: var(--ink); text-wrap: pretty; }
+/* Témoignage long (22/12/2026, GIM France) : la carte garde la taille de ses voisines, son texte défile dedans et s'estompe en bas pour montrer qu'il y a une suite. */
+.quote-defile blockquote { display: block; flex: 1 1 0; height: 0; min-height: 190px; overflow-y: auto; padding: 0 12px 34px 0; scrollbar-width: thin; scrollbar-color: #C9CED6 transparent; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent); mask-image: linear-gradient(#000 calc(100% - 44px), transparent); }
+.quote-defile blockquote p { margin: 0 0 14px; }
+.quote-defile blockquote p:last-child { margin-bottom: 0; }
+.quote-defile blockquote b { font-weight: 800; }
 .quote .who { display: flex; align-items: center; gap: 14px; }
 .quote .who img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
 .quote .who img { box-shadow: 0 0 0 1px var(--line); }
@@ -1090,6 +1095,10 @@ html[lang="en"] .rs-fr-seul { display: none; }
       </div>
       <div class="carousel reveal">
         <div class="car-track" id="car">
+          <div class="quote quote-defile">
+            <blockquote data-t="q7.t" tabindex="0"><p><b>“M for Motivation</b>: at last, a business development tool designed for our industry! mazeo sets a rhythm, structures our prospecting and makes it more regular, more effective and, against all odds… more fun.</p><p><b>A for Assistance</b>: Romain and Paul-Henri, a dream team! Formidable responsiveness, exceptional kindness, undeniable expertise and always new (and above all very good) ideas!</p><p><b>Z for Zero regrets</b>: at first, it was just to try… Two months later, meetings booked, contracts signed, and a habit that has settled in like my morning coffee.</p><p><b>E for Evolution</b>: a tool that keeps improving, a team that truly listens, and user feedback acted on immediately. We feel part of the adventure, and that makes us want to get even more involved.</p><p><b>O for Onwards!</b> Because when prospecting becomes effective, fun and a source of business all at once, why go without?”</p></blockquote>
+            <div class="who"><img src="/assets/people/selen-destailleur.jpg" alt="" width="46" height="46"><div><b>Selen Destailleur</b><span data-t="q7.r">Managing Director, GIM France</span></div></div>
+          </div>
           <div class="quote">
             <blockquote data-t="q4.t"><span>“Every time I open mazeo, I get a real morale boost: the database is that powerful and complete. I find prospects that were not on my radar at all.<br><br>I recommend mazeo, eyes closed, to any salesperson in the industry.”</span></blockquote>
             <div class="who"><img src="/assets/people/patrick-van-bloeme.jpg" alt="" width="46" height="46"><div><b>Patrick van Bloeme</b><span data-t="q4.r">Founder, Limpid</span></div></div>
@@ -1475,6 +1484,7 @@ document.documentElement.classList.add("js");
     "dp.h2": "What our clients say about us.",
     "eq.eyebrow": "Who we are", "eq.h2": "Partners since 2010.", "eq.cap": "Paris, a Monday morning.", "eq.sign.et": "and", "foot.team": "Who we are",
     "eq.p1": "We met at NEOMA Business School.", "eq.p2": "Our first joint project was already a study: cycling across Europe, from Reims to Istanbul, to ask young people about their relationship with Europe.", "eq.p3": "After graduating, we founded Pixopolitan, sold six years later.", "eq.p4": "Romain then ran Norstat France for five years, part of one of the world’s top five data collection groups. Paul-Henri launched and led Blank, Crédit Agricole’s business neobank.", "eq.p5": "Sixteen years after that bike trip, we founded mazeo.", "eq.p6": "Romain knows market research from the inside. Paul-Henri builds the product. We are building mazeo to become the reference for business development in market research, in France first, then worldwide.",
+    "q7.t": "<p><b>“M for Motivation</b>: at last, a business development tool designed for our industry! mazeo sets a rhythm, structures our prospecting and makes it more regular, more effective and, against all odds… more fun.</p><p><b>A for Assistance</b>: Romain and Paul-Henri, a dream team! Formidable responsiveness, exceptional kindness, undeniable expertise and always new (and above all very good) ideas!</p><p><b>Z for Zero regrets</b>: at first, it was just to try… Two months later, meetings booked, contracts signed, and a habit that has settled in like my morning coffee.</p><p><b>E for Evolution</b>: a tool that keeps improving, a team that truly listens, and user feedback acted on immediately. We feel part of the adventure, and that makes us want to get even more involved.</p><p><b>O for Onwards!</b> Because when prospecting becomes effective, fun and a source of business all at once, why go without?”</p>", "q7.r": "Managing Director, GIM France",
     "q4.t": "<span>“Every time I open mazeo, I get a real morale boost: the database is that powerful and complete. I find prospects that were not on my radar at all.<br><br>I recommend mazeo, eyes closed, to any salesperson in the industry.”</span>", "q4.r": "Founder, Limpid",
     "q5.t": "<span>“In six weeks, five meetings booked, with good, well-qualified profiles. Real prospecting: not people I already knew.<br><br>And it is not just a subscription to a platform. There is real support and real listening: you are not alone in front of the tool.”</span>", "q5.r": "Managing Director, Les Archétypes",
     "q6.t": "<span>“Three highly qualified meetings in six weeks. Qualified means useful: people with a real need, one I can answer.<br><br>With the other prospecting tools I have tried, I never had a rate this good.”</span>", "q6.r": "CEO, Datelia",
@@ -1831,6 +1841,8 @@ document.documentElement.classList.add("js");
     document.getElementById("car-next").addEventListener("click", function () { carStopFn(); carNext(); });
     document.getElementById("car-prev").addEventListener("click", function () { carStopFn(); car.scrollBy({ left: -step() }); });
     car.addEventListener("mouseenter", carStopFn); car.addEventListener("mouseleave", carStart);
+    /* Sur écran tactile, le carrousel s'arrête dès qu'on le touche : sinon la carte au texte long (GIM France) partirait pendant qu'on fait défiler son texte. */
+    car.addEventListener("touchstart", carStopFn, { passive: true });
     var carNav = document.querySelector(".car-nav");
     var carFits = function () { if (carNav) carNav.hidden = car.scrollWidth <= car.clientWidth + 4; };
     carFits(); window.addEventListener("resize", carFits);
