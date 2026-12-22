@@ -34,7 +34,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Instrument+Serif&family=Caveat:wght@500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@800&text=mazeo.insghtp&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&text=ABCDEFGHIJKLMNOPQRSTUVWXYZ%C3%89&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&text=abcdefghijklmnopqrstuvwxyz%20&display=swap">
@@ -305,6 +305,14 @@ html[lang="en"] .nav-lang .fl-fr { display: block; }
 .quad:nth-child(n+3) { border-bottom: 0; }
 .quad-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; font-size: 14px; font-weight: 700; color: var(--ink); }
 .quad-h span { font-weight: 600; color: var(--meta); font-size: 12.5px; }
+/* Les categories de chaque cadran (22/12) : memes chips que les domaines, definition au survol */
+.quad-h { margin-bottom: 10px; }
+/* les deux cadrans d une meme ligne partagent leurs rangees : les logos demarrent a la meme hauteur */
+.quad { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 3; align-content: start; min-width: 0; }
+.quad > * { min-width: 0; }
+.quad-cats { gap: 5px; margin-bottom: 14px; align-content: start; }
+.quad-cats .chip { padding: 4px 9px; font-size: 12.5px; }
+.quad-def { margin: 0 0 14px; font-size: 13px; line-height: 1.45; color: var(--meta); }
 .tiles { display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; }
 .tile { position: relative; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px; background: #fff; display: grid; place-items: center; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
 .tile:hover { transform: translateY(-3px) scale(1.08); border-color: var(--line-strong); box-shadow: 0 10px 22px -12px rgba(10,10,10,.35); z-index: 3; }
@@ -387,6 +395,8 @@ html.js .tiles.pre .tile.in:hover { transform: translateY(-3px) scale(1.08); tra
 .fiche-contact .who { flex: 1 1 200px; line-height: 1.25; }
 .fiche-contact .who b { display: block; font-size: 15px; }
 .fiche-contact .who span { display: block; font-size: 12.5px; color: var(--meta); margin-top: 1px; }
+.fiche-contact .who .rel { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 12.5px; font-weight: 600; color: var(--blue-text); }
+.fiche-contact .who .rel svg { width: 14px; height: 14px; flex: 0 0 auto; }
 .reveal-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--blue); border-radius: 7px; font-size: 12.5px; font-weight: 700; color: var(--blue-text); background: #fff; cursor: pointer; transition: background .15s ease, color .15s ease, transform .15s ease; }
 .match b { transition: transform .2s ease; }
 .fiche-head:hover .match b { transform: scale(1.06); }
@@ -400,6 +410,20 @@ html.js .tiles.pre .tile.in:hover { transform: translateY(-3px) scale(1.08); tra
 .panel-blue::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 60% at 100% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%); pointer-events: none; }
 .panel-ink { background: var(--ink); color: #fff; }
 .panel-ink::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 50% at 0% 100%, rgba(0,123,255,.35), rgba(0,123,255,0) 70%); pointer-events: none; }
+.panel-night { background: #06122B; color: #fff; }
+.panel-night::before { content: ""; position: absolute; inset: 0; background: radial-gradient(55% 60% at 100% 0%, rgba(0,123,255,.36), rgba(0,123,255,0) 70%), radial-gradient(45% 55% at 0% 100%, rgba(0,239,139,.13), rgba(0,239,139,0) 70%); pointer-events: none; }
+.panel .ia-use b { color: #fff; }
+.panel .ia-use .d { color: rgba(255,255,255,.68); }
+.panel .ia-use .ic { background: rgba(255,255,255,.1); color: #fff; }
+.panel .ia-use:hover { background: rgba(255,255,255,.06); }
+.panel .ia-use.on { background: rgba(255,255,255,.1); }
+.panel .ia-use.on .ic { background: var(--blue); }
+.panel .ia-use .bar { background: #00EF8B; }
+.panel .ia-foot { color: rgba(255,255,255,.62); }
+.panel .ia-foot b { color: #fff; }
+.panel .ia-brand img { border-radius: .2em; }
+.panel .ia-stage { background: radial-gradient(85% 90% at 0% 0%, rgba(0,123,255,.8), rgba(0,123,255,0) 62%), radial-gradient(85% 90% at 100% 100%, rgba(0,239,139,.6), rgba(0,239,139,0) 62%), rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.panel .ia-screen { box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
 .panel .eyebrow { color: rgba(255,255,255,.7); }
 .panel .eyebrow .n { background: #fff; color: var(--ink); }
 .panel .title, .panel h3 { color: #fff; }
@@ -497,6 +521,9 @@ html.js .tiles.pre .tile.in:hover { transform: translateY(-3px) scale(1.08); tra
 .kp b { display: block; font-size: 13.5px; color: var(--ink); }
 .kp span { display: block; margin-top: 2px; font-size: 11.5px; color: var(--meta); }
 .kcta { margin-top: 10px; display: block; text-align: center; padding: 8px 10px; border-radius: 8px; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+.kcta.ico { display: flex; align-items: center; justify-content: center; gap: 7px; }
+.kcta.ico { padding-block: 5px; }
+.kcta.ico svg { width: 30px; height: 24px; flex: 0 0 auto; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
 .kcta.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line-strong); }
 .kcta.ghost:hover { background: #fff; border-color: var(--blue); color: var(--blue-text); }
 .kcol-h .cnt { transition: background .15s, color .15s; }
@@ -514,6 +541,105 @@ html.js .tiles.pre .tile.in:hover { transform: translateY(-3px) scale(1.08); tra
 .kdrag .cursor { position: absolute; left: 96px; top: 22px; width: 22px; height: 22px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
 @media (max-width: 900px) { .kb-cols { grid-template-columns: 1fr; } .kcol { border-right: 0; border-bottom: 1px solid var(--line-soft); min-height: 0; } .kcol:last-child { border-bottom: 0; } }
 .writer-split { margin-top: 96px; align-items: start; }
+/* ---- 3 bis · La carte (22/12) : meme mise en page que l'exemple de l'atelier des cartes de l'app (assets/cartes) ---- */
+.card-split { align-items: center; }
+.card-split h3 { font-size: clamp(32px, 4vw, 56px); }
+.cd-pts { display: grid; gap: 15px; margin-top: 28px; }
+.cd-pt { display: flex; align-items: center; gap: 15px; }
+.cd-pt .ic { flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #EEF5FF; color: var(--blue); }
+.cd-pt .ic svg { width: 21px; height: 21px; }
+.cd-pt b { display: block; font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.cd-pt .d { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; color: var(--slate); }
+.card-note { margin-top: 26px; font-size: 14px; font-weight: 600; color: var(--meta); }
+.postal { position: relative; aspect-ratio: 100 / 80; container-type: inline-size; }
+.postal::before { content: ""; position: absolute; inset: 4% -4% -6% 0; border-radius: 28px; background: radial-gradient(70% 80% at 0% 0%, #CFE4FF, rgba(207,228,255,0) 70%), radial-gradient(60% 70% at 100% 100%, #C9F7E2, rgba(201,247,226,0) 70%), #F3F6FB; }
+.postal .env { position: absolute; top: 0; right: 0; width: 56%; aspect-ratio: 100 / 66; border-radius: 6px; background: linear-gradient(180deg, #F6F1E7, #EDE6D8); transform: rotate(9deg); box-shadow: 0 30px 60px -30px rgba(10,20,40,.35), 0 0 0 1px rgba(10,20,40,.05); }
+.postal .env::before { content: ""; position: absolute; inset: 0; border-radius: 6px; background: linear-gradient(to bottom right, transparent 49.7%, rgba(10,10,10,.07) 50%, transparent 50.3%) top left / 50% 55% no-repeat, linear-gradient(to bottom left, transparent 49.7%, rgba(10,10,10,.07) 50%, transparent 50.3%) top right / 50% 55% no-repeat; }
+.postal .stamp { position: absolute; top: 9%; right: 6%; width: 12%; aspect-ratio: 4 / 5; border-radius: 3px; background: var(--blue); outline: 2px dashed #F6F1E7; outline-offset: -1px; box-shadow: 0 0 0 3px #fff; }
+.postal .recto { position: absolute; top: 7%; left: 2%; width: 54%; aspect-ratio: 100 / 72; border-radius: 4px; background: #DCE8E1; transform: rotate(-6deg); box-shadow: 0 30px 60px -30px rgba(10,20,40,.35), 0 0 0 1px rgba(10,20,40,.05); display: grid; place-items: center; }
+.rc-logo { display: inline-flex; align-items: center; gap: 1.8cqi; font-family: var(--display); font-weight: 700; font-size: 3.5cqi; letter-spacing: -0.01em; color: #2E5A49; white-space: nowrap; transform: translateY(-9.5cqi); }
+.rc-logo i { width: 5.4cqi; height: 5.4cqi; border-radius: 50%; border: .5cqi dashed #2E5A49; opacity: .75; }
+.pcard { position: absolute; left: 12%; bottom: 0; width: 80%; aspect-ratio: 100 / 72; border-radius: 4px; background: #fff linear-gradient(135deg, #fff, #F7F7F5); transform: rotate(2deg); box-shadow: 0 40px 80px -36px rgba(10,20,40,.45), 0 2px 8px rgba(10,20,40,.1), 0 0 0 1px rgba(10,20,40,.06); padding: 6.5% 6.5% 5%; display: flex; flex-direction: column; color: var(--ink); transition: transform .3s ease; }
+.postal:hover .pcard { transform: rotate(1deg) translateY(-4px); }
+.pc-mot { flex: 1; font-family: 'Caveat', 'Segoe Script', cursive; font-weight: 500; font-size: 3.7cqi; line-height: 1.22; color: #24357E; }
+.pc-pied { display: flex; align-items: flex-end; justify-content: space-between; gap: 4%; }
+.pc-sig { font-size: 2.05cqi; line-height: 1.4; color: var(--slate); }
+.pc-sig { white-space: nowrap; }
+.pc-sig b { display: block; font-size: 2.3cqi; color: var(--ink); }
+.pc-rdv { display: flex; align-items: center; gap: 2.2cqi; }
+.pc-rdv span { white-space: nowrap; text-align: right; font-size: 1.35cqi; font-weight: 600; letter-spacing: .14em; line-height: 1.75; text-transform: uppercase; color: var(--meta); }
+.pc-qr { width: 11cqi; height: 11cqi; flex: 0 0 auto; }
+@media (max-width: 960px) { .postal { margin-top: 8px; } }
+/* ---- 4 · mazeo dans Claude et ChatGPT (22/12, 2e version) : le texte a gauche, une conversation qui se joue a droite ---- */
+.ia-split { gap: 64px; align-items: center; }
+.ia-split > * { min-width: 0; }
+.ia-title { font-size: clamp(34px, 3.9vw, 54px); }
+.ia-brand { white-space: nowrap; }
+.ia-brand img { display: inline-block; width: .74em; height: .74em; border-radius: .17em; vertical-align: -.07em; margin-right: .16em; }
+.ia-uses { display: grid; gap: 4px; margin-top: 26px; margin-left: -14px; }
+.ia-use { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; font: inherit; color: inherit; background: transparent; border: 0; border-radius: 14px; padding: 10px 14px; cursor: pointer; overflow: hidden; transition: background .2s ease; }
+.ia-use:hover { background: var(--soft); }
+.ia-use .ic { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #EAF3FF; color: var(--blue); transition: background .2s ease, color .2s ease; }
+.ia-use .ic svg { width: 20px; height: 20px; }
+.ia-use b { display: block; font-size: 17px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.ia-use .d { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--meta); }
+.ia-use.on { background: #F1F6FF; }
+.ia-use.on .ic { background: var(--blue); color: #fff; }
+.ia-use .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+.ia-use.on .bar { animation: iaBar 11.5s linear forwards; }
+.ia-split:hover .ia-use.on .bar, .ia-uses.paused .ia-use.on .bar { animation-play-state: paused; }
+@keyframes iaBar { to { transform: scaleX(1); } }
+@keyframes iaCaret { 50% { opacity: 0; } }
+.ia-foot { margin: 22px 0 0; font-size: 15px; color: var(--meta); }
+.ia-foot b { color: var(--ink); font-weight: 600; }
+.ia-stage { position: relative; border-radius: 28px; padding: 36px; background: radial-gradient(85% 90% at 0% 0%, rgba(0,123,255,.26), transparent 62%), radial-gradient(85% 90% at 100% 100%, rgba(0,239,139,.30), transparent 62%), #F1F5FB; }
+.ia-screen { display: flex; flex-direction: column; border: 0; box-shadow: 0 34px 70px -36px rgba(10,30,70,.5), 0 2px 8px rgba(10,30,70,.06); }
+.ia-screen .screen-top { padding: 10px 14px; }
+.ia-screen .seg-toggle span { display: inline-flex; align-items: center; gap: 6px; transition: background .2s, color .2s; }
+.ia-screen .seg-toggle img { width: 16px; height: 16px; border-radius: 4px; }
+.ia-screen .seg-toggle span:not(.on) img { opacity: .5; }
+.ia-conn { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--meta); }
+.ia-conn i { width: 8px; height: 8px; border-radius: 50%; background: #00EF8B; box-shadow: 0 0 0 3px rgba(0,239,139,.22); }
+.ia-conn b { font-family: var(--logo-font); font-weight: 800; color: var(--ink); letter-spacing: -0.2px; }
+.ia-chat { min-height: 372px; padding: 20px 22px 8px; display: flex; flex-direction: column; gap: 11px; }
+.ia-chat > * { transition: opacity .35s ease, transform .35s ease; }
+.ia-q { align-self: flex-end; max-width: 86%; padding: 10px 15px; border-radius: 16px 16px 4px 16px; background: var(--blue); font-size: 15px; font-weight: 500; line-height: 1.45; color: #fff; }
+.ia-tool { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px 4px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); font-size: 12.5px; font-weight: 600; color: var(--meta); }
+.ia-tool i { width: 8px; height: 8px; border-radius: 50%; background: #00EF8B; }
+.ia-tool b { font-family: var(--logo-font); font-weight: 800; color: var(--ink); letter-spacing: -0.2px; }
+.ia-a, .ia-out { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.ia-rows { display: grid; gap: 7px; }
+.ia-row { transition: opacity .3s ease, transform .3s ease; display: flex; align-items: center; gap: 11px; padding: 8px 12px; border: 1px solid var(--line-soft); border-radius: 11px; background: #fff; line-height: 1.25; }
+.ia-row img { width: 30px; height: 30px; flex: 0 0 auto; object-fit: contain; border-radius: 7px; border: 1px solid var(--line-soft); }
+.ia-row img.face { border-radius: 50%; object-fit: cover; border: 0; }
+.ia-row .ck { display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 auto; border-radius: 9px; background: #E6FBF1; color: #0A7A4B; }
+.ia-row svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.ia-row .tx { flex: 1; min-width: 0; }
+.ia-row .tx b { display: block; font-size: 14px; color: var(--ink); }
+.ia-row .tx span { display: block; margin-top: 1px; font-size: 12.5px; color: var(--meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ia-row .r { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--blue-text); white-space: nowrap; }
+.ia-row .r.pct { font-family: var(--display); font-size: 18px; letter-spacing: -0.02em; color: var(--blue); }
+.ia-row .r.late { color: var(--red); }
+.ia-row .r.ok { color: #0A7A4B; }
+.ia-composer { display: flex; align-items: center; gap: 10px; margin: 8px 16px 16px; padding: 9px 9px 9px 18px; border: 1.5px solid var(--line-strong); border-radius: 16px; background: #fff; box-shadow: 0 8px 18px -14px rgba(10,10,10,.4); transition: border-color .2s ease, box-shadow .2s ease; }
+.ia-composer.typing { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0,123,255,.15), 0 8px 18px -14px rgba(10,10,10,.4); }
+.ia-input { flex: 1; min-width: 0; min-height: 24px; font-size: 16px; font-weight: 500; line-height: 24px; color: var(--ink); white-space: nowrap; overflow: hidden; }
+.ia-input:empty::before { content: attr(data-ph); color: #A3A9B4; font-weight: 400; }
+.ia-composer.typing .ia-input::after { content: ""; display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; background: var(--blue); vertical-align: -0.18em; animation: iaCaret .9s steps(1) infinite; }
+.ia-send { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 11px; background: var(--blue); color: #fff; opacity: .35; transition: opacity .2s ease; }
+.ia-send svg { width: 16px; height: 16px; }
+.ia-composer.typing .ia-send { opacity: 1; }
+.ia-composer.sent .ia-send { animation: iaSend .5s ease; }
+@keyframes iaSend { 0%, 70% { opacity: 1; } 30% { transform: scale(.8); } 60% { transform: scale(1.14); } }
+.ia-empty { margin: auto; display: grid; justify-items: center; gap: 14px; text-align: center; font-size: 17px; font-weight: 600; color: var(--meta); }
+.ia-empty img { width: 46px; height: 46px; border-radius: 12px; }
+.ia-think { align-self: flex-start; display: inline-flex; gap: 5px; padding: 13px 15px; border-radius: 14px; background: var(--soft); }
+.ia-think i { width: 7px; height: 7px; border-radius: 50%; background: #9AA1AD; animation: iaDot 1s ease-in-out infinite; }
+.ia-think i:nth-child(2) { animation-delay: .15s; }
+.ia-think i:nth-child(3) { animation-delay: .3s; }
+@keyframes iaDot { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
+@media (max-width: 560px) { .ia-chat { min-height: 540px; } }
+@media (max-width: 960px) { .ia-stage { padding: 14px; border-radius: 22px; } .ia-chat { padding: 16px 14px 8px; } .ia-input { white-space: normal; min-height: 48px; font-size: 15px; } .ia-composer { align-items: flex-end; } .ia-row .tx span { white-space: normal; } .ia-uses { margin-left: -10px; } .ia-use { padding: 10px; } }
 .mail { padding: 0; }
 .mail-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line-soft); background: var(--soft); font-size: 13px; color: var(--meta); flex-wrap: wrap; }
 .mail-top b { color: var(--ink); font-weight: 600; }
@@ -974,10 +1100,10 @@ html[lang="en"] .rs-fr-seul { display: none; }
       <div class="screen mmap-screen reveal" aria-hidden="true" id="mmap">
         <div class="screen-top"><span class="t" lang="en">The Market<small data-t="mm.count">2&nbsp;900+ entreprises · 18&nbsp;000+ contacts</small></span><span class="seg-toggle"><span class="on" data-t="mm.map">Carte</span><span data-t="mm.list">Liste</span></span></div>
         <div class="mmap">
-          <div class="quad"><div class="quad-h" data-t="mm.q1">Acheteurs d’études <span>2&nbsp;371</span></div><div class="tiles" data-q="buyers"></div></div>
-          <div class="quad"><div class="quad-h" data-t="mm.q2">Prestataires d’études <span>447</span></div><div class="tiles" data-q="providers"></div></div>
-          <div class="quad"><div class="quad-h" data-t="mm.q3">Terrain &amp; data collection <span>61</span></div><div class="tiles" data-q="field"></div></div>
-          <div class="quad"><div class="quad-h" data-t="mm.q4">Outils &amp; services tech <span>73</span></div><div class="tiles" data-q="tools"></div></div>
+          <div class="quad"><div class="quad-h" data-t="mm.q1">Acheteurs d’études <span>2&nbsp;371</span></div><div class="chips quad-cats"><span class="chip" data-def="Annonceurs : marques et entreprises qui commandent des études." data-def-en="Advertisers: brands and companies that commission research." data-en="Advertisers">Annonceurs</span><span class="chip" data-def="Annonceurs média : chaînes, éditeurs et régies publicitaires qui commandent des études." data-def-en="Media advertisers: TV channels, publishers and ad sales houses that commission research." data-en="Media">Médias</span><span class="chip" data-def="Agences de communication, de publicité et de relations presse. Elles font commander des études à leurs clients." data-def-en="Communication, advertising and PR agencies. They get their clients to commission research." data-en="Agencies">Agences</span><span class="chip" data-def="Organismes de recherche : organismes publics et parapublics qui commandent des études." data-def-en="Research organizations: public and semi-public bodies that commission research." data-en="Research">Recherche</span><span class="chip" data-def="Universités et écoles dont les équipes mènent des enquêtes." data-def-en="Universities and schools whose teams run surveys." data-en="Schools">Écoles</span><span class="chip" data-def="Fonds de private equity : fonds d’investissement qui prennent des parts dans des entreprises." data-def-en="Private equity funds: investment funds that take stakes in companies." data-en="Private equity">Private equity</span><span class="chip" data-def="Acheteurs d’études RH : entreprises qui commandent des études de climat social, d’engagement ou de marque employeur. Vos contacts : les directions des ressources humaines." data-def-en="HR research buyers: companies that commission employee, engagement or employer brand surveys. Your contacts: HR departments." data-en="HR studies">Études RH</span></div><div class="tiles" data-q="buyers"></div></div>
+          <div class="quad"><div class="quad-h" data-t="mm.q2">Instituts et cabinets <span>447</span></div><div class="chips quad-cats"><span class="chip" data-def="Instituts d’études : sociétés dont le métier est de réaliser des études." data-def-en="Research agencies: companies whose business is to carry out research." data-en="Research agencies">Instituts d’études</span><span class="chip" data-def="Instituts d’études média : spécialisés dans les études sur les médias et la publicité." data-def-en="Media research agencies: specialized in media and advertising research." data-en="Media research">Instituts média</span><span class="chip" data-def="Cabinets de conseil qui ont une activité d’études." data-def-en="Consulting firms with a research practice." data-en="Consulting firms">Cabinets de conseil</span></div><div class="tiles" data-q="providers"></div></div>
+          <div class="quad"><div class="quad-h" data-t="mm.q3">Terrain &amp; data collection <span>61</span></div><p class="quad-def" data-t="mm.d3">Panels, recrutement de participants, échantillonnage, collecte.</p><div class="tiles" data-q="field"></div></div>
+          <div class="quad"><div class="quad-h" data-t="mm.q4">Outils &amp; services tech <span>73</span></div><p class="quad-def" data-t="mm.d4">Logiciels, plateformes et services qui servent à réaliser une étude.</p><div class="tiles" data-q="tools"></div></div>
         </div>
       </div>
       <p class="map-note" data-t="mm.note">Tout le secteur du market research en France. D’autres pays à venir.</p>
@@ -1007,6 +1133,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
           <h3 data-t="mt.h3">La bonne entreprise<br>et la bonne personne,<br>recommandées<br>pour vous.</h3>
           <p class="copy" data-t="mt.p1">mazeo comprend votre offre et ce qui vous distingue, puis identifie les entreprises qui en ont le plus besoin, classées par score.</p>
           <p class="copy" data-t="mt.p2">Dans chaque entreprise, mazeo vous indique qui contacter, et pourquoi. Leur email et leur portable s’affichent en un clic.</p>
+          <p class="copy" data-t="mt.p3">Vous connaissez déjà une partie du marché. mazeo vous montre qui&nbsp;: vos relations LinkedIn et les personnes avec qui vous avez déjà échangé par email.</p>
         </div>
         <div class="screen fiche-screen" aria-hidden="true" id="fiche-screen">
           <div class="screen-top"><span class="t" data-t="fi.top">Fiche entreprise</span><span class="note" data-t="fi.src">À titre indicatif</span></div>
@@ -1069,7 +1196,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
       </div>
 
       <div class="screen raised kanban" aria-hidden="true" id="kanban-screen">
-        <div class="kb-top"><span class="t">Pipeline<small data-t="kb.sub">4 personnes en mouvement</small></span><span class="note" data-t="kb.note">À titre indicatif</span><span class="kb-alert" data-t="kb.alert">À traiter · 1 étape en retard</span></div>
+        <div class="kb-top"><span class="t">Pipeline<small data-t="kb.sub">5 personnes en mouvement</small></span><span class="note" data-t="kb.note">À titre indicatif</span><span class="kb-alert" data-t="kb.alert">À traiter · 1 étape en retard</span></div>
         <div class="kb-cols" id="kanban"></div>
       </div>
 
@@ -1083,6 +1210,55 @@ html[lang="en"] .rs-fr-seul { display: none; }
           <div class="mail-top"><span class="to"><img src="/assets/people/women-50.jpg" alt="" width="26" height="26"><span data-t="ml.to"><b>À&nbsp;:</b> Camille Moreau · Directrice des études consommateurs</span></span><div class="tones" id="tones"></div></div>
           <div class="mail-body" id="mail-body"></div>
           <div class="mail-foot"><span data-t="ml.ctx">Contexte&nbsp;: connectés sur LinkedIn · signal Recrutement</span><span class="btn btn-primary static" data-t="ml.btn">Envoyer via LinkedIn</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ La carte : section claire, entre le Pipeline (noir) et Claude et ChatGPT (bleu nuit) ============ -->
+  <section class="section" id="carte">
+    <div class="container">
+      <div class="split card-split">
+        <div class="split-copy">
+          <span class="eyebrow" data-t="cd.eyebrow">La carte</span>
+          <h3 data-t="cd.h3">LinkedIn. Email. Et une carte dans sa boîte aux lettres.</h3>
+          <div class="cd-pts">
+            <div class="cd-pt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L16.4 4.2a2.2 2.2 0 013.1 3.1L8.3 18.6z"/><path d="M14.3 6.3l3.1 3.1"/></svg></span><span><b data-t="cd.t1">Votre mot</b><span class="d" data-t="cd.d1">Écrivez-le vous-même, ou laissez mazeo vous aider.</span></span></div>
+            <div class="cd-pt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5c2.4-5.6 4.3-8.5 5.8-8.5 2.3 0 .2 7.2 2.3 7.2 1.6 0 2.2-3.6 3.7-3.6 1.4 0 1 2.6 2.5 2.6 1 0 1.9-.8 3.2-2.2"/><path d="M4 20h16"/></svg></span><span><b data-t="cd.t2">Votre écriture</b><span class="d" data-t="cd.d2">Choisissez votre style d’écriture manuscrite.</span></span></div>
+            <div class="cd-pt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.2-.3-.4-.7-.4-1.1 0-1 .8-1.7 1.7-1.7H17a4 4 0 004-4.1C21 6.7 17 3 12 3z"/><path d="M7.6 12.2h.01M9.6 8.2h.01M14.2 7.4h.01"/></svg></span><span><b data-t="cd.t3">Vos couleurs</b><span class="d" data-t="cd.d3">Votre logo, vos couleurs, votre style de texte.</span></span></div>
+            <div class="cd-pt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 01-2 2H4a2 2 0 01-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4z"/><path d="M15 9h3v2"/><path d="M6.5 5C9 5 11 7 11 9.5V17a2 2 0 01-2 2"/><path d="M6 10h1"/></svg></span><span><b data-t="cd.t4">mazeo s’occupe du reste</b><span class="d" data-t="cd.d4">Une vraie carte en papier, timbrée et postée.</span></span></div>
+          </div>
+          <p class="card-note" data-t="cd.note">3 cartes offertes chaque mois · France métropolitaine</p>
+        </div>
+        <div class="postal" aria-hidden="true">
+          <div class="env"><i class="stamp"></i></div>
+          <div class="recto"><span class="rc-logo"><i></i><span data-t="cd.logo">Votre logo</span></span></div>
+          <div class="pcard">
+            <div class="pc-mot" data-t="cd.mot">Chère Camille,<br><br>merci pour notre échange de mardi. Vos projets de tests produits m’ont donné plusieurs idées. Au plaisir de vous les présenter.<br><br>Bien à vous,<br>Claire</div>
+            <div class="pc-pied"><div class="pc-sig" data-t="cd.sig"><b>Claire Martin · Directrice conseil</b>+33 6 12 34 56 78<br>claire.martin@exemple.fr</div><div class="pc-rdv"><span data-t="cd.rdv">Si vous<br>souhaitez prendre<br>rendez-vous</span><svg class="pc-qr" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0A0A0A" d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM0 8h1v1h-1zM0 9h1v1h-1zM0 10h1v1h-1zM0 12h1v1h-1zM0 14h1v1h-1zM0 15h1v1h-1zM0 16h1v1h-1zM0 17h1v1h-1zM0 18h1v1h-1zM0 19h1v1h-1zM0 20h1v1h-1zM1 0h1v1h-1zM1 6h1v1h-1zM1 8h1v1h-1zM1 12h1v1h-1zM1 14h1v1h-1zM1 20h1v1h-1zM2 0h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM2 14h1v1h-1zM2 16h1v1h-1zM2 17h1v1h-1zM2 18h1v1h-1zM2 20h1v1h-1zM3 0h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 6h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1zM3 12h1v1h-1zM3 14h1v1h-1zM3 16h1v1h-1zM3 17h1v1h-1zM3 18h1v1h-1zM3 20h1v1h-1zM4 0h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 6h1v1h-1zM4 8h1v1h-1zM4 9h1v1h-1zM4 10h1v1h-1zM4 11h1v1h-1zM4 12h1v1h-1zM4 14h1v1h-1zM4 16h1v1h-1zM4 17h1v1h-1zM4 18h1v1h-1zM4 20h1v1h-1zM5 0h1v1h-1zM5 6h1v1h-1zM5 11h1v1h-1zM5 12h1v1h-1zM5 14h1v1h-1zM5 20h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM6 10h1v1h-1zM6 12h1v1h-1zM6 14h1v1h-1zM6 15h1v1h-1zM6 16h1v1h-1zM6 17h1v1h-1zM6 18h1v1h-1zM6 19h1v1h-1zM6 20h1v1h-1zM7 9h1v1h-1zM7 10h1v1h-1zM7 12h1v1h-1zM8 0h1v1h-1zM8 1h1v1h-1zM8 2h1v1h-1zM8 3h1v1h-1zM8 5h1v1h-1zM8 7h1v1h-1zM8 12h1v1h-1zM8 17h1v1h-1zM8 20h1v1h-1zM9 0h1v1h-1zM9 1h1v1h-1zM9 2h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM9 6h1v1h-1zM9 8h1v1h-1zM9 9h1v1h-1zM9 12h1v1h-1zM9 13h1v1h-1zM9 16h1v1h-1zM9 18h1v1h-1zM9 19h1v1h-1zM9 20h1v1h-1zM10 2h1v1h-1zM10 7h1v1h-1zM10 12h1v1h-1zM10 13h1v1h-1zM10 18h1v1h-1zM10 20h1v1h-1zM11 0h1v1h-1zM11 1h1v1h-1zM11 4h1v1h-1zM11 5h1v1h-1zM11 6h1v1h-1zM11 7h1v1h-1zM11 8h1v1h-1zM11 13h1v1h-1zM11 17h1v1h-1zM11 19h1v1h-1zM12 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 6h1v1h-1zM12 8h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 13h1v1h-1zM12 14h1v1h-1zM12 19h1v1h-1zM12 20h1v1h-1zM13 10h1v1h-1zM13 12h1v1h-1zM13 14h1v1h-1zM13 15h1v1h-1zM13 16h1v1h-1zM13 18h1v1h-1zM13 20h1v1h-1zM14 0h1v1h-1zM14 1h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM14 12h1v1h-1zM14 13h1v1h-1zM14 14h1v1h-1zM14 16h1v1h-1zM14 18h1v1h-1zM14 20h1v1h-1zM15 0h1v1h-1zM15 6h1v1h-1zM15 9h1v1h-1zM15 12h1v1h-1zM15 13h1v1h-1zM15 15h1v1h-1zM15 16h1v1h-1zM15 18h1v1h-1zM16 0h1v1h-1zM16 2h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM16 6h1v1h-1zM16 8h1v1h-1zM16 12h1v1h-1zM16 15h1v1h-1zM16 16h1v1h-1zM16 17h1v1h-1zM16 20h1v1h-1zM17 0h1v1h-1zM17 2h1v1h-1zM17 3h1v1h-1zM17 4h1v1h-1zM17 6h1v1h-1zM17 9h1v1h-1zM17 10h1v1h-1zM17 11h1v1h-1zM17 12h1v1h-1zM17 15h1v1h-1zM17 16h1v1h-1zM17 17h1v1h-1zM17 19h1v1h-1zM17 20h1v1h-1zM18 0h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM18 4h1v1h-1zM18 6h1v1h-1zM18 9h1v1h-1zM18 10h1v1h-1zM18 11h1v1h-1zM18 13h1v1h-1zM18 14h1v1h-1zM18 15h1v1h-1zM18 18h1v1h-1zM19 0h1v1h-1zM19 6h1v1h-1zM19 9h1v1h-1zM19 10h1v1h-1zM19 11h1v1h-1zM19 14h1v1h-1zM19 15h1v1h-1zM19 17h1v1h-1zM20 0h1v1h-1zM20 1h1v1h-1zM20 2h1v1h-1zM20 3h1v1h-1zM20 4h1v1h-1zM20 5h1v1h-1zM20 6h1v1h-1zM20 9h1v1h-1zM20 10h1v1h-1zM20 12h1v1h-1zM20 13h1v1h-1zM20 19h1v1h-1zM20 20h1v1h-1z"/></svg></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · mazeo dans Claude et ChatGPT (22/12) ============ -->
+  <section class="panel panel-night" id="ia">
+    <div class="container">
+      <div class="marker reveal"><span class="n">4</span><span class="name" data-t="ia.name">Claude et ChatGPT</span></div>
+      <div class="split ia-split reveal">
+        <div class="split-copy">
+          <h2 class="title ia-title"><span data-t="ia.h2a">mazeo arrive dans</span> <span class="ia-brand"><img src="https://img.logo.dev/claude.ai?token=pk_dlUkKFWUSDmKZbwaAq3BkQ&size=128" alt="" width="40" height="40" decoding="async">Claude</span> <span data-t="ia.h2b">et</span> <span class="ia-brand"><img src="https://img.logo.dev/chatgpt.com?token=pk_dlUkKFWUSDmKZbwaAq3BkQ&size=128" alt="" width="40" height="40" decoding="async">ChatGPT.</span></h2>
+          <p class="copy" data-t="ia.lead">Interrogez le marché, jouez avec la donnée, remplissez votre CRM. Une phrase suffit.</p>
+          <div class="ia-uses" id="ia-uses"></div>
+          <p class="ia-foot" data-t="ia.foot"><b>Rien ne part sans votre accord.</b> Compris dans votre abonnement.</p>
+        </div>
+        <div class="ia-stage" aria-hidden="true">
+          <div class="screen ia-screen" id="ia-screen">
+            <div class="screen-top"><span class="seg-toggle" id="ia-seg"><span class="on"><img src="https://img.logo.dev/claude.ai?token=pk_dlUkKFWUSDmKZbwaAq3BkQ&size=128" alt="" width="16" height="16">Claude</span><span><img src="https://img.logo.dev/chatgpt.com?token=pk_dlUkKFWUSDmKZbwaAq3BkQ&size=128" alt="" width="16" height="16">ChatGPT</span></span><span class="ia-conn"><i></i><b>mazeo</b><span data-t="ia.conn">connecté</span></span></div>
+            <div class="ia-chat" id="ia-chat"></div>
+            <div class="ia-composer"><span class="ia-input" id="ia-input" data-ph="Posez votre question…"></span><span class="ia-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1215,6 +1391,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-t="px.f1">2&nbsp;900+ entreprises du market research</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-t="px.f2">18&nbsp;000+ contacts, email et portable en un clic</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-t="px.f3">Entreprises recommandées selon votre offre</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-t="px.f9">mazeo dans Claude et ChatGPT</span></li>
             </ul>
           </div>
           <div class="px-col">
@@ -1230,6 +1407,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-t="px.f6">Séquences email et LinkedIn, du premier message au premier rendez-vous</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-t="px.f7">Rédacteur de messages personnalisés</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-t="px.f8">Connecteurs LinkedIn et email&nbsp;: vous envoyez depuis mazeo</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-t="px.f10">3 cartes à l’écriture manuscrite offertes chaque mois</span></li>
             </ul>
           </div>
         </div>
@@ -1379,6 +1557,14 @@ html[lang="en"] .rs-fr-seul { display: none; }
           <div class="a" data-t="fa3">Vous. Le rédacteur écrit, vous relisez, et vous envoyez depuis mazeo avec votre compte LinkedIn ou votre boîte mail.</div>
         </details>
         <details>
+          <summary data-t="fq5">mazeo se connecte-t-il à mon CRM&nbsp;?</summary>
+          <div class="a" data-t="fa5">Oui, quel que soit votre CRM. Depuis Claude ou ChatGPT, votre IA y range vos contacts mazeo dès qu’elle y est reliée&nbsp;: HubSpot, Attio, Salesforce, Pipedrive et tous les autres. Vous pouvez aussi exporter vos contacts dans un fichier prêt pour HubSpot.</div>
+        </details>
+        <details>
+          <summary data-t="fq6">Suis-je accompagné au démarrage&nbsp;?</summary>
+          <div class="a" data-t="fa6">Oui. Chaque nouveau client a 4&nbsp;séances avec un fondateur de mazeo, pour régler l’outil sur son offre et lancer sa prospection.</div>
+        </details>
+        <details>
           <summary data-t="fq4">Comment y accéder&nbsp;?</summary>
           <div class="a si-avant" data-t="fa4.avant">L’accès commence par une démo de 30&nbsp;minutes&nbsp;: nous vous montrons mazeo et répondons à vos questions. <a href="/demo">Réservez votre démo</a>.</div>
           <div class="a si-ouvert" data-t="fa4">Choisissez votre formule dans <a href="#prix">Le prix</a> et souscrivez en ligne&nbsp;: votre accès ouvre sous 24&nbsp;h ouvrées. Vous préférez voir mazeo d’abord&nbsp;? <a href="/demo">Réservez une démo de 30 minutes</a>.</div>
@@ -1437,7 +1623,7 @@ document.documentElement.classList.add("js");
     "nav.res": "Resources", "rs.eyebrow": "Resources", "rs.h2": "Resources for the industry.", "rs.all": "All resources (11)", "rs.irT": "in real life: market research events, in person", "rs.irD": "32 events in France to meet your clients and peers in 2027.", "rs.irM1": "Jan.", "rs.irM2": "Feb.", "rs.irM3": "Sept.", "rs.qoT": "NatRep: representative quotas by country", "rs.qoD": "89 countries. Calculated from official figures.", "foot.res": "Resources",
     "rs.pT": "Le Pitch des études: how research providers position themselves", "rs.pD": "Only 6% clearly say what problem they solve. Test yours.", "rs.gBy": "presented by", "rs.gT": "The growth academy: prospecting basics", "rs.gD": "Short, free practical guides to prospect better.", "rs.vT": "Le Village des études: the industry in figures", "rs.vD": "13,000 professionals, 1,300 companies: who does research in France.", "rs.qBy": "presented by", "rs.qShow": "The Great Market<br><span>Research</span> Quiz", "rs.qT": "The Great Market Research Quiz", "rs.qD": "Ten questions, three minutes. Your score against the industry.", "rs.fT": "100 years of market research", "rs.fD": "A film in nine chapters: the methods, the questions and the mistakes of the trade.",
     "rs.sL1a": "market research ", "rs.sL1b": "events", "rs.sL2": "Worldwide", "rs.aT": "Dernier appel: public research tenders", "rs.bL1": "The insight<br>job board", "rs.bL2": "France", "rs.bT": "The insight job board", "rs.bD": "Who is hiring in market research. Checked daily.", "rs.hT": "insight shop: market research merch", "rs.hD": "The jargon of the trade on t-shirts, mugs and caps.", "rs.aD": "Open research tenders in France, checked daily.", "rs.sT": "Market research events", "rs.sD": "62 trade shows and conferences worldwide: dates, prices, audience.",
-    "nav.price": "Pricing", "px.eyebrow": "Pricing", "px.h2": "The whole industry. One tool. <em>All included.</em>", "px.t.year": "12-month commitment", "px.t.gain": "−17%", "px.t.month": "Monthly, no commitment", "px.ent.lbl": "Companies", "px.ent.who": "From a single user. Add your colleagues whenever you want.", "px.ent.unit": "excl. VAT per person per month", "px.ent.ys": "12-month commitment, paid monthly or in one go.", "px.fre.lbl": "Freelancers", "px.fre.who": "One seat, for freelancers.", "px.fre.unit": "excl. VAT per month", "px.fre.ys": "12-month commitment, paid monthly or in one go.", "px.ms": "No commitment. Stop whenever you want, or pause for up to 6 months a year at no cost.", "px.m.lbl": "No commitment", "px.y.lbl": "12-month commitment", "px.m.sub": "Stop whenever you want. Pause for up to 6 months a year, at no cost.", "px.y.sub": "Paid monthly or in one go. No pause.", "px.open": "Access starts with a 30-minute demo.", "px.demo": "Book a demo", "px.btn": "Subscribe", "px.btn2": "Subscribe", "px.inc": "Included in both plans", "px.q.mail": "Work emails", "px.q.mob": "Mobile numbers", "px.q.e120": "120 per month", "px.q.m40": "40 per month", "px.q.e60": "60 per month", "px.q.m20": "20 per month", "px.q.rep": "What you have left at the end of the month is added to the next month.", "px.f1": "2,900+ market research companies", "px.f2": "18,000+ contacts, email and mobile in one click", "px.f3": "Companies recommended for your offer", "px.f4": "11 types of business signals", "px.f5": "Signal alerts on the companies and contacts you follow", "px.f6": "Email and LinkedIn sequences, from first message to first meeting", "px.f7": "Personalised message writer", "px.f8": "LinkedIn and email connectors: you send from mazeo", "px.join.avant": "Your company already uses mazeo? Ask your team’s admin for access: they can add you from the app.", "px.join": "Your company already uses mazeo? Ask your team’s admin for access: they can add you from the app.", "px.rch": "Need more contact details?", "px.rch.s": "Buy extra emails and mobile numbers. They stay available until you use them.", "px.rch1": "100 extra work emails revealed", "px.rch2": "20 extra mobile numbers revealed", "px.ht": "excl. VAT", "px.ht2": "excl. VAT", "px.c.h": "mazeo replaces four tools. <em>And costs less.</em>", "px.c.lbl1": "Without mazeo: 4 subscriptions per person", "px.c.r1": "Finding the right contacts", "px.c.r2": "Work emails and mobile numbers", "px.c.r3": "Email and LinkedIn sequences", "px.c.r4": "Monitoring and signals", "px.c.rodz": "Rodz, Starter pack", "px.c.tot": "Total without mazeo", "px.c.tots": "and 4 tools to learn and connect", "px.c.with": "With mazeo: one tool, dedicated to market research", "px.c.wy": "With a 12-month commitment. €299 without commitment.", "px.c.wm": "No commitment. €249 with a 12-month commitment.", "px.cta1": "Choose my plan", "px.cta2": "Book a demo", "px.c.src": "Public prices excl. VAT, per person per month, on monthly billing, taken from the vendors’ websites on 27 and 30 September 2026. Rodz: credit pack without subscription, entry price.", "px.a121": "€121", "px.a139": "€139", "px.a149": "€149", "px.a179": "€179", "px.a249": "€249", "px.a299": "€299", "px.a369": "€369", "px.a50": "€50", "px.a59": "€59", "px.a15": "€15", "px.a249c": "€249", "px.a299c": "€299", "px.a15b": "€15", "px.a299s": "€299", "px.a179s": "€179", "px.c.sy": "€120 less per person, every month", "px.c.sm": "€70 less per person, every month",
+    "nav.price": "Pricing", "px.eyebrow": "Pricing", "px.h2": "The whole industry. One tool. <em>All included.</em>", "px.t.year": "12-month commitment", "px.t.gain": "−17%", "px.t.month": "Monthly, no commitment", "px.ent.lbl": "Companies", "px.ent.who": "From a single user. Add your colleagues whenever you want.", "px.ent.unit": "excl. VAT per person per month", "px.ent.ys": "12-month commitment, paid monthly or in one go.", "px.fre.lbl": "Freelancers", "px.fre.who": "One seat, for freelancers.", "px.fre.unit": "excl. VAT per month", "px.fre.ys": "12-month commitment, paid monthly or in one go.", "px.ms": "No commitment. Stop whenever you want, or pause for up to 6 months a year at no cost.", "px.m.lbl": "No commitment", "px.y.lbl": "12-month commitment", "px.m.sub": "Stop whenever you want. Pause for up to 6 months a year, at no cost.", "px.y.sub": "Paid monthly or in one go. No pause.", "px.open": "Access starts with a 30-minute demo.", "px.demo": "Book a demo", "px.btn": "Subscribe", "px.btn2": "Subscribe", "px.inc": "Included in both plans", "px.q.mail": "Work emails", "px.q.mob": "Mobile numbers", "px.q.e120": "120 per month", "px.q.m40": "40 per month", "px.q.e60": "60 per month", "px.q.m20": "20 per month", "px.q.rep": "What you have left at the end of the month is added to the next month.", "px.f1": "2,900+ market research companies", "px.f2": "18,000+ contacts, email and mobile in one click", "px.f3": "Companies recommended for your offer", "px.f4": "11 types of business signals", "px.f5": "Signal alerts on the companies and contacts you follow", "px.f6": "Email and LinkedIn sequences, from first message to first meeting", "px.f7": "Personalised message writer", "px.f9": "mazeo in Claude and ChatGPT", "px.f10": "3 handwriting cards offered every month", "px.f8": "LinkedIn and email connectors: you send from mazeo", "px.join.avant": "Your company already uses mazeo? Ask your team’s admin for access: they can add you from the app.", "px.join": "Your company already uses mazeo? Ask your team’s admin for access: they can add you from the app.", "px.rch": "Need more contact details?", "px.rch.s": "Buy extra emails and mobile numbers. They stay available until you use them.", "px.rch1": "100 extra work emails revealed", "px.rch2": "20 extra mobile numbers revealed", "px.ht": "excl. VAT", "px.ht2": "excl. VAT", "px.c.h": "mazeo replaces four tools. <em>And costs less.</em>", "px.c.lbl1": "Without mazeo: 4 subscriptions per person", "px.c.r1": "Finding the right contacts", "px.c.r2": "Work emails and mobile numbers", "px.c.r3": "Email and LinkedIn sequences", "px.c.r4": "Monitoring and signals", "px.c.rodz": "Rodz, Starter pack", "px.c.tot": "Total without mazeo", "px.c.tots": "and 4 tools to learn and connect", "px.c.with": "With mazeo: one tool, dedicated to market research", "px.c.wy": "With a 12-month commitment. €299 without commitment.", "px.c.wm": "No commitment. €249 with a 12-month commitment.", "px.cta1": "Choose my plan", "px.cta2": "Book a demo", "px.c.src": "Public prices excl. VAT, per person per month, on monthly billing, taken from the vendors’ websites on 27 and 30 September 2026. Rodz: credit pack without subscription, entry price.", "px.a121": "€121", "px.a139": "€139", "px.a149": "€149", "px.a179": "€179", "px.a249": "€249", "px.a299": "€299", "px.a369": "€369", "px.a50": "€50", "px.a59": "€59", "px.a15": "€15", "px.a249c": "€249", "px.a299c": "€299", "px.a15b": "€15", "px.a299s": "€299", "px.a179s": "€179", "px.c.sy": "€120 less per person, every month", "px.c.sm": "€70 less per person, every month",
     "nav.signals": "Signals", "nav.pipeline": "Pipeline", "nav.login": "Log in", "nav.cta": "Book a demo",
     "hero.h1": "The only prospecting tool <em>built for market research.</em>",
     "hero.lead": "The entire industry, scored &amp; updated in real time.", "hero.promise": "Your next clients are already on mazeo.", "hero.promise2": "The right company, the right person, at the right time.", "hero.playClose": "Close the video", "hero.play": "Discover mazeo on video", "nav.market": "The Market", "mk.name": "The Market",
@@ -1452,14 +1638,14 @@ document.documentElement.classList.add("js");
     "mk.h2": "The whole industry, mapped.",
     "mk.lead": "Your potential clients, your competitors and your partners, together on a single map.",
     "mm.count": "2,900+ companies · 18,000+ contacts", "mm.map": "Map", "mm.list": "List",
-    "mm.q1": "Research buyers <span>2,371</span>", "mm.q2": "Research providers <span>447</span>", "mm.q3": "Fieldwork &amp; data collection <span>61</span>", "mm.q4": "Tools &amp; tech services <span>73</span>", "mm.note": "The whole French market research industry. More countries to come.",
+    "mm.q1": "Research buyers <span>2,371</span>", "mm.q2": "Agencies &amp; consultancies <span>447</span>", "mm.d3": "Panels, participant recruitment, sampling, data collection.", "mm.d4": "Software, platforms and services used to carry out research.", "mm.q3": "Fieldwork &amp; data collection <span>61</span>", "mm.q4": "Tools &amp; tech services <span>73</span>", "mm.note": "The whole French market research industry. More countries to come.",
     "sol.eyebrow": "The solution", "sol.h3": "So mazeo built it.", "sol.p": "The whole market research industry on one map: the companies that buy research, and those that deliver it. mazeo knows the needs of the former and the offer of the latter, and scores both. A simple, clear view of the market: your competitors, your suppliers, and above all your next clients.",
     "sc.h3": "Every company, scored by industry professionals.",
     "sc.p": "Every company in the industry is scored on the same three axes: domains, methods, sectors.<br>With this score, mazeo recommends the companies that need your offer.",
     "ax1.b": "domains", "ax1.s": "What is studied", "ax2.b": "methods", "ax2.s": "How it is studied", "ax3.b": "sectors", "ax3.s": "For which market",
     "mt.h3": "The right company<br>and the right person,<br>recommended<br>for you.",
     "mt.p1": "mazeo understands your offer and what sets you apart, then identifies the companies that need it most, ranked by score.",
-    "mt.p2": "In each company, mazeo shows you who to contact, and why. Their email and mobile number appear in one click.",
+    "mt.p2": "In each company, mazeo shows you who to contact, and why. Their email and mobile number appear in one click.", "mt.p3": "You already know part of the market. mazeo shows you who: your LinkedIn connections and the people you have already emailed.",
     "fi.top": "Company profile", "fi.src": "For illustration", "fi.meta": "Research buyer · Large group · FMCG",
     "fi.why": "<b>Why this match:</b> strong needs in product testing and U&amp;A, your offer covers both, FMCG sector in common.",
     "fi.a1": "Innovation &amp; Product Testing <small>· need</small>", "fi.a2": "Consumer Segmentation &amp; U&amp;A <small>· need</small>", "fi.a3": "Quantitative <small>· method</small>", "fi.a4": "FMCG / CPG <small>· sector</small>",
@@ -1473,11 +1659,11 @@ document.documentElement.classList.add("js");
     "sg.watch": "<b>The Watch.</b> Follow the companies and people that matter to you. Every Wednesday, an email sums up their signals of the week.",
     "n.sig": "signal types", "n.det": "signals detected since July 2026", "sg.note": "For illustration",
     "ws.co": "Companies", "ws.ct": "Contacts", "ws.search": "Search…", "ws.lbl": "Companies (7)", "ws.all": "All companies in the Watch", "ws.sort": "Newest first",
-    "pl.eyebrow": "The Pipeline",
+    "pl.eyebrow": "The Pipeline", "ia.name": "Claude and ChatGPT", "ia.h2a": "mazeo is now in", "ia.h2b": "and", "ia.lead": "Query the market, play with the data, fill your CRM. One sentence is enough.", "ia.conn": "connected", "ia.foot": "<b>Nothing is sent without your approval.</b> Included in your subscription.",
     "pl.h2": "The meeting, booked step by step.",
     "pl.lead": "Designed for our profession, the Pipeline guides you from first contact through to the meeting.<br class=\"d-br\"> Each step is suggested at the right time, with an alert if anything runs late.",
-    "kb.sub": "4 people in motion", "kb.alert": "To do · 1 step late", "kb.note": "For illustration",
-    "wr.eyebrow": "The writer",
+    "kb.sub": "5 people in motion", "kb.alert": "To do · 1 step late", "kb.note": "For illustration",
+    "wr.eyebrow": "The writer", "cd.eyebrow": "The card", "cd.h3": "LinkedIn. Email. And a card in their letterbox.", "cd.t1": "Your note", "cd.d1": "Write it yourself, or let mazeo help you.", "cd.t2": "Your handwriting", "cd.d2": "Choose your handwriting style.", "cd.t3": "Your colours", "cd.d3": "Your logo, your colours, your text style.", "cd.t4": "mazeo takes care of the rest", "cd.d4": "A real paper card, stamped and posted.", "cd.logo": "Your logo", "cd.mot": "Dear Camille,<br><br>thank you for our conversation on Tuesday. Your product testing projects gave me several ideas. I look forward to sharing them with you.<br><br>Kind regards,<br>Claire", "cd.sig": "<b>Claire Martin · Consulting Director</b>+33 6 12 34 56 78<br>claire.martin@example.com", "cd.rdv": "If you<br>would like<br>to meet",
     "wr.h2": "It writes. You review, you send from mazeo.",
     "wr.p": "The writer drafts your messages at every step: first contact, follow-ups, meeting request. It has the full context of your relationship, and it knows the career of the person you are writing to: their role, their company, their signals. In a formal, direct or friendly tone.",
     "ml.to": "<b>To:</b> Camille Moreau · Head of Consumer Research", "ml.ctx": "Context: connected on LinkedIn · Hiring signal", "ml.btn": "Send via LinkedIn",
@@ -1497,7 +1683,7 @@ document.documentElement.classList.add("js");
     "fq1": "Where does the data come from?", "fa1": "From public sources: LinkedIn, websites, the company register, job posts, public tenders, social networks. Updated in real time. Work email and mobile number for most contacts. GDPR-compliant: anyone listed in mazeo can access, correct or remove their data by writing to us.",
     "fq2": "How is it different from LinkedIn Sales Navigator?", "fa2": "Sales Navigator and other generalist tools do not understand the specifics of market research. They make it hard to find the right companies and the right people. mazeo is built for this field: every company scored on its needs and its offer, its signals, and the right person with their contact details.",
     "fq3": "Who sends the messages?", "fa3": "You do. The writer drafts, you review, and you send from mazeo with your LinkedIn account or your mailbox.",
-    "fq4": "How do I get access?", "fa4.avant": "Access starts with a 30-minute demo: we show you mazeo and answer your questions. <a href=\"/en/demo\">Book your demo</a>.", "fa4": "Choose your plan under <a href=\"#prix\">Pricing</a> and subscribe online: your access opens within one business day. Prefer to see mazeo first? <a href=\"/en/demo\">Book a 30-minute demo</a>.",
+    "fq5": "Does mazeo connect to my CRM?", "fa5": "Yes, whatever your CRM. From Claude or ChatGPT, your AI files your mazeo contacts there as soon as it is connected to it: HubSpot, Attio, Salesforce, Pipedrive and all the others. You can also export your contacts to a file ready for HubSpot.", "fq6": "Do I get support when I start?", "fa6": "Yes. Every new client gets 4 sessions with a mazeo founder, to tune the tool to their offer and launch their prospecting.", "fq4": "How do I get access?", "fa4.avant": "Access starts with a 30-minute demo: we show you mazeo and answer your questions. <a href=\"/en/demo\">Book your demo</a>.", "fa4": "Choose your plan under <a href=\"#prix\">Pricing</a> and subscribe online: your access opens within one business day. Prefer to see mazeo first? <a href=\"/en/demo\">Book a 30-minute demo</a>.",
     "final.h2": "Your next clients are already <em>on mazeo.</em>",
     "final.p.avant": "Leave your email, then pick your slot for a 30-minute demo.",
     "final.p": "Leave your email, then pick your slot for a 30-minute demo. Or <a href=\"#prix\">subscribe right away</a>.",
@@ -1509,7 +1695,7 @@ document.documentElement.classList.add("js");
     en: { title: "mazeo · the only prospecting tool built for market research", desc: "The entire industry: buyers and vendors, scored and updated in real time. Your next clients are on mazeo: the right company, the right person, the right time." }
   };
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var visible = { feed: false, kanban: false, mail: false, fiche: false };
+  var visible = { feed: false, kanban: false, mail: false, fiche: false, ia: false };
   var FR = {}; var lang = "fr";
   var nodes = document.querySelectorAll("[data-t]"); var phNodes = document.querySelectorAll("[data-t-ph]");
   for (var i = 0; i < nodes.length; i++) { var k = nodes[i].getAttribute("data-t"); if (!(k in FR)) FR[k] = nodes[i].innerHTML; }
@@ -1535,8 +1721,8 @@ document.documentElement.classList.add("js");
     var hrefEn = document.querySelectorAll("[data-href-en]"); for (var he = 0; he < hrefEn.length; he++) { var hq = hrefEn[he]; if (!hq.hasAttribute("data-href-fr")) hq.setAttribute("data-href-fr", hq.getAttribute("href")); hq.setAttribute("href", hq.getAttribute(lang === "en" ? "data-href-en" : "data-href-fr")); }
     var srcEn = document.querySelectorAll("[data-src-en]"); for (var se = 0; se < srcEn.length; se++) { var sq = srcEn[se]; if (!sq.hasAttribute("data-src-fr")) sq.setAttribute("data-src-fr", sq.getAttribute("src")); sq.setAttribute("src", sq.getAttribute(lang === "en" ? "data-src-en" : "data-src-fr")); }
     if (typeof tipHide === "function") tipHide();
-    renderFeed(); renderKanban(); renderMail(true); renderFiche();
-    if (!visible.feed) feedStop(); if (!visible.kanban) kanbanStop(); if (!visible.mail) mailStop();
+    renderFeed(); renderKanban(); renderMail(true); renderFiche(); renderIA();
+    if (!visible.feed) feedStop(); if (!visible.kanban) kanbanStop(); if (!visible.mail) mailStop(); if (!visible.ia) iaStop();
   }
 
   /* ---------- Infobulles : une seule bulle posée sur la page, recalée dans l'écran (16/09) ---------- */
@@ -1609,29 +1795,30 @@ document.documentElement.classList.add("js");
   /* ---------- 1 · Le match : quatre fiches d'entreprises, qui défilent ---------- */
   var FICHES = {
     fr: [
-      { d: "kellanova.com", n: "Kellogg’s", meta: "Acheteur d’études · Grand groupe · FMCG", pct: 92, why: "forts besoins en tests produits et U&A, votre offre couvre les deux, secteur FMCG en commun.", rows: [["Innovation & Tests produits", "besoin", 3], ["Segmentation & U&A", "besoin", 3], ["Quantitatif", "méthode", 2], ["FMCG / CPG", "secteur", 3]], who: "Camille Moreau", role: "Directrice des études consommateurs", face: "women-50" },
+      { d: "kellanova.com", n: "Kellogg’s", meta: "Acheteur d’études · Grand groupe · FMCG", pct: 92, why: "forts besoins en tests produits et U&A, votre offre couvre les deux, secteur FMCG en commun.", rows: [["Innovation & Tests produits", "besoin", 3], ["Segmentation & U&A", "besoin", 3], ["Quantitatif", "méthode", 2], ["FMCG / CPG", "secteur", 3]], who: "Camille Moreau", role: "Directrice des études consommateurs", face: "women-50", rel: true },
       { d: "loreal.com", n: "L’Oréal", meta: "Acheteur d’études · Grand groupe · Cosmétique", pct: 88, why: "besoins marqués en brand tracking et tests de concept, votre expertise quali, secteur beauté en commun.", rows: [["Marque & Communication", "besoin", 3], ["Innovation & Tests produits", "besoin", 2], ["Qualitatif", "méthode", 3], ["Cosmétique & Beauté", "secteur", 3]], who: "Thomas Renard", role: "Head of Consumer & Market Insights", face: "men-36" },
-      { d: "nocibe.fr", n: "Nocibé", meta: "Acheteur d’études · ETI · Beauté", pct: 86, why: "études shopper et satisfaction en magasin, votre offre quanti et terrain, secteur beauté en commun.", rows: [["Shopper & Retail", "besoin", 3], ["CX & Satisfaction", "besoin", 3], ["Quantitatif", "méthode", 2], ["Cosmétique & Beauté", "secteur", 3]], who: "Inès Garnier", role: "Responsable études & insights", face: "women-44" },
+      { d: "nocibe.fr", n: "Nocibé", meta: "Acheteur d’études · ETI · Beauté", pct: 86, why: "études shopper et satisfaction en magasin, votre offre quanti et terrain, secteur beauté en commun.", rows: [["Shopper & Retail", "besoin", 3], ["CX & Satisfaction", "besoin", 3], ["Quantitatif", "méthode", 2], ["Cosmétique & Beauté", "secteur", 3]], who: "Inès Garnier", role: "Responsable études & insights", face: "women-44", rel: true },
       { d: "fleurymichon.fr", n: "Fleury Michon", meta: "Acheteur d’études · ETI · Agroalimentaire", pct: 83, why: "tests produits et analyse sensorielle, votre expertise sensorielle, secteur agroalimentaire en commun.", rows: [["Innovation & Tests produits", "besoin", 3], ["Segmentation & U&A", "besoin", 2], ["Analyse sensorielle", "méthode", 3], ["Agriculture & Agroalimentaire", "secteur", 3]], who: "Julien Morel", role: "Directeur marketing", face: "men-41" },
-      { d: "maisonsdumonde.com", n: "Maisons du Monde", meta: "Acheteur d’études · Grand groupe · Ameublement", pct: 81, why: "parcours client omnicanal et notoriété de marque, votre offre CX, secteur retail en commun.", rows: [["CX & Satisfaction", "besoin", 3], ["Marque & Communication", "besoin", 2], ["Quantitatif", "méthode", 3], ["Retail & Distribution", "secteur", 3]], who: "Claire Dubois", role: "Head of Customer Insights", face: "women-68" },
+      { d: "maisonsdumonde.com", n: "Maisons du Monde", meta: "Acheteur d’études · Grand groupe · Ameublement", pct: 81, why: "parcours client omnicanal et notoriété de marque, votre offre CX, secteur retail en commun.", rows: [["CX & Satisfaction", "besoin", 3], ["Marque & Communication", "besoin", 2], ["Quantitatif", "méthode", 3], ["Retail & Distribution", "secteur", 3]], who: "Claire Dubois", role: "Head of Customer Insights", face: "women-68", rel: true },
       { d: "salomon.com", n: "Salomon", meta: "Acheteur d’études · ETI · Sport", pct: 77, why: "tests produits auprès des pratiquants et U&A, votre offre terrain, secteur sport en commun.", rows: [["Innovation & Tests produits", "besoin", 3], ["Segmentation & U&A", "besoin", 2], ["Terrain & Panels", "méthode", 2], ["Sport, Loisirs & Culture", "secteur", 3]], who: "Antoine Weber", role: "Consumer Insights Manager", face: "men-22" }
     ],
     en: [
-      { d: "kellanova.com", n: "Kellogg’s", meta: "Research buyer · Large group · FMCG", pct: 92, why: "strong needs in product testing and U&A, your offer covers both, FMCG sector in common.", rows: [["Innovation & Product testing", "need", 3], ["Segmentation & U&A", "need", 3], ["Quantitative", "method", 2], ["FMCG / CPG", "sector", 3]], who: "Camille Moreau", role: "Head of Consumer Research", face: "women-50" },
+      { d: "kellanova.com", n: "Kellogg’s", meta: "Research buyer · Large group · FMCG", pct: 92, why: "strong needs in product testing and U&A, your offer covers both, FMCG sector in common.", rows: [["Innovation & Product testing", "need", 3], ["Segmentation & U&A", "need", 3], ["Quantitative", "method", 2], ["FMCG / CPG", "sector", 3]], who: "Camille Moreau", role: "Head of Consumer Research", face: "women-50", rel: true },
       { d: "loreal.com", n: "L’Oréal", meta: "Research buyer · Large group · Cosmetics", pct: 88, why: "strong needs in brand tracking and concept testing, your qualitative expertise, beauty sector in common.", rows: [["Brand & Communication", "need", 3], ["Innovation & Product testing", "need", 2], ["Qualitative", "method", 3], ["Cosmetics & Beauty", "sector", 3]], who: "Thomas Renard", role: "Head of Consumer & Market Insights", face: "men-36" },
-      { d: "nocibe.fr", n: "Nocibé", meta: "Research buyer · Mid-sized company · Beauty", pct: 86, why: "shopper and in-store satisfaction studies, your quantitative and fieldwork offer, beauty sector in common.", rows: [["Shopper & Retail", "need", 3], ["CX & Satisfaction", "need", 3], ["Quantitative", "method", 2], ["Cosmetics & Beauty", "sector", 3]], who: "Inès Garnier", role: "Research & insights manager", face: "women-44" },
+      { d: "nocibe.fr", n: "Nocibé", meta: "Research buyer · Mid-sized company · Beauty", pct: 86, why: "shopper and in-store satisfaction studies, your quantitative and fieldwork offer, beauty sector in common.", rows: [["Shopper & Retail", "need", 3], ["CX & Satisfaction", "need", 3], ["Quantitative", "method", 2], ["Cosmetics & Beauty", "sector", 3]], who: "Inès Garnier", role: "Research & insights manager", face: "women-44", rel: true },
       { d: "fleurymichon.fr", n: "Fleury Michon", meta: "Research buyer · Mid-sized company · Food", pct: 83, why: "product testing and sensory analysis, your sensory expertise, agrifood sector in common.", rows: [["Innovation & Product testing", "need", 3], ["Segmentation & U&A", "need", 2], ["Sensory analysis", "method", 3], ["Agriculture & Agrifood", "sector", 3]], who: "Julien Morel", role: "Marketing director", face: "men-41" },
-      { d: "maisonsdumonde.com", n: "Maisons du Monde", meta: "Research buyer · Large group · Home furnishing", pct: 81, why: "omnichannel customer journey and brand awareness, your CX offer, retail sector in common.", rows: [["CX & Satisfaction", "need", 3], ["Brand & Communication", "need", 2], ["Quantitative", "method", 3], ["Retail & Distribution", "sector", 3]], who: "Claire Dubois", role: "Head of Customer Insights", face: "women-68" },
+      { d: "maisonsdumonde.com", n: "Maisons du Monde", meta: "Research buyer · Large group · Home furnishing", pct: 81, why: "omnichannel customer journey and brand awareness, your CX offer, retail sector in common.", rows: [["CX & Satisfaction", "need", 3], ["Brand & Communication", "need", 2], ["Quantitative", "method", 3], ["Retail & Distribution", "sector", 3]], who: "Claire Dubois", role: "Head of Customer Insights", face: "women-68", rel: true },
       { d: "salomon.com", n: "Salomon", meta: "Research buyer · Mid-sized company · Sports", pct: 77, why: "product tests with athletes and U&A, your fieldwork offer, sports sector in common.", rows: [["Innovation & Product testing", "need", 3], ["Segmentation & U&A", "need", 2], ["Fieldwork & Panels", "method", 2], ["Sports, Leisure & Culture", "sector", 3]], who: "Antoine Weber", role: "Consumer Insights Manager", face: "men-22" }
     ]
   };
-  var FI = { fr: { why: "Pourquoi ce match", email: "Email", tel: "Téléphone" }, en: { why: "Why this match", email: "Email", tel: "Phone" } };
+  var FI = { fr: { why: "Pourquoi ce match", email: "Email", tel: "Téléphone", rel: "Vous êtes déjà en relation sur LinkedIn" }, en: { why: "Why this match", email: "Email", tel: "Phone", rel: "You are already connected on LinkedIn" } };
+  var REL_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
   var ficheEl = document.getElementById("fiche"); var ficheDots = document.getElementById("fiche-dots"); var ficheIdx = 0; var ficheTimer = null; var ficheHover = false;
   function ficheHTML(f) {
     var rows = f.rows.map(function (r) { var segs = ""; for (var i = 0; i < 3; i++) segs += '<i class="' + (i < r[2] ? "on" : "") + '"></i>'; return '<div class="frow"><span>' + r[0] + ' <small>· ' + r[1] + '</small></span><span class="seg">' + segs + '</span><span class="n">' + r[2] + '/3</span></div>'; }).join("");
     return '<div class="fiche-head"><div class="fiche-id"><div class="fiche-logo"><img src="' + LOGO(f.d) + '" alt="" width="32" height="32" decoding="async" onerror="this.style.visibility=\'hidden\'"></div><div><b>' + f.n + '</b><span>' + f.meta + '</span></div></div><div class="match"><b>' + f.pct + '\u00a0%</b><span>MATCH</span></div></div>'
       + '<p class="fiche-why"><b>' + FI[lang].why + (lang === "fr" ? '\u00a0:' : ':') + '</b> ' + f.why + '</p><div class="fiche-axes">' + rows + '</div>'
-      + '<div class="fiche-contact"><img class="face" src="/assets/people/' + f.face + '.jpg" alt="" width="40" height="40"><div class="who"><b>' + f.who + '</b><span>' + f.role + '</span></div><span class="reveal-btn">' + FI[lang].email + '</span><span class="reveal-btn">' + FI[lang].tel + '</span></div>';
+      + '<div class="fiche-contact"><img class="face" src="/assets/people/' + f.face + '.jpg" alt="" width="40" height="40"><div class="who"><b>' + f.who + '</b><span>' + f.role + '</span>' + (f.rel ? '<span class="rel">' + REL_ICON + FI[lang].rel + '</span>' : '') + '</div><span class="reveal-btn">' + FI[lang].email + '</span><span class="reveal-btn">' + FI[lang].tel + '</span></div>';
   }
   function showFiche(i, animate) {
     if (!ficheEl) return; ficheIdx = i; var f = FICHES[lang][i];
@@ -1714,7 +1901,8 @@ document.documentElement.classList.add("js");
       fixed: [
         [{ d: "loreal.com", c: "L’Oréal", ct: "Acheteur d’études · Grand groupe", who: "Julie Lambert", role: "Head of Consumer Insights", face: "women-65", cta: "Ajoutez-la sur LinkedIn", step: "étape 1 sur 6", due: "à faire aujourd’hui", cls: "today" }],
         [{ d: "carrefour.com", c: "Carrefour", ct: "Acheteur d’études · Grand groupe", who: "Marc Dupont", role: "Directeur marketing", face: "men-57", cta: "Essayez le téléphone", step: "étape 4 sur 6", due: "2 jours de retard", cls: "late" }],
-        [{ d: "orange.com", c: "Orange", ct: "Acheteur d’études · Grand groupe", who: "Inès Martin", role: "Directrice des études", face: "women-21", cta: "Obtenez votre fiche de préparation", step: "jeudi 10 h", due: "dans 2 jours", cls: "" }]
+        [{ d: "orange.com", c: "Orange", ct: "Acheteur d’études · Grand groupe", who: "Inès Martin", role: "Directrice des études", face: "women-21", cta: "Obtenez votre fiche de préparation", step: "jeudi 10 h", due: "dans 2 jours", cls: "" },
+         { d: "decathlon.com", c: "Decathlon", ct: "Acheteur d’études · Grand groupe", who: "Sophie Bernard", role: "Head of Consumer Insights", face: "women-33", ico: 1, cta: "Remerciez-la par une carte manuscrite", step: "rendez-vous passé", due: "à faire aujourd’hui", cls: "today" }]
       ],
       mover: { d: "kellanova.com", c: "Kellogg’s", ct: "Acheteur d’études · Grand groupe", who: "Camille Moreau", role: "Directrice des études consommateurs", face: "women-50",
         states: [{ cta: "Écrivez-lui sur LinkedIn", step: "étape 2 sur 6", due: "à faire aujourd’hui", cls: "today" }, { cta: "Contactez-la par email", step: "étape 1 sur 3", due: "à faire aujourd’hui", cls: "today" }, { cta: "Obtenez votre fiche de préparation", step: "mardi 14 h", due: "dans 2 jours", cls: "" }] }
@@ -1724,7 +1912,8 @@ document.documentElement.classList.add("js");
       fixed: [
         [{ d: "loreal.com", c: "L’Oréal", ct: "Research buyer · Large group", who: "Julie Lambert", role: "Head of Consumer Insights", face: "women-65", cta: "Connect on LinkedIn", step: "step 1 of 6", due: "due today", cls: "today" }],
         [{ d: "carrefour.com", c: "Carrefour", ct: "Research buyer · Large group", who: "Marc Dupont", role: "Marketing Director", face: "men-57", cta: "Try the phone", step: "step 4 of 6", due: "2 days late", cls: "late" }],
-        [{ d: "orange.com", c: "Orange", ct: "Research buyer · Large group", who: "Inès Martin", role: "Research Director", face: "women-21", cta: "Get your preparation sheet", step: "Thursday 10am", due: "in 2 days", cls: "" }]
+        [{ d: "orange.com", c: "Orange", ct: "Research buyer · Large group", who: "Inès Martin", role: "Research Director", face: "women-21", cta: "Get your preparation sheet", step: "Thursday 10am", due: "in 2 days", cls: "" },
+         { d: "decathlon.com", c: "Decathlon", ct: "Research buyer · Large group", who: "Sophie Bernard", role: "Head of Consumer Insights", face: "women-33", ico: 1, cta: "Thank her with a handwritten card", step: "meeting held", due: "due today", cls: "today" }]
       ],
       mover: { d: "kellanova.com", c: "Kellogg’s", ct: "Research buyer · Large group", who: "Camille Moreau", role: "Head of Consumer Research", face: "women-50",
         states: [{ cta: "Write to her on LinkedIn", step: "step 2 of 6", due: "due today", cls: "today" }, { cta: "Email her", step: "step 1 of 3", due: "due today", cls: "today" }, { cta: "Get your preparation sheet", step: "Tuesday 2pm", due: "in 2 days", cls: "" }] }
@@ -1732,9 +1921,10 @@ document.documentElement.classList.add("js");
   };
   var CURSOR = '<svg class="cursor" viewBox="0 0 24 24" fill="#fff" stroke="#0A0A0A" stroke-width="1.6" stroke-linejoin="round"><path d="M5.5 3.5l13 9.2-6 .9 3.4 6.6-2.6 1.3-3.4-6.6-4.4 4.2z"/></svg>';
   var kanbanEl = document.getElementById("kanban"); var kbScreen = document.getElementById("kanban-screen"); var kbTimer = null; var kbPos = 0; var kbBusy = false;
+  var K_ICO = '<svg viewBox="0 0 30 24" aria-hidden="true"><g transform="rotate(-7 15 12)"><rect x="3" y="4" width="24" height="16" rx="2.2" fill="#fff"/><path d="M7 10.2c1.3-1.9 2.1 1.6 3.4 0s2.1-1.6 3.4 0 2.1 1.6 3.4 0M7 14.8c1.3-1.9 2.1 1.6 3.4 0s2.1-1.6 3.4 0" fill="none" stroke="#24357E" stroke-width="1.4" stroke-linecap="round"/><rect x="20.4" y="6.6" width="4" height="4.8" rx=".7" fill="#00C876"/></g></svg>';
   function cardHTML(c, st, hot) {
     var s = st || c;
-    return '<div class="kcard' + (hot ? ' hot' : '') + '"><div class="kco"><img src="' + LOGO(c.d) + '" alt="" width="28" height="28" decoding="async" onerror="this.style.visibility=\'hidden\'"><div><b>' + c.c + '</b><span>' + c.ct + '</span></div></div><div class="kp"><img src="/assets/people/' + c.face + '.jpg" alt="" width="30" height="30"><div><b>' + c.who + '</b><span>' + c.role + '</span></div></div><span class="kcta' + (s.ghost ? ' ghost' : '') + '">' + s.cta + '</span><div class="kprog"><b>' + s.step + '</b><span class="' + s.cls + '">' + s.due + '</span></div></div>';
+    return '<div class="kcard' + (hot ? ' hot' : '') + '"><div class="kco"><img src="' + LOGO(c.d) + '" alt="" width="28" height="28" decoding="async" onerror="this.style.visibility=\'hidden\'"><div><b>' + c.c + '</b><span>' + c.ct + '</span></div></div><div class="kp"><img src="/assets/people/' + c.face + '.jpg" alt="" width="30" height="30"><div><b>' + c.who + '</b><span>' + c.role + '</span></div></div><span class="kcta' + (s.ghost ? ' ghost' : '') + (s.ico ? ' ico' : '') + '">' + (s.ico ? K_ICO : '') + s.cta + '</span><div class="kprog"><b>' + s.step + '</b><span class="' + s.cls + '">' + s.due + '</span></div></div>';
   }
   function kanbanStop() { clearInterval(kbTimer); kbTimer = null; var d = kbScreen && kbScreen.querySelector(".kdrag"); if (d) d.parentNode.removeChild(d); kbBusy = false; }
   function paintCounts(K) { var cnts = kanbanEl.querySelectorAll(".kcol-h .cnt"); cnts.forEach(function (n, i) { n.textContent = K.fixed[i].length + (i === kbPos ? 1 : 0); }); }
@@ -1873,6 +2063,123 @@ document.documentElement.classList.add("js");
     if ("IntersectionObserver" in window) { var rio = new IntersectionObserver(function (e) { rsVu = e[0].isIntersecting; if (rsVu) rsStart(); else rsStop(); }, { threshold: 0.4 }); rio.observe(rsCar); } else { rsVu = true; rsStart(); }
   }
 
+  /* ---------- 4 · mazeo dans Claude et ChatGPT : quatre usages, une conversation qui se joue pour chacun (22/12) ---------- */
+  var IA_ICO = {
+    base: '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/>',
+    todo: '<path d="M3.5 6.5L5 8l2.5-2.5M3.5 12.5L5 14l2.5-2.5M3.5 18.5L5 20l2.5-2.5M11 7h9.5M11 13h9.5M11 19h9.5"/>',
+    vite: '<path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/>',
+    crm: '<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/>'
+  };
+  var IA = {
+    fr: { ph: "Posez votre question…", hello: "Comment puis-je vous aider\u00a0?", list: [
+      { ic: "base", t: "Interroger la base", d: "Entreprises et contacts de mazeo, en une question.",
+        q: "Qui a besoin de mon offre dans la cosmétique\u00a0?", tool: "cherche dans The Market", a: "Voici les trois premiers annonceurs, classés par match\u00a0:",
+        rows: [{ logo: "loreal.com", b: "L’Oréal", s: "Annonceur · Grand groupe · Cosmétique", r: "88\u00a0%", c: "pct" }, { logo: "nocibe.fr", b: "Nocibé", s: "Annonceur · ETI · Beauté", r: "86\u00a0%", c: "pct" }, { logo: "sephora.fr", b: "Sephora", s: "Annonceur · Grand groupe · Beauté", r: "84\u00a0%", c: "pct" }],
+        out: "Je vous montre qui contacter chez L’Oréal\u00a0?" },
+      { ic: "todo", t: "Voir quoi faire", d: "Votre liste du jour\u00a0: qui relancer, qui a répondu.",
+        q: "Qui dois-je relancer aujourd’hui\u00a0?", tool: "lit votre Pipeline", a: "Trois personnes attendent une action de votre part\u00a0:",
+        rows: [{ face: "men-57", b: "Marc Dupont", s: "Carrefour · appel téléphonique", r: "2 jours de retard", c: "late" }, { face: "women-50", b: "Camille Moreau", s: "Kellogg’s · message LinkedIn", r: "aujourd’hui" }, { face: "women-65", b: "Julie Lambert", s: "L’Oréal · invitation LinkedIn", r: "aujourd’hui" }],
+        out: "J’écris le message pour Camille\u00a0?" },
+      { ic: "vite", t: "Aller plus vite", d: "Un rendez-vous préparé, une relance écrite.",
+        q: "Prépare mon rendez-vous de jeudi avec Orange.", tool: "prépare votre rendez-vous", a: "Voici votre fiche de préparation\u00a0:",
+        rows: [{ logo: "orange.com", b: "Orange · Inès Martin", s: "Directrice des études · jeudi à 10\u00a0h" }, { ok: 1, b: "Son actualité", s: "Orange recrute un chargé d’études expérience client" }, { ok: 1, b: "Vos échanges", s: "Trois messages. Elle vous a répondu mardi" }],
+        out: "Je vous propose trois questions à lui poser\u00a0?" },
+      { ic: "crm", t: "Remplir votre CRM", d: "HubSpot, Attio, Salesforce ou tout autre CRM.",
+        q: "Ajoute ces 20 contacts dans HubSpot.", tool: "transmet 20 contacts", a: "C’est fait. Vos 20 contacts sont dans HubSpot\u00a0:",
+        rows: [{ logo: "hubspot.com", b: "20 contacts créés", s: "Poste, entreprise, profil LinkedIn, email", r: "12 entreprises reliées", c: "ok" }, { face: "women-50", b: "Camille Moreau", s: "Kellogg’s · Directrice des études consommateurs", r: "créée", c: "ok" }, { face: "women-65", b: "Julie Lambert", s: "L’Oréal · Head of Consumer Insights", r: "créée", c: "ok" }],
+        out: "Je continue avec les 20 suivants\u00a0?" }
+    ] },
+    en: { ph: "Ask your question…", hello: "How can I help you?", list: [
+      { ic: "base", t: "Query the database", d: "mazeo’s companies and contacts, in one question.",
+        q: "Who needs my offer in cosmetics?", tool: "searches The Market", a: "Here are the top three advertisers, ranked by match:",
+        rows: [{ logo: "loreal.com", b: "L’Oréal", s: "Advertiser · Large group · Cosmetics", r: "88%", c: "pct" }, { logo: "nocibe.fr", b: "Nocibé", s: "Advertiser · Mid-sized company · Beauty", r: "86%", c: "pct" }, { logo: "sephora.fr", b: "Sephora", s: "Advertiser · Large group · Beauty", r: "84%", c: "pct" }],
+        out: "Shall I show you who to contact at L’Oréal?" },
+      { ic: "todo", t: "See what to do", d: "Your list for today: who to follow up, who replied.",
+        q: "Who should I follow up with today?", tool: "reads your Pipeline", a: "Three people are waiting for an action from you:",
+        rows: [{ face: "men-57", b: "Marc Dupont", s: "Carrefour · phone call", r: "2 days late", c: "late" }, { face: "women-50", b: "Camille Moreau", s: "Kellogg’s · LinkedIn message", r: "today" }, { face: "women-65", b: "Julie Lambert", s: "L’Oréal · LinkedIn invitation", r: "today" }],
+        out: "Shall I write the message to Camille?" },
+      { ic: "vite", t: "Go faster", d: "A meeting prepared, a follow-up written.",
+        q: "Prepare my Thursday meeting with Orange.", tool: "prepares your meeting", a: "Here is your preparation sheet:",
+        rows: [{ logo: "orange.com", b: "Orange · Inès Martin", s: "Research Director · Thursday at 10am" }, { ok: 1, b: "Her news", s: "Orange is hiring a customer experience research officer" }, { ok: 1, b: "Your exchanges", s: "Three messages. She replied on Tuesday" }],
+        out: "Shall I suggest three questions to ask her?" },
+      { ic: "crm", t: "Fill your CRM", d: "HubSpot, Attio, Salesforce or any other CRM.",
+        q: "Add these 20 contacts to HubSpot.", tool: "hands over 20 contacts", a: "Done. Your 20 contacts are in HubSpot:",
+        rows: [{ logo: "hubspot.com", b: "20 contacts created", s: "Role, company, LinkedIn profile, email", r: "12 companies linked", c: "ok" }, { face: "women-50", b: "Camille Moreau", s: "Kellogg’s · Head of Consumer Research", r: "created", c: "ok" }, { face: "women-65", b: "Julie Lambert", s: "L’Oréal · Head of Consumer Insights", r: "created", c: "ok" }],
+        out: "Shall I continue with the next 20?" }
+    ] }
+  };
+  var IA_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+  var iaUses = document.getElementById("ia-uses"); var iaChat = document.getElementById("ia-chat"); var iaScreen = document.getElementById("ia-screen"); var iaSeg = document.getElementById("ia-seg"); var iaInput = document.getElementById("ia-input");
+  var iaIdx = 0; var iaSteps = []; var iaSeen = false;
+  function iaRow(r) {
+    var pic = r.logo ? '<img src="' + LOGO(r.logo) + '" alt="" width="30" height="30" decoding="async" onerror="this.style.visibility=\'hidden\'">' : r.face ? '<img class="face" src="/assets/people/' + r.face + '.jpg" alt="" width="30" height="30">' : '<span class="ck">' + IA_OK + '</span>';
+    return '<div class="ia-row">' + pic + '<div class="tx"><b>' + r.b + '</b><span>' + r.s + '</span></div>' + (r.r ? '<span class="r ' + (r.c || "") + '">' + (r.c === "ok" ? IA_OK : "") + r.r + '</span>' : '') + '</div>';
+  }
+  function iaLater(fn, ms) { iaSteps.push(setTimeout(fn, ms)); }
+  function iaIn(el, box) {   /* un bloc de plus, qui arrive en glissant */
+    el.style.opacity = "0"; el.style.transform = "translateY(10px)"; box.appendChild(el); void el.offsetWidth; el.style.opacity = ""; el.style.transform = ""; return el;
+  }
+  function iaPut(html, box) { var t = document.createElement("div"); t.innerHTML = html; return iaIn(t.firstChild, box || iaChat); }
+  function iaStream(el, txt, then) {   /* la reponse s ecrit mot par mot, comme dans une vraie conversation */
+    var w = txt.split(" "), n = 0;
+    (function next() { n++; el.textContent = w.slice(0, n).join(" "); if (n < w.length) iaLater(next, 40); else if (then) iaLater(then, 280); })();
+  }
+  function showIA(i, still) {
+    if (!iaChat || !iaUses) return; iaIdx = i; var sc = IA[lang].list[i], box = iaInput.parentNode;
+    iaSteps.forEach(clearTimeout); iaSteps = [];
+    var btns = iaUses.querySelectorAll(".ia-use");
+    for (var b = 0; b < btns.length; b++) { btns[b].classList.remove("on"); btns[b].setAttribute("aria-pressed", b === i ? "true" : "false"); }
+    void iaUses.offsetWidth; if (btns[i]) btns[i].classList.add("on");   /* la barre de l usage repart de zero */
+    if (iaSeg) { var sg = iaSeg.children; sg[0].classList.toggle("on", i % 2 === 0); sg[1].classList.toggle("on", i % 2 === 1); }
+    box.classList.remove("typing", "sent"); iaInput.textContent = "";
+    if (reduced || still) {
+      iaChat.innerHTML = '<div class="ia-q">' + sc.q + '</div><div class="ia-tool"><i></i><b>mazeo</b>' + sc.tool + '</div><p class="ia-a">' + sc.a + '</p><div class="ia-rows">' + sc.rows.map(iaRow).join("") + '</div><p class="ia-out">' + sc.out + '</p>';
+      return;
+    }
+    /* 1. la personne tape sa question dans la barre  2. elle part  3. l IA cherche dans mazeo  4. la reponse s ecrit */
+    iaChat.innerHTML = '<div class="ia-empty"><img src="https://img.logo.dev/' + (i % 2 ? "chatgpt.com" : "claude.ai") + '?token=pk_dlUkKFWUSDmKZbwaAq3BkQ&size=128" alt="" width="46" height="46"><span>' + IA[lang].hello + '</span></div>';
+    box.classList.add("typing");
+    var n = 0, q = sc.q;
+    function type() {
+      n++; iaInput.textContent = q.slice(0, n);
+      if (n < q.length) iaLater(type, 30 + Math.random() * 42 + (q.charAt(n - 1) === " " ? 36 : 0)); else iaLater(send, 540);
+    }
+    function send() {
+      box.classList.remove("typing"); box.classList.add("sent"); iaInput.textContent = ""; iaChat.innerHTML = "";
+      iaPut('<div class="ia-q">' + q + '</div>');
+      iaLater(function () {
+        var th = iaPut('<div class="ia-think"><i></i><i></i><i></i></div>');
+        iaLater(function () {
+          if (th.parentNode) th.parentNode.removeChild(th);
+          iaPut('<div class="ia-tool"><i></i><b>mazeo</b>' + sc.tool + '</div>');
+          iaLater(function () {
+            iaStream(iaPut('<p class="ia-a"></p>'), sc.a, function () {
+              var rows = iaPut('<div class="ia-rows"></div>'), k = 0;
+              (function row() {
+                iaPut(iaRow(sc.rows[k]), rows); k++;
+                if (k < sc.rows.length) iaLater(row, 210); else iaLater(function () { iaStream(iaPut('<p class="ia-out"></p>'), sc.out); }, 400);
+              })();
+            });
+          }, 600);
+        }, 950);
+      }, 420);
+    }
+    iaLater(type, 520);
+  }
+  function iaStop() { if (iaUses) iaUses.classList.add("paused"); }
+  function renderIA() {
+    if (!iaChat || !iaUses) return; var L = IA[lang];
+    iaInput.setAttribute("data-ph", L.ph);
+    iaUses.innerHTML = L.list.map(function (u, n) { return '<button type="button" class="ia-use" data-i="' + n + '"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IA_ICO[u.ic] + '</svg></span><span><b>' + u.t + '</b><span class="d">' + u.d + '</span></span><i class="bar"></i></button>'; }).join("");
+    showIA(iaIdx, !iaSeen);
+  }
+  if (iaUses) {
+    iaUses.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".ia-use"); if (b) showIA(+b.getAttribute("data-i")); });
+    /* la barre de l usage en cours fait office de minuteur : pleine, on passe au suivant (elle se fige au survol) */
+    iaUses.addEventListener("animationend", function (e) { if (e.target.classList && e.target.classList.contains("bar")) showIA((iaIdx + 1) % IA[lang].list.length); });
+    iaUses.classList.add("paused"); renderIA();
+  }
+
   /* ---------- Les animations ne tournent que quand leur section est visible ---------- */
   function watchAnim(key, el, start, stop) {
     if (!el || !("IntersectionObserver" in window) || reduced) { visible[key] = true; return; }
@@ -1883,6 +2190,14 @@ document.documentElement.classList.add("js");
   watchAnim("fiche", ficheScreen, function () { if (!ficheTimer) renderFiche(); }, ficheStop);
   watchAnim("kanban", kanbanEl, function () { if (!kbTimer) renderKanban(); }, kanbanStop);
   watchAnim("mail", document.querySelector(".mail"), function () { renderMail(false); }, mailStop);
+  /* la conversation se rejoue depuis le debut chaque fois que la fenetre revient a l ecran : le visiteur voit la question se taper */
+  if (iaScreen && iaUses && "IntersectionObserver" in window && !reduced) {
+    new IntersectionObserver(function (e) {
+      var r = e[0].intersectionRatio; visible.ia = e[0].isIntersecting;
+      if (r >= 0.5 && !iaSeen) { iaSeen = true; iaUses.classList.remove("paused"); showIA(iaIdx); }
+      else if (r < 0.05 && iaSeen) { iaSeen = false; iaStop(); }
+    }, { threshold: [0, 0.05, 0.5] }).observe(iaScreen);
+  } else { iaSeen = true; visible.ia = true; if (iaUses && !reduced) { iaUses.classList.remove("paused"); showIA(iaIdx); } }
 
   /* ---------- Démarrage : la langue suit l'adresse, / en français, /en en anglais (SEO, 26/10/2026).
      Avant, la page suivait la langue du navigateur : Google, réglé en anglais, lisait l'accueil en anglais
