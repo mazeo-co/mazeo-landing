@@ -167,7 +167,7 @@
 <div class="content">
 <div data-lang="fr">
 <h1>mazeo&nbsp;: Dossier d’explication pour les DSI</h1>
-<p class="updated">Mis à jour le 18 décembre 2026 · <a href="#" class="print-link">Imprimer ou enregistrer en PDF</a></p>
+<p class="updated">Mis à jour le 23 décembre 2026 · <a href="#" class="print-link">Imprimer ou enregistrer en PDF</a></p>
 <p class="lead">Ce dossier s’adresse au service informatique d’une entreprise dont un collaborateur veut connecter sa boîte mail à mazeo (app.mazeo.co), un outil de prospection commerciale. Il dit ce que vous approuvez, ce que mazeo fait de la boîte, où vont les données, et ce que nous n’avons pas.</p>
 <div class="box"><h2 id="l-essentiel">L’essentiel</h2>
 <ul>
@@ -257,9 +257,10 @@
 <li><strong>Vercel</strong> : hébergement des fichiers de l’application, États-Unis et réseau mondial. Aucune donnée de vos échanges n’y est stockée, seulement des journaux d’accès techniques.</li>
 <li><strong>Sentry</strong> : suivi des erreurs, Union européenne, sans identité ni contenu de message.</li>
 <li><strong>Manuscry</strong> (société KRAFTECH) : écriture à la main, impression et envoi postal des cartes que l’utilisateur commande, France, données hébergées dans l’Union européenne. Il reçoit, pour chaque carte, le nom, l’entreprise et l’adresse postale du destinataire, le texte de la carte, la signature de l’utilisateur, l’image du recto et, s’il l’ajoute, le lien d’un code QR vers sa page de rendez-vous. Manuscry nous signale les scans de ce code, que mazeo compte.</li>
+<li><strong>FullEnrich</strong> (FullEnrich Corp) : recherche de l’adresse email professionnelle d’un contact que vous avez importé ou ajouté, à la demande de l’utilisateur ou au moment de lui envoyer un email, États-Unis, données hébergées dans l’Union européenne, adresses vérifiées en partie par des prestataires aux États-Unis. Il reçoit le prénom, le nom, l’entreprise du contact et, s’il est connu, le site de celle-ci, avec des identifiants techniques.</li>
 </ul>
 <p>Pour la recherche d’adresse pendant la saisie d’une carte, le texte tapé, puis l’adresse choisie, sont transmis, depuis nos serveurs, à Google (Google Maps Platform, contrat avec Google Cloud France), sans l’identité ni l’adresse IP de l’utilisateur. Google le traite pour son propre compte : ce n’est pas un sous-traitant, et il ne figure donc pas à l’annexe 1.</p>
-<p>Pour les comptes des utilisateurs et la base de professionnels, dont mazeo est lui-même responsable, s’ajoutent Stripe (paiement, Irlande, avec sa maison mère aux États-Unis), Crisp (chat d’assistance, France), PostHog (mesure d’usage, société américaine, données hébergées dans l’Union européenne) et un prestataire de coordonnées professionnelles (question 23). Le détail est dans la <a href="https://www.mazeo.co/privacy">politique de confidentialité</a>, section 7.</p>
+<p>Pour les comptes des utilisateurs et la base de professionnels, dont mazeo est lui-même responsable, s’ajoutent Stripe (paiement, Irlande, avec sa maison mère aux États-Unis), Crisp (chat d’assistance, France), PostHog (mesure d’usage, société américaine, données hébergées dans l’Union européenne) et FullEnrich, déjà cité, pour les coordonnées professionnelles de cette base (question 23). Le détail est dans la <a href="https://www.mazeo.co/privacy">politique de confidentialité</a>, section 7.</p>
 <p>Avant tout ajout ou remplacement, le DPA prévoit l’information des administrateurs de votre équipe dans mazeo et un droit d’opposition (article 6). Pour que votre service informatique ou votre DPO soit prévenu aussi, donnez-nous son adresse à la signature du DPA.</p>
 </div></details>
 <details><summary>4. Des données sortent-elles de l’Union européenne ?</summary><div>
@@ -268,6 +269,7 @@
 <li><strong>vers Anthropic</strong> : le texte des échanges avec les personnes que l’utilisateur prospecte, et ce qui sert à rédiger un message (question 18) ;</li>
 <li><strong>vers Resend</strong> : le contenu des notifications (nom et photo du contact, classe de sa réponse, résumé de deux phrases, jamais le texte du message) et, si la boîte de l’utilisateur ne peut pas envoyer un rappel de rendez-vous, le nom, l’entreprise et l’adresse du contact, la date et le lien de visio ;</li>
 <li><strong>vers Vercel</strong> : des journaux d’accès techniques ;</li>
+<li><strong>vers FullEnrich</strong> : le prénom, le nom, l’entreprise et, s’il est connu, son site, avec des identifiants techniques, pour trouver l’adresse email d’un contact ; les données sont hébergées dans l’Union européenne, et l’adresse peut être vérifiée par un prestataire aux États-Unis ;</li>
 <li><strong>par Unipile</strong> : des relais réseau aux États-Unis, en Israël et à Singapour, qui acheminent les connexions sans conserver de contenu, et un support par Intercom (États-Unis) ;</li>
 <li><strong>chez Google</strong>, pour la recherche d’adresse : le texte tapé et l’adresse choisie. Google les traite pour son propre compte et peut les traiter aux États-Unis, sous sa certification au cadre de protection des données UE-États-Unis.</li>
 </ul>
@@ -397,7 +399,7 @@
 </div>
 <div data-lang="en">
 <h1>mazeo: Information pack for IT departments</h1>
-<p class="updated">Updated on December 18, 2026 · <a href="#" class="print-link">Print or save as PDF</a></p>
+<p class="updated">Updated on December 23, 2026 · <a href="#" class="print-link">Print or save as PDF</a></p>
 <p class="lead">This pack is for the IT department of a company where an employee wants to connect their mailbox to mazeo (app.mazeo.co), a sales prospecting tool. It explains what you approve, what mazeo does with the mailbox, where the data goes, and what we do not have.</p>
 <div class="box"><h2 id="the-essentials">The essentials</h2>
 <ul>
@@ -487,9 +489,10 @@
 <li><strong>Vercel</strong>: hosting of the application's files, United States and global network. None of your exchange data is stored there, only technical access logs.</li>
 <li><strong>Sentry</strong>: error tracking, European Union, with no identity and no message content.</li>
 <li><strong>Manuscry</strong> (the company KRAFTECH): handwriting, printing and posting of the cards the user orders, France, data hosted in the European Union. For each card, it receives the recipient's name, company and postal address, the text of the card, the user's signature, the image of the front and, if they add one, the link of a QR code to their booking page. Manuscry tells us about scans of this code, which mazeo counts.</li>
+<li><strong>FullEnrich</strong> (FullEnrich Corp): finding the work email address of a contact you have imported or added, at the user's request or when an email is about to be sent to them, United States, data hosted in the European Union, addresses verified in part by providers in the United States. It receives the contact's first name, last name, company and, where known, its website, with technical identifiers.</li>
 </ul>
 <p>For the address search while a card is being filled in, the typed text, then the address picked, are sent, from our servers, to Google (Google Maps Platform, under a contract with Google Cloud France), without the user's identity or IP address. Google processes it for its own purposes: it is not a subprocessor, so it is not listed in annex 1.</p>
-<p>For user accounts and the database of professionals, for which mazeo is itself the controller, there are also Stripe (payment, Ireland, with its parent company in the United States), Crisp (support chat, France), PostHog (usage analytics, an American company, data hosted in the European Union) and a provider of professional contact details (question 23). The detail is in the <a href="https://www.mazeo.co/privacy?lang=en">privacy policy</a>, section 7.</p>
+<p>For user accounts and the database of professionals, for which mazeo is itself the controller, there are also Stripe (payment, Ireland, with its parent company in the United States), Crisp (support chat, France), PostHog (usage analytics, an American company, data hosted in the European Union) and FullEnrich, already mentioned, for the professional contact details in this database (question 23). The detail is in the <a href="https://www.mazeo.co/privacy?lang=en">privacy policy</a>, section 7.</p>
 <p>Before any addition or replacement, the DPA provides for informing the administrators of your team in mazeo, and a right to object (article 6). For your IT department or your DPO to be notified as well, give us their address when the DPA is signed.</p>
 </div></details>
 <details><summary>4. Does any data leave the European Union?</summary><div>
@@ -498,6 +501,7 @@
 <li><strong>to Anthropic</strong>: the text of exchanges with the people the user prospects, and what is used to draft a message (question 18);</li>
 <li><strong>to Resend</strong>: the content of notifications (the contact's name and photo, the category of their reply, a two-sentence summary, never the text of the message) and, if the user's mailbox cannot send a meeting reminder, the contact's name, company and address, the date and the video call link;</li>
 <li><strong>to Vercel</strong>: technical access logs;</li>
+<li><strong>to FullEnrich</strong>: the first name, last name, company and, where known, its website, with technical identifiers, to find a contact's email address; the data is hosted in the European Union, and the address may be verified by a provider in the United States;</li>
 <li><strong>through Unipile</strong>: network relays in the United States, Israel and Singapore, which route connections without storing any content, and support through Intercom (United States);</li>
 <li><strong>at Google</strong>, for the address search: the typed text and the address picked. Google processes them for its own purposes and may process them in the United States, under its EU-US Data Privacy Framework certification.</li>
 </ul>
