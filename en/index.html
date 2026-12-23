@@ -600,6 +600,8 @@ html.js .tiles.pre .tile.in:hover { transform: translateY(-3px) scale(1.08); tra
 @keyframes iaBar { to { transform: scaleX(1); } }
 @keyframes iaCaret { 50% { opacity: 0; } }
 .ia-foot { margin: 22px 0 0; font-size: 15px; color: var(--meta); }
+.ia-mcp { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.6); }
+.ia-mcp b { color: rgba(255,255,255,.9); font-weight: 600; }
 .ia-foot b { color: var(--ink); font-weight: 600; }
 .ia-stage { position: relative; border-radius: 28px; padding: 36px; background: radial-gradient(85% 90% at 0% 0%, rgba(0,123,255,.26), transparent 62%), radial-gradient(85% 90% at 100% 100%, rgba(0,239,139,.30), transparent 62%), #F1F5FB; }
 .ia-screen { display: flex; flex-direction: column; border: 0; box-shadow: 0 34px 70px -36px rgba(10,30,70,.5), 0 2px 8px rgba(10,30,70,.06); }
@@ -1263,6 +1265,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
           <p class="copy" data-t="ia.lead">Query the market, play with the data, fill your CRM. One sentence is enough.</p>
           <div class="ia-uses" id="ia-uses"></div>
           <p class="ia-foot" data-t="ia.foot"><b>And anything else you want to ask your AI.</b> Included in your subscription.</p>
+          <p class="ia-mcp" data-t="ia.mcp">How? Through mazeo’s <b>MCP server</b>: the standard that plugs an AI into your tools.</p>
         </div>
         <div class="ia-stage" aria-hidden="true">
           <div class="screen ia-screen" id="ia-screen">
@@ -1670,7 +1673,7 @@ document.documentElement.classList.add("js");
     "sg.watch": "<b>The Watch.</b> Follow the companies and people that matter to you. Every Wednesday, an email sums up their signals of the week.",
     "n.sig": "signal types", "n.det": "signals detected since July 2026", "sg.note": "For illustration",
     "ws.co": "Companies", "ws.ct": "Contacts", "ws.search": "Search…", "ws.lbl": "Companies (7)", "ws.all": "All companies in the Watch", "ws.sort": "Newest first",
-    "pl.eyebrow": "The Pipeline", "ia.name": "Claude and ChatGPT", "ia.h2a": "mazeo is in", "ia.h2b": "and", "ia.lead": "Query the market, play with the data, fill your CRM. One sentence is enough.", "ia.conn": "connected", "ia.foot": "<b>And anything else you want to ask your AI.</b> Included in your subscription.",
+    "pl.eyebrow": "The Pipeline", "ia.name": "Claude and ChatGPT", "ia.h2a": "mazeo is in", "ia.h2b": "and", "ia.lead": "Query the market, play with the data, fill your CRM. One sentence is enough.", "ia.conn": "connected", "ia.mcp": "How? Through mazeo’s <b>MCP server</b>: the standard that plugs an AI into your tools.", "ia.foot": "<b>And anything else you want to ask your AI.</b> Included in your subscription.",
     "pl.h2": "The meeting, booked step by step.",
     "pl.lead": "Designed for our profession, the Pipeline guides you from first contact through to the meeting.<br class=\"d-br\"> Each step is suggested at the right time, with an alert if anything runs late.",
     "kb.sub": "5 people in motion", "kb.alert": "To do · 1 step late", "kb.note": "For illustration",
