@@ -163,7 +163,19 @@ button, input { font: inherit; }
 html[lang="en"] .nav-lang .fl-fr { display: block; }
 @media (max-width: 420px) { .nav-lang { padding: 8px 6px; } }
 @media (max-width: 360px) { .nav-lang { padding: 8px 4px; } .nav-lang [data-t] { display: none; } }
-@media (max-width: 1040px) { .nav-links { display: none; } }
+.nav-burger { display: none; flex: none; width: 42px; height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.nav-burger span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .2s ease, opacity .2s ease; }
+.nav.open .nav-burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav.open .nav-burger span:nth-child(2) { opacity: 0; }
+.nav.open .nav-burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+@media (max-width: 1040px) {
+  .nav-links { display: none; }
+  .nav-burger { display: flex; }
+  .nav.open .nav-links { display: flex; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 6px 24px 14px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px -18px rgba(10,20,40,.25); }
+  .nav.open .nav-links a { display: block; padding: 13px 0; font-size: 17px; color: var(--ink); border-top: 1px solid var(--line); }
+  .nav.open .nav-links a:first-child { border-top: 0; }
+}
+@media (max-width: 420px) { .nav-burger { width: 38px; height: 38px; } .nav-lang span:not(.fl) { display: none; } }
 @media (max-width: 960px) { .nav-links { display: none; } .nav-login { padding: 9px 12px; font-size: 14px; } .nav-right .btn-primary { padding: 9px 14px; font-size: 14px; } }
 @media (max-width: 420px) { .nav-inner { gap: 12px; } .nav-right { gap: 8px; } .nav-login { display: none; } .logo { font-size: 24px; } .nav-right .btn-primary { padding: 9px 12px; font-size: 13px; } }
 
@@ -602,6 +614,8 @@ html.js .tiles.pre .tile.in:hover { transform: translateY(-3px) scale(1.08); tra
 @keyframes iaCaret { 50% { opacity: 0; } }
 .ia-foot { margin: 22px 0 0; font-size: 15px; color: var(--meta); }
 .ia-mcp { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.6); }
+.ia-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 11px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,.28); color: #fff; font-weight: 600; font-size: 15px; transition: background .15s ease, border-color .15s ease; }
+.ia-cta:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.5); text-decoration: none; }
 .ia-mcp b { color: rgba(255,255,255,.9); font-weight: 600; }
 .ia-foot b { color: var(--ink); font-weight: 600; }
 .ia-stage { position: relative; border-radius: 28px; padding: 36px; background: radial-gradient(85% 90% at 0% 0%, rgba(0,123,255,.26), transparent 62%), radial-gradient(85% 90% at 100% 100%, rgba(0,239,139,.30), transparent 62%), #F1F5FB; }
@@ -817,6 +831,7 @@ html.js .tiles.pre .tile.in:hover { transform: translateY(-3px) scale(1.08); tra
 .px-amt { font-family: var(--display); font-weight: 700; font-size: clamp(17px, 2.7vh, 20px); color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .px-stack li + li .px-amt::before { content: "+\00a0"; font-weight: 600; color: var(--meta); }
 .px-yes li { justify-content: flex-start; gap: 12px; border-color: rgba(255,255,255,.16); font-weight: 600; font-size: clamp(15px, 2.3vh, 17px); line-height: 1.25; }
+.px-yes li.px-plus { font-weight: 500; font-size: clamp(14px, 2.1vh, 15.5px); color: rgba(255,255,255,.82); }
 .px-yes svg { flex: none; width: 19px; height: 19px; color: var(--green); }
 .px-sans-foot { display: flex; flex-direction: column; }
 .px-total { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: clamp(12px, 2.5vh, 20px); border-top: 1px solid var(--line-strong); }
@@ -1007,7 +1022,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a class="logo" href="#top" aria-label="mazeo">mazeo<span>.</span></a>
-    <nav class="nav-links" aria-label="Sections">
+    <nav class="nav-links" id="nav-links" aria-label="Sections">
       <a href="#market" data-t="nav.market">Le marché</a>
       <a href="#signaux" data-t="nav.signals">Les signaux</a>
       <a href="#pipeline" data-t="nav.pipeline">Le Pipeline</a>
@@ -1020,6 +1035,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
       <a class="nav-lang" id="nav-lang" href="/en" data-href-en="/" hreflang="en" lang="en" aria-label="English" data-aria-en="Français"><span class="fl fl-us"><svg viewBox="0 0 20 14" preserveAspectRatio="none" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect y="0.00" width="20" height="1.08" fill="#B22234"/><rect y="2.15" width="20" height="1.08" fill="#B22234"/><rect y="4.31" width="20" height="1.08" fill="#B22234"/><rect y="6.46" width="20" height="1.08" fill="#B22234"/><rect y="8.62" width="20" height="1.08" fill="#B22234"/><rect y="10.77" width="20" height="1.08" fill="#B22234"/><rect y="12.92" width="20" height="1.08" fill="#B22234"/><rect width="9" height="7.54" fill="#3C3B6E"/><g fill="#fff"><circle cx="1.00" cy="1.00" r=".42"/><circle cx="1.00" cy="2.60" r=".42"/><circle cx="1.00" cy="4.20" r=".42"/><circle cx="1.00" cy="5.80" r=".42"/><circle cx="2.75" cy="1.00" r=".42"/><circle cx="2.75" cy="2.60" r=".42"/><circle cx="2.75" cy="4.20" r=".42"/><circle cx="2.75" cy="5.80" r=".42"/><circle cx="4.50" cy="1.00" r=".42"/><circle cx="4.50" cy="2.60" r=".42"/><circle cx="4.50" cy="4.20" r=".42"/><circle cx="4.50" cy="5.80" r=".42"/><circle cx="6.25" cy="1.00" r=".42"/><circle cx="6.25" cy="2.60" r=".42"/><circle cx="6.25" cy="4.20" r=".42"/><circle cx="6.25" cy="5.80" r=".42"/><circle cx="8.00" cy="1.00" r=".42"/><circle cx="8.00" cy="2.60" r=".42"/><circle cx="8.00" cy="4.20" r=".42"/><circle cx="8.00" cy="5.80" r=".42"/></g></svg></span><span class="fl fl-fr"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg></span><span data-t="nav.lang">EN</span></a>
       <a class="btn btn-ghost nav-login" href="https://app.mazeo.co" data-t="nav.login">Se connecter</a>
       <a class="btn btn-primary" href="/demo" data-href-en="/en/demo" data-t="nav.cta">Réserver une démo</a>
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -1113,10 +1129,10 @@ html[lang="en"] .rs-fr-seul { display: none; }
       <div class="screen mmap-screen reveal" aria-hidden="true" id="mmap">
         <div class="screen-top"><span class="t" lang="en">The Market<small data-t="mm.count">2&nbsp;900+ entreprises · 18&nbsp;000+ contacts</small></span><span class="seg-toggle"><span class="on" data-t="mm.map">Carte</span><span data-t="mm.list">Liste</span></span></div>
         <div class="mmap">
-          <div class="quad"><div class="quad-h" data-t="mm.q1">Acheteurs d’études <span>2&nbsp;371</span></div><div class="chips quad-cats"><span class="chip" data-def="Annonceurs : marques et entreprises qui commandent des études." data-def-en="Advertisers: brands and companies that commission research." data-en="Advertisers">Annonceurs</span><span class="chip" data-def="Annonceurs média : chaînes, éditeurs et régies publicitaires qui commandent des études." data-def-en="Media advertisers: TV channels, publishers and ad sales houses that commission research." data-en="Media">Médias</span><span class="chip" data-def="Agences de communication, de publicité et de relations presse. Elles font commander des études à leurs clients." data-def-en="Communication, advertising and PR agencies. They get their clients to commission research." data-en="Agencies">Agences</span><span class="chip" data-def="Organismes de recherche : organismes publics et parapublics qui commandent des études." data-def-en="Research organizations: public and semi-public bodies that commission research." data-en="Research">Recherche</span><span class="chip" data-def="Universités et écoles dont les équipes mènent des enquêtes." data-def-en="Universities and schools whose teams run surveys." data-en="Schools">Écoles</span><span class="chip" data-def="Fonds de private equity : fonds d’investissement. Ils commandent des études quand ils rachètent une entreprise ou accompagnent son développement." data-def-en="Private equity funds: investment funds. They commission research when they acquire a company or support its growth." data-en="Private equity">Private equity</span><span class="chip" data-def="Acheteurs d’études RH : entreprises qui commandent des études de climat social, d’engagement ou de marque employeur. Vos contacts : les directions des ressources humaines." data-def-en="HR research buyers: companies that commission employee, engagement or employer brand surveys. Your contacts: HR departments." data-en="HR studies">Études RH</span></div><div class="tiles" data-q="buyers"></div></div>
-          <div class="quad"><div class="quad-h" data-t="mm.q2">Instituts et cabinets <span>447</span></div><div class="chips quad-cats"><span class="chip" data-def="Instituts d’études : sociétés dont le métier est de réaliser des études." data-def-en="Research agencies: companies whose business is to carry out research." data-en="Research agencies">Instituts d’études</span><span class="chip" data-def="Instituts d’études média : spécialisés dans les études sur les médias et la publicité." data-def-en="Media research agencies: specialized in media and advertising research." data-en="Media research">Instituts média</span><span class="chip" data-def="Cabinets de conseil qui ont une activité d’études." data-def-en="Consulting firms with a research practice." data-en="Consulting firms">Cabinets de conseil</span></div><div class="tiles" data-q="providers"></div></div>
-          <div class="quad"><div class="quad-h" data-t="mm.q3">Terrain &amp; data collection <span>61</span></div><div class="chips quad-cats"><span class="chip" data-def="Terrains quantitatifs : enquêtes en ligne, par téléphone ou en face-à-face." data-def-en="Quantitative fieldwork: online, phone or face-to-face surveys." data-en="Quant">Quanti</span><span class="chip" data-def="Terrains qualitatifs : recrutement de participants, salles, animation." data-def-en="Qualitative fieldwork: participant recruitment, facilities, moderation." data-en="Qual">Quali</span><span class="chip" data-def="Panels de répondants et access panels, pour interroger une cible précise." data-def-en="Respondent panels and access panels, to reach a precise target." data-en="Panels">Panels</span><span class="chip" data-def="Répondants et données générés par l’IA, pour compléter ou simuler un terrain." data-def-en="AI-generated respondents and data, to boost or simulate fieldwork." data-en="Synthetic data">Data synthétique</span></div><div class="tiles" data-q="field"></div></div>
-          <div class="quad"><div class="quad-h" data-t="mm.q4">Outils &amp; services tech <span>73</span></div><div class="chips quad-cats"><span class="chip" data-def="Logiciels pour créer, diffuser et analyser un questionnaire." data-def-en="Software to build, field and analyse a questionnaire." data-en="Survey tools">Outils de questionnaire</span><span class="chip" data-def="Écoute des conversations sur les réseaux sociaux et le web." data-def-en="Listening to conversations on social media and the web." data-en="Social listening">Social listening</span><span class="chip" data-def="Outils d’IA appliqués aux études : analyse de verbatims, synthèse, entretiens automatisés." data-def-en="AI tools for research: open-end analysis, synthesis, automated interviews." data-en="AI">IA</span><span class="chip" data-def="Plateformes en ligne d’études, de communautés ou de restitution." data-def-en="Online platforms for research, communities or reporting." data-en="SaaS">SaaS</span></div><div class="tiles" data-q="tools"></div></div>
+          <div class="quad"><div class="quad-h" data-t="mm.q1">Acheteurs d’études</div><div class="chips quad-cats"><span class="chip" data-def="Annonceurs : marques et entreprises qui commandent des études." data-def-en="Advertisers: brands and companies that commission research." data-en="Advertisers">Annonceurs</span><span class="chip" data-def="Annonceurs média : chaînes, éditeurs et régies publicitaires qui commandent des études." data-def-en="Media advertisers: TV channels, publishers and ad sales houses that commission research." data-en="Media">Médias</span><span class="chip" data-def="Agences de communication, de publicité et de relations presse. Elles font commander des études à leurs clients." data-def-en="Communication, advertising and PR agencies. They get their clients to commission research." data-en="Agencies">Agences</span><span class="chip" data-def="Organismes de recherche : organismes publics et parapublics qui commandent des études." data-def-en="Research organizations: public and semi-public bodies that commission research." data-en="Research">Recherche</span><span class="chip" data-def="Universités et écoles dont les équipes mènent des enquêtes." data-def-en="Universities and schools whose teams run surveys." data-en="Schools">Écoles</span><span class="chip" data-def="Fonds de private equity : fonds d’investissement. Ils commandent des études quand ils rachètent une entreprise ou accompagnent son développement." data-def-en="Private equity funds: investment funds. They commission research when they acquire a company or support its growth." data-en="Private equity">Private equity</span><span class="chip" data-def="Acheteurs d’études RH : entreprises qui commandent des études de climat social, d’engagement ou de marque employeur. Vos contacts : les directions des ressources humaines." data-def-en="HR research buyers: companies that commission employee, engagement or employer brand surveys. Your contacts: HR departments." data-en="HR studies">Études RH</span></div><div class="tiles" data-q="buyers"></div></div>
+          <div class="quad"><div class="quad-h" data-t="mm.q2">Instituts et cabinets</div><div class="chips quad-cats"><span class="chip" data-def="Instituts d’études : sociétés dont le métier est de réaliser des études." data-def-en="Research agencies: companies whose business is to carry out research." data-en="Research agencies">Instituts d’études</span><span class="chip" data-def="Instituts d’études média : spécialisés dans les études sur les médias et la publicité." data-def-en="Media research agencies: specialized in media and advertising research." data-en="Media research">Instituts média</span><span class="chip" data-def="Cabinets de conseil qui ont une activité d’études." data-def-en="Consulting firms with a research practice." data-en="Consulting firms">Cabinets de conseil</span></div><div class="tiles" data-q="providers"></div></div>
+          <div class="quad"><div class="quad-h" data-t="mm.q3">Terrain &amp; data collection</div><div class="chips quad-cats"><span class="chip" data-def="Terrains quantitatifs : enquêtes en ligne, par téléphone ou en face-à-face." data-def-en="Quantitative fieldwork: online, phone or face-to-face surveys." data-en="Quant">Quanti</span><span class="chip" data-def="Terrains qualitatifs : recrutement de participants, salles, animation." data-def-en="Qualitative fieldwork: participant recruitment, facilities, moderation." data-en="Qual">Quali</span><span class="chip" data-def="Panels de répondants et access panels, pour interroger une cible précise." data-def-en="Respondent panels and access panels, to reach a precise target." data-en="Panels">Panels</span><span class="chip" data-def="Répondants et données générés par l’IA, pour compléter ou simuler un terrain." data-def-en="AI-generated respondents and data, to boost or simulate fieldwork." data-en="Synthetic data">Data synthétique</span></div><div class="tiles" data-q="field"></div></div>
+          <div class="quad"><div class="quad-h" data-t="mm.q4">Outils &amp; services tech</div><div class="chips quad-cats"><span class="chip" data-def="Logiciels pour créer, diffuser et analyser un questionnaire." data-def-en="Software to build, field and analyse a questionnaire." data-en="Survey tools">Outils de questionnaire</span><span class="chip" data-def="Écoute des conversations sur les réseaux sociaux et le web." data-def-en="Listening to conversations on social media and the web." data-en="Social listening">Social listening</span><span class="chip" data-def="Outils d’IA appliqués aux études : analyse de verbatims, synthèse, entretiens automatisés." data-def-en="AI tools for research: open-end analysis, synthesis, automated interviews." data-en="AI">IA</span><span class="chip" data-def="Plateformes en ligne d’études, de communautés ou de restitution." data-def-en="Online platforms for research, communities or reporting." data-en="SaaS">SaaS</span></div><div class="tiles" data-q="tools"></div></div>
         </div>
       </div>
       <p class="map-note" data-t="mm.note">Tout le secteur du market research en France. D’autres pays à venir.</p>
@@ -1165,7 +1181,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
       <div class="split">
         <div class="split-copy">
           <h2 class="title" data-t="sg.h2">Le bon moment, signalé pour vous.</h2>
-          <p class="lead" data-t="sg.p" style="margin-top:20px">mazeo scanne le secteur en continu. Onze types de signaux vous disent quand écrire à une entreprise, et pourquoi.</p>
+          <p class="lead" data-t="sg.p" style="margin-top:20px">mazeo scanne le secteur en continu. 11 signaux, 31 situations précises&nbsp;: vous savez quand écrire à une entreprise, et pourquoi.</p>
           <div class="pillgroup">
             <div><span class="lbl" data-t="sg.co">Côté entreprise</span><div class="pills">
               <span class="ov-signal-pill hiring sig-more" role="button" tabindex="0" aria-expanded="false" aria-controls="sig-sub-hiring" data-def="L’entreprise recrute un profil études ou insights, au sens large&nbsp;: market research, connaissance client, data consommateur, CX. Source&nbsp;: offres d’emploi." data-def-en="The company is hiring a research or insights profile, broadly: market research, consumer knowledge, consumer data, CX. Source: job posts." data-t="sp.1">Recrutement de profils insight</span>
@@ -1267,6 +1283,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
           <div class="ia-uses" id="ia-uses"></div>
           <p class="ia-foot" data-t="ia.foot"><b>Et tout ce que vous avez envie de demander à votre IA.</b> Compris dans votre abonnement.</p>
           <p class="ia-mcp" data-t="ia.mcp">Comment&nbsp;? Par le <b>serveur MCP</b> de mazeo&nbsp;: le standard qui branche une IA sur vos outils.</p>
+          <a class="ia-cta" href="/demo" data-href-en="/en/demo"><span data-t="ia.cta">Le voir en démo</span> <span aria-hidden="true">→</span></a>
         </div>
         <div class="ia-stage" aria-hidden="true">
           <div class="screen ia-screen" id="ia-screen">
@@ -1471,6 +1488,7 @@ html[lang="en"] .rs-fr-seul { display: none; }
             <li class="px-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-t="px.c.r2">Emails professionnels et numéros de mobile</span></li>
             <li class="px-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-t="px.c.r4">La veille et les signaux</span></li>
             <li class="px-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-t="px.c.r3">Séquences email et LinkedIn</span></li>
+            <li class="px-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="px.c.plus">Et en plus&nbsp;: la carte postée, et mazeo dans Claude et ChatGPT</span></li>
             </ul>
             <div class="px-avec-foot">
               <p class="px-avec-price"><b data-t="px.a249c">249&nbsp;€</b><span data-t="px.ent.unit">HT par personne et par mois</span></p>
@@ -1653,7 +1671,7 @@ document.documentElement.classList.add("js");
     "mk.h2": "The whole industry, mapped.",
     "mk.lead": "Your potential clients, your competitors and your partners, together on a single map.",
     "mm.count": "2,900+ companies · 18,000+ contacts", "mm.map": "Map", "mm.list": "List",
-    "mm.q1": "Research buyers <span>2,371</span>", "mm.q2": "Agencies &amp; consultancies <span>447</span>", "mm.d3": "Panels, participant recruitment, sampling, data collection.", "mm.d4": "Software, platforms and services used to carry out research.", "mm.q3": "Fieldwork &amp; data collection <span>61</span>", "mm.q4": "Tools &amp; tech services <span>73</span>", "mm.note": "The whole French market research industry. More countries to come.",
+    "mm.q1": "Research buyers", "mm.q2": "Agencies &amp; consultancies", "mm.d3": "Panels, participant recruitment, sampling, data collection.", "mm.d4": "Software, platforms and services used to carry out research.", "mm.q3": "Fieldwork &amp; data collection", "mm.q4": "Tools &amp; tech services", "mm.note": "The whole French market research industry. More countries to come.",
     "sol.eyebrow": "The solution", "sol.h3": "So mazeo built it.", "sol.p": "The whole market research industry on one map: the companies that buy research, and those that deliver it. mazeo knows the needs of the former and the offer of the latter, and scores both. A simple, clear view of the market: your competitors, your suppliers, and above all your next clients.",
     "sc.h3": "Every company, scored by industry professionals.",
     "sc.p": "Every company in the industry is scored on the same three axes: domains, methods, sectors.<br>With this score, mazeo recommends the companies that need your offer.",
@@ -1668,11 +1686,11 @@ document.documentElement.classList.add("js");
     "n.co": "companies mapped", "n.ct": "contacts, from the CEO to the research executive", "n.sect": "sectors · 12 domains · 8 methods", "n.note": "French market. More markets coming.",
     "sg.eyebrow": "Signals",
     "sg.h2": "The right moment, flagged for you.",
-    "sg.p": "mazeo scans the industry continuously. Eleven types of signals tell you when to write to a company, and why.",
+    "sg.p": "mazeo scans the industry continuously. 11 signals, 31 precise situations: you know when to write to a company, and why.",
     "sg.co": "Company side", "sg.pe": "Contact side",
     "sp.1": "Hiring insight profiles", "sp.2": "Team turnover", "sp.3": "Revenue change", "sp.4": "Governance change", "sp.5": "Public tender", "sp.6": "At risk", "sp.7": "Repositioning", "sp.8": "Changed job", "sp.9": "Promotion", "sp.10": "New skills", "sp.11": "News",
     "sg.watch": "<b>The Watch.</b> Follow the companies and people that matter to you. Every Wednesday, an email sums up their signals of the week.",
-    "n.sig": "signal types", "n.det": "signals detected since July 2026", "sg.note": "For illustration",
+    "n.sig": "signal types", "px.c.plus": "Plus: the posted card, and mazeo in Claude and ChatGPT", "ia.cta": "See it in a demo", "nav.menu": "Menu", "n.det": "signals detected since July 2026", "sg.note": "For illustration",
     "ws.co": "Companies", "ws.ct": "Contacts", "ws.search": "Search…", "ws.lbl": "Companies (7)", "ws.all": "All companies in the Watch", "ws.sort": "Newest first",
     "pl.eyebrow": "The Pipeline", "ia.name": "Claude and ChatGPT", "ia.h2a": "mazeo is in", "ia.h2b": "and", "ia.lead": "Query the market, play with the data, fill your CRM. One sentence is enough.", "ia.conn": "connected", "ia.mcp": "How? Through mazeo’s <b>MCP server</b>: the standard that plugs an AI into your tools.", "ia.foot": "<b>And anything else you want to ask your AI.</b> Included in your subscription.",
     "pl.h2": "The meeting, booked step by step.",
@@ -1750,6 +1768,14 @@ document.documentElement.classList.add("js");
       b.addEventListener("click", function () { t(b); });
       b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(b); } });
     })(btns[i]);
+  })();
+  (function () {
+    var nav = document.getElementById("nav"), bg = document.getElementById("nav-burger"), nl = document.getElementById("nav-links");
+    if (!nav || !bg || !nl) return;
+    function set(o) { nav.classList.toggle("open", o); bg.setAttribute("aria-expanded", o ? "true" : "false"); }
+    bg.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nl.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
   })();
   var TIP_SEL = ".tile[data-name], .chip[data-def], .pills .ov-signal-pill[data-def], .sig-sub .ov-signal-pill[data-def], .trusted .track li[data-name]";
   var tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); tip.setAttribute("aria-hidden", "true"); document.body.appendChild(tip);
